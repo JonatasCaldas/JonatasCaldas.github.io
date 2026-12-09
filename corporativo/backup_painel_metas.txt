@@ -2,12 +2,12 @@
   "meta": {
     "aplicacao": "Painel de Metas Estratégicas",
     "versao": "1.0",
-    "exportadoEm": "2026-11-23T15:59:38.799Z",
+    "exportadoEm": "2026-12-09T14:25:06.805Z",
     "resumo": {
       "totalEixos": 6,
-      "totalObjetivos": 23,
+      "totalObjetivos": 30,
       "objetivosConcluidos": 0,
-      "totalAcoes": 69,
+      "totalAcoes": 156,
       "percentualGlobal": 0
     }
   },
@@ -75,7 +75,7 @@
     {
       "id": "obj_mwtf7scf_5xows",
       "eixoId": "eixo_mwtf70ma_shmnj",
-      "titulo": "Mapeamento, classificação e estruturação dos ativos conforme NBR",
+      "titulo": "Mapeamento, classificação e estruturação dos ativos conforme ABNT NBR ISO 14224: Estruturação Hierárquica e Dados",
       "equipe": "Deptos",
       "descritivo": "Estruturar o cadastro e a criticidade dos ativos"
     },
@@ -204,6 +204,55 @@
       "titulo": "Implementar programa de desenvolvimento em Língua Inglesa - Go On Talk  - GOT",
       "equipe": "GOT",
       "descritivo": "Desenvolver a comunicação em inglês para reuniões de trabalho com fornecedores estrangeiros"
+    },
+    {
+      "id": "obj_mxg6xs3c_yk3tr",
+      "eixoId": "eixo_mwtdrpgt_xtfwx",
+      "titulo": "Estudo de avaliação das condições de projetos dos telhados e a sua aderência a condição meteorológica atual.",
+      "equipe": "DOTV",
+      "descritivo": "Programa para identificar, tratar e controlar transbordamentos em coberturas da L10, reduzindo riscos operacionais, impactos a passageiros e danos, e elevando a confiabilidade da drenagem"
+    },
+    {
+      "id": "obj_mxg7c5lf_xpihg",
+      "eixoId": "eixo_mwtg4p4o_6omhv",
+      "titulo": "Desenvolver soluções para trabalho seguro em altura, em conformidade com a NR35",
+      "equipe": "DOTV",
+      "descritivo": "Capacitar profissionais para avaliar riscos em altura em coberturas, garantindo segurança e normas"
+    },
+    {
+      "id": "obj_mxg7ghim_kqp78",
+      "eixoId": "eixo_mwtg4p4o_6omhv",
+      "titulo": "Desenvolver competências técnicas em componentes de via permanente",
+      "equipe": "DOTV",
+      "descritivo": "Capacitar profissionais em via permanente, AMVs, trilhos, fixações e superestrutura para segurança e confiabilidade"
+    },
+    {
+      "id": "obj_mxg7rxy2_n5yj7",
+      "eixoId": "eixo_mwtdrpgt_xtfwx",
+      "titulo": "Implantar solução de monitoramento remoto de componentes críticos da frota",
+      "equipe": "DOTM",
+      "descritivo": "Desenvolver capacidade de monitoramento contínuo da condição dos ativos ferroviários para suporte à manutenção preditiva e aumento da confiabilidade da frota"
+    },
+    {
+      "id": "obj_mxg7uf4h_05e45",
+      "eixoId": "eixo_mwtfzsok_gjeld",
+      "titulo": "Disponibilizar informações de ocupação dos trens para apoio à operação e ao passageiro",
+      "equipe": "DOTM",
+      "descritivo": "Utilizar os dados de carregamento já disponíveis nos trens para geração e disponibilização de informações de lotação em tempo real"
+    },
+    {
+      "id": "obj_mxg7w0sr_yvwf8",
+      "eixoId": "eixo_mwtg4p4o_6omhv",
+      "titulo": "Disseminar o conhecimento em instrumentação de material rodante",
+      "equipe": "DOTM",
+      "descritivo": "Ampliar a capacitação técnica da equipe em instrumentação ferroviária, reduzindo a dependência de conhecimento concentrado e fortalecendo a capacidade de desenvolvimento de soluções de monitoramento e aquisição de dados"
+    },
+    {
+      "id": "obj_mxg7xy1p_7p08g",
+      "eixoId": "eixo_mwtg4p4o_6omhv",
+      "titulo": "Estruturar Rede de Especialistas em Sistemas de Material Rodante",
+      "equipe": "DOTM",
+      "descritivo": "Identificar, preservar e disseminar o conhecimento técnico especializado existente na CPTM sobre os sistemas dos trens, fortalecendo a capacidade técnica da organização"
     }
   ],
   "acoes": [
@@ -212,7 +261,7 @@
       "objetivoId": "obj_mwtdsjdp_lsjcl",
       "descricao": "Definir escopo, diretrizes e critérios do programa",
       "responsavel": "Allan",
-      "prazo": "2027-01-29",
+      "prazo": "2027-02-26",
       "concluida": false
     },
     {
@@ -220,15 +269,15 @@
       "objetivoId": "obj_mwtdsjdp_lsjcl",
       "descricao": "Mapear e priorizar ativos críticos.",
       "responsavel": "Allan",
-      "prazo": "2027-01-29",
+      "prazo": "2027-02-26",
       "concluida": false
     },
     {
       "id": "ac_mwtdwrfw_jxit8",
       "objetivoId": "obj_mwtdsjdp_lsjcl",
-      "descricao": "Definir indicadores e critérios para decisão sobre os ativos.",
+      "descricao": "Definir parâmetros técnicos, indicadores e critérios para decisão sobre os ativos",
       "responsavel": "Allan",
-      "prazo": "2027-02-09",
+      "prazo": "2027-02-26",
       "concluida": false
     },
     {
@@ -236,7 +285,7 @@
       "objetivoId": "obj_mwtdsjdp_lsjcl",
       "descricao": "Estruturar planos de ação para os ativos priorizados.",
       "responsavel": "Allan",
-      "prazo": "2027-02-10",
+      "prazo": "2027-02-26",
       "concluida": false
     },
     {
@@ -244,207 +293,199 @@
       "objetivoId": "obj_mwtdsjdp_lsjcl",
       "descricao": "Implantar rotina de acompanhamento dos resultados.",
       "responsavel": "Allan",
-      "prazo": "2027-02-17",
+      "prazo": "2027-02-26",
       "concluida": false
     },
     {
       "id": "ac_mwte64z8_m0jxh",
       "objetivoId": "obj_mwte5ksj_cs9ud",
       "descricao": "Desdobrar a meta em ações e entregáveis.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-09",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwte8fcf_wbxg0",
       "objetivoId": "obj_mwte5ksj_cs9ud",
       "descricao": "Definir responsáveis, prazos e critérios de conclusão.",
-      "responsavel": "Allan",
-      "prazo": "2027-02-17",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwte8oka_e8qjs",
       "objetivoId": "obj_mwte5ksj_cs9ud",
       "descricao": "Executar e acompanhar as ações definidas.",
-      "responsavel": "Allan",
-      "prazo": "2027-02-24",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwte8xyf_v8nye",
       "objetivoId": "obj_mwte5ksj_cs9ud",
       "descricao": "Tratar impedimentos.",
-      "responsavel": "Allan",
-      "prazo": "2027-02-24",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwte97dd_n3fsb",
       "objetivoId": "obj_mwte5ksj_cs9ud",
       "descricao": "Consolidar e evidenciar os resultados.",
-      "responsavel": "Allan",
-      "prazo": "2027-02-26",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwte9vrb_exf3t",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Definir metodologias e critérios de confiabilidade aplicáveis.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-09",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtea4a6_x9b5j",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Identificar ativos críticos e modos de falha relevantes.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-11",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwteadv6_rfqs7",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Realizar análises de confiabilidade e risco.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-17",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwteayxi_8busi",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Incorporar os resultados à priorização de intervenções e investimentos.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-17",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwteb8ed_ijkt2",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Realizar benchmarck com empresas que possuem esse processo",
-      "responsavel": "Allan",
-      "prazo": "2027-03-24",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtebg2l_41sfl",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Treinar time da engenharia",
-      "responsavel": "Allan",
-      "prazo": "2027-03-23",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtebq6r_zsvg8",
       "objetivoId": "obj_mwte9kyz_126qq",
       "descricao": "Monitorar indicadores e efetividade das recomendações.",
-      "responsavel": "Allan",
-      "prazo": "2027-03-26",
+      "responsavel": "Sem Responsável",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtf9z7u_vmdem",
       "objetivoId": "obj_mwtf7scf_5xows",
-      "descricao": "Cadastrar e classificar os ativos",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-06",
+      "descricao": "Cadastrar e classificar os ativos DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfaatq_s4oan",
       "objetivoId": "obj_mwtf7scf_5xows",
-      "descricao": "Realizar o tageamento dos ativos",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Realizar o tageamento dos ativos DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-09-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfajld_0tjty",
       "objetivoId": "obj_mwtf7scf_5xows",
-      "descricao": "Definir a criticidade dos ativos",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Definir a criticidade dos ativos DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfdf5c_36u43",
       "objetivoId": "obj_mwtfba6g_a0gqk",
-      "descricao": "Mapear os ativos e estratégias atuais",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Mapear os ativos e estratégias atuais DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfeb85_l2fd5",
       "objetivoId": "obj_mwtfba6g_a0gqk",
-      "descricao": "Definir critérios para seleção da estratégia de manutenção.",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
-      "concluida": false
-    },
-    {
-      "id": "ac_mwtfel2j_9ob2t",
-      "objetivoId": "obj_mwtfba6g_a0gqk",
-      "descricao": "Classificar os ativos entre corretiva",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Definir critérios para seleção da estratégia de manutenção DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfey0d_gbfxx",
       "objetivoId": "obj_mwtfba6g_a0gqk",
-      "descricao": "Classificar os ativos entre corretiva, preventiva, preditiva ou monitoramento contínuo",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Classificar os ativos entre corretiva, preventiva, preditiva ou monitoramento contínuo DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfgbdh_bza5n",
       "objetivoId": "obj_mwtffzrq_1198e",
-      "descricao": "Mapear como as áreas controlam as preventivas",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Mapear como as áreas controlam as preventivas DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfgipu_0ocir",
       "objetivoId": "obj_mwtffzrq_1198e",
       "descricao": "Centralizar o controle das preventivas na GOT",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "responsavel": "Robson",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfgt75_t68q1",
       "objetivoId": "obj_mwtffzrq_1198e",
-      "descricao": "Criar módulo de preventivas no SICOM",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Auxiliar na criação do módulo de preventivas no SICOM DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfhkoa_ni9n6",
       "objetivoId": "obj_mwtfh9t1_o1k6w",
-      "descricao": "Mapear a arborização atual",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Mapear a arborização atual DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfhrfn_hi88b",
       "objetivoId": "obj_mwtfh9t1_o1k6w",
-      "descricao": "Definir a estrutura e os critérios de hierarquização",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Definir a estrutura e os critérios de hierarquização DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfhzea_xmrll",
       "objetivoId": "obj_mwtfh9t1_o1k6w",
-      "descricao": "Revisar e atualizar a arborização no SICOM",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-01-07",
+      "descricao": "Revisar e atualizar a arborização no SICOM DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
@@ -452,7 +493,7 @@
       "objetivoId": "obj_mwtfjnz5_9fw9m",
       "descricao": "Mapear e avaliar os indicadores atuais",
       "responsavel": "Tech",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
@@ -460,7 +501,7 @@
       "objetivoId": "obj_mwtfjnz5_9fw9m",
       "descricao": "Definir indicadores, critérios e metas de acompanhamento",
       "responsavel": "Tech",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
@@ -468,7 +509,7 @@
       "objetivoId": "obj_mwtfjnz5_9fw9m",
       "descricao": "Implantar e divulgar o novo conjunto de indicadores",
       "responsavel": "Tech",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
@@ -476,7 +517,7 @@
       "objetivoId": "obj_mwtfk834_wu7fa",
       "descricao": "Mapear processos não existentes",
       "responsavel": "Jonny",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
@@ -484,7 +525,7 @@
       "objetivoId": "obj_mwtfk834_wu7fa",
       "descricao": "Revisar e padronizar os processos existentes de Homologação, ATE, PoC, SESuite e COPESE",
       "responsavel": "Jonny",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
@@ -492,95 +533,95 @@
       "objetivoId": "obj_mwtfk834_wu7fa",
       "descricao": "Publicar os processos no portal, garantindo transparência e acesso",
       "responsavel": "Jonny",
-      "prazo": "2027-01-07",
+      "prazo": "2027-07-07",
       "concluida": false
     },
     {
       "id": "ac_mwtft9ac_jzhhq",
       "objetivoId": "obj_mwtfr7le_k6sf1",
       "descricao": "Mapear o fluxo atual e identificar lacunas",
-      "responsavel": "Jess",
-      "prazo": "2027-01-07",
+      "responsavel": "Eduardo",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtftkj5_tho0h",
       "objetivoId": "obj_mwtfr7le_k6sf1",
       "descricao": "Definir papéis, etapas, critérios e documentos",
-      "responsavel": "Jess",
-      "prazo": "2027-01-07",
+      "responsavel": "Eduardo",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfu1lq_j20uq",
       "objetivoId": "obj_mwtfr7le_k6sf1",
       "descricao": "Formalizar e publicar o fluxo de contratação",
-      "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "responsavel": "Eduardo",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfun8o_mzo2r",
       "objetivoId": "obj_mwtfrhtb_byhu7",
       "descricao": "Levantar as necessidades de contratação das gerências",
-      "responsavel": "Robson",
-      "prazo": "2027-01-07",
-      "concluida": false
+      "responsavel": "Jonny",
+      "prazo": "2026-12-30",
+      "concluida": true
     },
     {
       "id": "ac_mwtfuvaw_0jxog",
       "objetivoId": "obj_mwtfrhtb_byhu7",
       "descricao": "Priorizar e definir o cronograma anual",
-      "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "responsavel": "Jéssica",
+      "prazo": "2027-01-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfv4z1_mn2ld",
       "objetivoId": "obj_mwtfrhtb_byhu7",
       "descricao": "Consolidar e acompanhar o plano de contratações",
-      "responsavel": "Eduardo",
-      "prazo": "2027-01-07",
+      "responsavel": "Jéssica",
+      "prazo": "2027-01-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfvf3e_q9jc4",
       "objetivoId": "obj_mwtfsu3g_t0fq3",
       "descricao": "Identificar necessidades de capacitação das equipes",
-      "responsavel": "Allan/Sandro/Wanderson",
+      "responsavel": "Jéssica",
       "prazo": "2027-02-04",
       "concluida": false
     },
     {
       "id": "ac_mwtfvn6v_b0wr4",
       "objetivoId": "obj_mwtfsu3g_t0fq3",
-      "descricao": "Desenvolver treinamento sobre responsabilidades e documentos técnicos",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2027-02-04",
+      "descricao": "Viabilizar treinamento sobre responsabilidades e documentos técnicos",
+      "responsavel": "Robson",
+      "prazo": "2027-04-04",
       "concluida": false
     },
     {
       "id": "ac_mwtfvw1l_kat62",
       "objetivoId": "obj_mwtfsu3g_t0fq3",
-      "descricao": "Realizar treinamentos e disponibilizar material de referência.",
-      "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "descricao": "Disponibilizar material de referência.",
+      "responsavel": "Jonny",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfwfgs_h6eof",
       "objetivoId": "obj_mwtfs0r7_djf4p",
       "descricao": "Mapear competências e necessidades de capacitação",
-      "responsavel": "Jess",
-      "prazo": "2027-01-07",
+      "responsavel": "Jéssica",
+      "prazo": "2027-03-30",
       "concluida": false
     },
     {
       "id": "ac_mwtfwnzh_r57di",
       "objetivoId": "obj_mwtfs0r7_djf4p",
       "descricao": "Estruturar trilha de formação em contratação",
-      "responsavel": "Jess",
-      "prazo": "2027-01-07",
+      "responsavel": "Jéssica",
+      "prazo": "2027-05-30",
       "concluida": false
     },
     {
@@ -588,7 +629,7 @@
       "objetivoId": "obj_mwtfs0r7_djf4p",
       "descricao": "Executar treinamentos e avaliar a capacitação",
       "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "prazo": "2027-08-30",
       "concluida": false
     },
     {
@@ -596,7 +637,7 @@
       "objetivoId": "obj_mwtg07mw_nox4b",
       "descricao": "Definir estrutura, participantes e responsabilidades do grupo",
       "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "prazo": "2027-02-07",
       "concluida": false
     },
     {
@@ -604,7 +645,7 @@
       "objetivoId": "obj_mwtg07mw_nox4b",
       "descricao": "Mapear e priorizar as iniciativas de inovação",
       "responsavel": "Jonny",
-      "prazo": "2027-01-07",
+      "prazo": "2027-06-07",
       "concluida": false
     },
     {
@@ -612,15 +653,15 @@
       "objetivoId": "obj_mwtg07mw_nox4b",
       "descricao": "Estabelecer interface com DPIN, GFI e demais áreas de inovação",
       "responsavel": "Jonny",
-      "prazo": "2027-01-07",
+      "prazo": "2027-04-07",
       "concluida": false
     },
     {
       "id": "ac_mwtg2skj_zauog",
       "objetivoId": "obj_mwtg0zhm_jtbn8",
-      "descricao": "Mapear processos e casos de uso aplicáveis à IA",
-      "responsavel": "Tech",
-      "prazo": "2027-01-07",
+      "descricao": "Mapear processos e casos de uso aplicáveis à IA DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-04-30",
       "concluida": false
     },
     {
@@ -628,7 +669,7 @@
       "objetivoId": "obj_mwtg0zhm_jtbn8",
       "descricao": "Priorizar e desenvolver soluções-piloto",
       "responsavel": "Tech",
-      "prazo": "2027-01-07",
+      "prazo": "2027-11-30",
       "concluida": false
     },
     {
@@ -636,31 +677,7 @@
       "objetivoId": "obj_mwtg0zhm_jtbn8",
       "descricao": "Avaliar resultados e implantar as soluções aprovadas",
       "responsavel": "Robson",
-      "prazo": "2027-01-07",
-      "concluida": false
-    },
-    {
-      "id": "ac_mwtg3rql_t4ybw",
-      "objetivoId": "obj_mwtg1d2l_y0jqa",
-      "descricao": "Definir ativo e caso de uso para o piloto",
-      "responsavel": "Sandro",
-      "prazo": "2027-01-07",
-      "concluida": false
-    },
-    {
-      "id": "ac_mwtg3zxt_c6lg1",
-      "objetivoId": "obj_mwtg1d2l_y0jqa",
-      "descricao": "Desenvolver e integrar o modelo Digital Twin",
-      "responsavel": "Sandro",
-      "prazo": "2027-01-07",
-      "concluida": false
-    },
-    {
-      "id": "ac_mwtg48k0_vsyve",
-      "objetivoId": "obj_mwtg1d2l_y0jqa",
-      "descricao": "Validar resultados e definir estratégia de expansão",
-      "responsavel": "Robson",
-      "prazo": "2027-01-07",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
@@ -669,22 +686,22 @@
       "descricao": "Mapear conhecimentos críticos da GOM",
       "responsavel": "Estratégico",
       "prazo": "2026-12-07",
-      "concluida": false
+      "concluida": true
     },
     {
       "id": "ac_mwtg6qdz_7w2a2",
       "objetivoId": "obj_mwtg5168_gmprd",
       "descricao": "Estruturar métodos de registro, compartilhamento e retenção",
       "responsavel": "Jonny",
-      "prazo": "2026-12-07",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg6y78_66kms",
       "objetivoId": "obj_mwtg5168_gmprd",
       "descricao": "Implantar e acompanhar o programa.",
-      "responsavel": "Jonny",
-      "prazo": "2026-12-07",
+      "responsavel": "Robson",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
@@ -692,31 +709,31 @@
       "objetivoId": "obj_mwtg5cy6_gbh4i",
       "descricao": "Apresentar e alinhar o programa com os departamentos",
       "responsavel": "Robson",
-      "prazo": "2026-12-07",
+      "prazo": "2027-05-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg816z_e21v7",
       "objetivoId": "obj_mwtg5cy6_gbh4i",
       "descricao": "Adaptar o modelo às necessidades de cada área",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-07",
+      "responsavel": "Robson",
+      "prazo": "2027-07-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg88an_mzopp",
       "objetivoId": "obj_mwtg5cy6_gbh4i",
       "descricao": "Implantar e acompanhar a adesão ao programa",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-07",
+      "responsavel": "Robson",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg8hzk_sw5sx",
       "objetivoId": "obj_mwtg5x9m_gkqon",
-      "descricao": "Identificar necessidades e níveis de proficiência",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-07",
+      "descricao": "Identificar necessidades e níveis de proficiência DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
@@ -724,39 +741,767 @@
       "objetivoId": "obj_mwtg5x9m_gkqon",
       "descricao": "Estruturar encontros práticos voltados ao ambiente de trabalho",
       "responsavel": "Jonny",
-      "prazo": "2026-12-07",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg8xjz_3j9hi",
       "objetivoId": "obj_mwtg5x9m_gkqon",
       "descricao": "Realizar os encontros e acompanhar a evolução dos participantes",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-07",
+      "responsavel": "Robson",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg97fm_kttpw",
       "objetivoId": "obj_mwtg5mbv_vtgkq",
       "descricao": "Disponibilizar os conteúdos e acompanhar a participação",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-09",
+      "responsavel": "Jonny",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg9fg5_xtvdv",
       "objetivoId": "obj_mwtg5mbv_vtgkq",
-      "descricao": "Estruturar e produzir conteúdos de Microlearning",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-08",
+      "descricao": "Viabilizar conteúdos de Microlearning",
+      "responsavel": "Robson",
+      "prazo": "2027-12-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg9qz5_zfucp",
       "objetivoId": "obj_mwtg5mbv_vtgkq",
-      "descricao": "Mapear temas prioritários para capacitação",
-      "responsavel": "Allan/Sandro/Wanderson",
-      "prazo": "2026-12-07",
+      "descricao": "Mapear temas prioritários para capacitação DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5q79g_95ema",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Cadastrar e classificar os ativos DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5qy10_hr3r3",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Definir a criticidade dos ativos DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5riyx_8u6lt",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Realizar o tageamento dos ativos DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5rrhm_7v7l2",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Realizar o tageamento dos ativos DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-02",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5s26l_u4tg9",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Definir a criticidade dos ativos DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-02",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5sdod_we2xj",
+      "objetivoId": "obj_mwtf7scf_5xows",
+      "descricao": "Cadastrar e classificar os ativos DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-02",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5un5i_3ris4",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Classificar os ativos entre corretiva, preventiva, preditiva ou monitoramento contínuo DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-07-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5uyna_qia0o",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Definir critérios para seleção da estratégia de manutenção DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-07-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5v8ok_x9yni",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Mapear os ativos e estratégias atuais DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-07-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5vg01_aslxp",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Mapear os ativos e estratégias atuais DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-08-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5vvhz_j0kjd",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Definir critérios para seleção da estratégia de manutenção DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-08-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg5wa6z_vakcj",
+      "objetivoId": "obj_mwtfba6g_a0gqk",
+      "descricao": "Classificar os ativos entre corretiva, preventiva, preditiva ou monitoramento contínuo DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-08-01",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg62rpu_zy5cc",
+      "objetivoId": "obj_mwtffzrq_1198e",
+      "descricao": "Auxiliar na criação do módulo de preventivas no SICOM DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg62ziq_3liri",
+      "objetivoId": "obj_mwtffzrq_1198e",
+      "descricao": "Auxiliar na criação do módulo de preventivas no SICOM DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg63eh1_jeocb",
+      "objetivoId": "obj_mwtffzrq_1198e",
+      "descricao": "Mapear como as áreas controlam as preventivas DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg63mov_de3fu",
+      "objetivoId": "obj_mwtffzrq_1198e",
+      "descricao": "Mapear como as áreas controlam as preventivas DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg64ylh_29vuu",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Revisar e atualizar a arborização no SICOM DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg65u5q_zvfee",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Revisar e atualizar a arborização no SICOM DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg666uo_5fgsn",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Mapear a arborização atual DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg66e81_gmu81",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Mapear a arborização atual DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg66no1_rz21u",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Definir a estrutura e os critérios de hierarquização DOTM",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg66vhp_eb7lf",
+      "objetivoId": "obj_mwtfh9t1_o1k6w",
+      "descricao": "Definir a estrutura e os critérios de hierarquização DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6a38g_ymfty",
+      "objetivoId": "obj_mwtfkhw8_nvikj",
+      "descricao": "Revisar repositório de documentos DOTI",
+      "responsavel": "Allan",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6ab1p_00kbf",
+      "objetivoId": "obj_mwtfkhw8_nvikj",
+      "descricao": "Revisar repositório de documentos DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-04-03",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6ajq6_1dve8",
+      "objetivoId": "obj_mwtfkhw8_nvikj",
+      "descricao": "Revisar repositório de documentos DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6lymc_g3n5z",
+      "objetivoId": "obj_mwtg0zhm_jtbn8",
+      "descricao": "Mapear processos e casos de uso aplicáveis à IA DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6m92u_zzhzg",
+      "objetivoId": "obj_mwtg0zhm_jtbn8",
+      "descricao": "Mapear processos e casos de uso aplicáveis à IA DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6qomf_yz13i",
+      "objetivoId": "obj_mwtg5mbv_vtgkq",
+      "descricao": "Mapear temas prioritários para capacitação DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6qw56_2m4tr",
+      "objetivoId": "obj_mwtg5mbv_vtgkq",
+      "descricao": "Mapear temas prioritários para capacitação DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6sjsb_ddlrd",
+      "objetivoId": "obj_mwtg5x9m_gkqon",
+      "descricao": "Identificar necessidades e níveis de proficiência DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg6stue_wusbh",
+      "objetivoId": "obj_mwtg5x9m_gkqon",
+      "descricao": "Identificar necessidades e níveis de proficiência DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg716vu_988vt",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Avaliar conformidade normativa, falhas, extravasamentos recorrentes e modernização na Linha 10",
+      "responsavel": "Sandro",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg71lrl_om3ez",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Definir critérios técnicos de priorização por impacto a passageiros, ativos, recorrência e criticidade",
+      "responsavel": "Sandro",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg71vyy_povgx",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Mapear transbordamentos nas estações da Linha 10-Turquesa com fotos, local e causas",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg728jg_a4cug",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Priorizar pontos críticos em áreas de fluxo, eletroeletrônicos, escadas, elevadores e sistemas sensíveis",
+      "responsavel": "Sandro",
+      "prazo": "2027-07-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg72kiw_ws24u",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Criar soluções de engenharia para drenagem: adequações, detritos, acessos, by-pass e melhorias locais",
+      "responsavel": "Sandro",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg72v83_92vdb",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Estruturar planos de ação para pontos críticos com prioridades, prazos, responsáveis e recursos",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg736xd_z83pa",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Acompanhar tecnicamente com a manutenção a eficácia das obras e a aderência à prevenção",
+      "responsavel": "Sandro",
+      "prazo": "2027-11-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg750aw_3u52a",
+      "objetivoId": "obj_mxg6xs3c_yk3tr",
+      "descricao": "Monitorar indicadores de drenagem e revisar soluções para melhoria contínua e menos falhas",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-31",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg77osw_hdauf",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Acompanhar obras estruturais e atualizar o modelo digital com as condições pós-reabilitação",
+      "responsavel": "Sandro",
+      "prazo": "2027-02-28",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg783e4_hjkdn",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Criar método para comparar campo e modelo digital, garantindo rastreabilidade da evolução",
+      "responsavel": "Sandro",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg78ecw_yn02t",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Definir parâmetros, indicadores e critérios para monitorar integridade, deformações e falhas",
+      "responsavel": "Sandro",
+      "prazo": "2027-05-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg78ori_5fzb3",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Avaliar integração futura de sensores estruturais ao Digital Twin para monitoramento contínuo",
+      "responsavel": "Sandro",
+      "prazo": "2027-07-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg78zwd_xbbdf",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Definir rotina periódica para atualizar o modelo digital e manter aderência ao ativo real",
+      "responsavel": "Sandro",
+      "prazo": "2027-08-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg79axn_w591y",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Usar dados do Digital Twin para inspeções, investimentos, manutenção e ciclo de vida",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg79nud_vqfzg",
+      "objetivoId": "obj_mwtg1d2l_y0jqa",
+      "descricao": "Registrar lições e criar diretrizes para replicar na GOT em pontes, viadutos e passarelas",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-31",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7dkxz_mo8t1",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Mapear conhecimentos e competências internas em NR35 no departamento",
+      "responsavel": "Sandro",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7dxb8_ialfv",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Estruturar programa interno de transferência de conhecimento",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7e9cc_9dbwc",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Realizar treinamentos e dinâmicas práticas",
+      "responsavel": "Sandro",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7eo6c_q3y3k",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Criar padrão técnico de risco, proteção e trabalho em altura em coberturas",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7eypp_kyk71",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Elaborar material técnico de referência sobre trabalho em altura",
+      "responsavel": "Sandro",
+      "prazo": "2027-11-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7f7z1_s8ezz",
+      "objetivoId": "obj_mxg7c5lf_xpihg",
+      "descricao": "Formar equipe multidisciplinar para especificar, implantar e acompanhar trabalho em altura",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7hznt_2u0tz",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Mapear conhecimentos e competências internas em via permanente no departamento",
+      "responsavel": "Sandro",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7ibmv_d895j",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Criar programa interno de transferência sobre trilhos, AMVs e fixações",
+      "responsavel": "Sandro",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7imum_q1vbz",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Fazer treinos práticos em trilhos AREMA e UIC, jacarés, agulhas e AMVs",
+      "responsavel": "Sandro",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7j57v_byyps",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Criar padrão técnico de inspeção, condição e controle de via permanente",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7jgfu_so6la",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Elaborar material técnico sobre via permanente e patologias recorrentes",
+      "responsavel": "Sandro",
+      "prazo": "2027-11-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7jp18_cxvqi",
+      "objetivoId": "obj_mxg7ghim_kqp78",
+      "descricao": "Formar equipe multidisciplinar para especificar, inspecionar e acompanhar via",
+      "responsavel": "Sandro",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7mrbp_ugxcj",
+      "objetivoId": "obj_mwtf67x6_5jvz2",
+      "descricao": "Levantar o modelo atual de contratação e custos de manutenção",
+      "responsavel": "Wanderson",
+      "prazo": "2027-01-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7n2wz_rsbab",
+      "objetivoId": "obj_mwtf67x6_5jvz2",
+      "descricao": "Mapear recursos necessários para internalização (mão de obra, ferramentas, instalações, contratações pontuais, materiais de consumo, insumos e sobressalentes)",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7nc14_aom1i",
+      "objetivoId": "obj_mwtf67x6_5jvz2",
+      "descricao": "Avaliar riscos, impactos operacionais e desempenho esperado dos cenários",
+      "responsavel": "Wanderson",
+      "prazo": "2027-04-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7nl3d_9p4ys",
+      "objetivoId": "obj_mwtf67x6_5jvz2",
+      "descricao": "Elaborar estudo comparativo técnico-econômico entre modelo terceirizado e internalizado",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7nv75_t8vpp",
+      "objetivoId": "obj_mwtf67x6_5jvz2",
+      "descricao": "Emitir relatório conclusivo para subsidiar decisão da Diretoria",
+      "responsavel": "Wanderson",
+      "prazo": "2027-07-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7osco_tvdwx",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Levantar e mapear fluxo atual de homologação de veículos e atividades da engenharia operacional",
+      "responsavel": "Wanderson",
+      "prazo": "2027-02-28",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7p4e0_j6640",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Transferir e consolidar controle de homologações no DOTM com responsabilidades e planilha padrão",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7pfn8_o7coj",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Definir requisitos normativos, regulatórios, contratuais e documentais para homologações",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7pstt_4wyq4",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Definir critérios de aprovação, documentação mínima, análise e atualização de homologações",
+      "responsavel": "Wanderson",
+      "prazo": "2027-07-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7q4qd_tz4r4",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Consolidar histórico e acervo documental de homologações ferroviárias sob gestão do DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7qhdl_f2zqu",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Elaborar procedimento para controle e acompanhamento das homologações",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7qqz0_0ryyj",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Implantar sistemática estruturada de controle e acompanhamento de homologações no DOTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-11-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7qzxi_x4qqx",
+      "objetivoId": "obj_mwtfky51_wetr1",
+      "descricao": "Desenvolver com a TI solução informatizada para automatizar o controle de homologações",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7sdft_7mhcm",
+      "objetivoId": "obj_mxg7rxy2_n5yj7",
+      "descricao": "Levantar tecnologias e requisitos para monitoramento remoto dos rolamentos de ponta de eixo",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7sqqc_iy8x3",
+      "objetivoId": "obj_mxg7rxy2_n5yj7",
+      "descricao": "Definir arquitetura de comunicação para transmissão dos dados aos servidores corporativos da CPTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7szcd_b5z8s",
+      "objetivoId": "obj_mxg7rxy2_n5yj7",
+      "descricao": "Implantar projeto piloto de monitoramento dos rolamentos em frota selecionada",
+      "responsavel": "Wanderson",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7t5ko_zca07",
+      "objetivoId": "obj_mxg7rxy2_n5yj7",
+      "descricao": "Estruturar métricas para o monitoramento do componente",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7tonu_ozu36",
+      "objetivoId": "obj_mxg7rxy2_n5yj7",
+      "descricao": "Desenvolver indicadores e regras para detecção precoce de degradação e suporte à manutenção baseada em condição",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7upud_1dz3q",
+      "objetivoId": "obj_mxg7uf4h_05e45",
+      "descricao": "Mapear e consolidar as informações de carregamento atualmente disponíveis nas frotas",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7uyi1_ge96l",
+      "objetivoId": "obj_mxg7uf4h_05e45",
+      "descricao": "Definir método de transmissão dos dados para os sistemas corporativos da CPTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7v6bo_23l73",
+      "objetivoId": "obj_mxg7uf4h_05e45",
+      "descricao": "Desenvolver metodologia para conversão dos dados de carregamento em indicadores de lotação por carro",
+      "responsavel": "Wanderson",
+      "prazo": "2027-08-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7vdkw_m4y65",
+      "objetivoId": "obj_mxg7uf4h_05e45",
+      "descricao": "Estruturar base de dados e painéis de acompanhamento para análise operacional",
+      "responsavel": "Wanderson",
+      "prazo": "2027-09-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7vlko_ejvx5",
+      "objetivoId": "obj_mxg7uf4h_05e45",
+      "descricao": "Disponibilizar piloto da informação de lotação para suporte à operação e aos passageiros",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-31",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7wdrw_p8gw9",
+      "objetivoId": "obj_mxg7w0sr_yvwf8",
+      "descricao": "Mapear os conhecimentos e competências em instrumentação de material rodante atualmente existentes no departamento",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7wn0s_sc1bu",
+      "objetivoId": "obj_mxg7w0sr_yvwf8",
+      "descricao": "Estruturar programa interno de transferência de conhecimento com especialistas da CPTM",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7ww04_nw5bg",
+      "objetivoId": "obj_mxg7w0sr_yvwf8",
+      "descricao": "Realizar treinamentos sobre sensores, aquisição de dados, telemetria e monitoramento embarcado",
+      "responsavel": "Wanderson",
+      "prazo": "2027-08-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7x76u_0u1l8",
+      "objetivoId": "obj_mxg7w0sr_yvwf8",
+      "descricao": "Elaborar material técnico de referência e banco de conhecimento sobre instrumentação de material rodante",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7xgll_lvqzb",
+      "objetivoId": "obj_mxg7w0sr_yvwf8",
+      "descricao": "Formar equipe multidisciplinar apta a especificar, implantar e acompanhar projetos de instrumentação de material rodante",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7y85p_9745n",
+      "objetivoId": "obj_mxg7xy1p_7p08g",
+      "descricao": "Identificar profissionais com experiência relevante nos sistemas de tração, freio, TCMS, portas, climatização, energia auxiliar e demais sistemas do material rodante",
+      "responsavel": "Wanderson",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7yo7z_7xxgl",
+      "objetivoId": "obj_mxg7xy1p_7p08g",
+      "descricao": "Mapear especialistas das diversas áreas da CPTM e consolidar banco de referências técnicas por especialidade",
+      "responsavel": "Wanderson",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7yvzk_7hg74",
+      "objetivoId": "obj_mxg7xy1p_7p08g",
+      "descricao": "Avaliar oportunidades de integração dos especialistas identificados aos projetos do DOTM e promover intercâmbio de conhecimentos sobre os sistemas ferroviários",
+      "responsavel": "Wanderson",
+      "prazo": "2027-08-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7z9m8_8bi1z",
+      "objetivoId": "obj_mxg7xy1p_7p08g",
+      "descricao": "Consolidar repositório de lições aprendidas, estudos, apresentações, especificações e documentação técnica produzida pelos especialistas",
+      "responsavel": "Wanderson",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxg7zhqx_8qgxl",
+      "objetivoId": "obj_mxg7xy1p_7p08g",
+      "descricao": "Promover ações de transferência de conhecimento, capacitação técnica e formação de sucessores utilizando a rede de especialistas mapeada",
+      "responsavel": "Wanderson",
+      "prazo": "2027-12-30",
       "concluida": false
     }
   ]

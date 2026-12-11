@@ -2,12 +2,12 @@
   "meta": {
     "aplicacao": "Painel de Metas Estratégicas",
     "versao": "1.0",
-    "exportadoEm": "2026-12-09T14:25:06.805Z",
+    "exportadoEm": "2026-12-11T17:53:54.047Z",
     "resumo": {
-      "totalEixos": 6,
-      "totalObjetivos": 30,
+      "totalEixos": 7,
+      "totalObjetivos": 29,
       "objetivosConcluidos": 0,
-      "totalAcoes": 156,
+      "totalAcoes": 148,
       "percentualGlobal": 0
     }
   },
@@ -41,6 +41,11 @@
       "id": "eixo_mwtg4p4o_6omhv",
       "titulo": "Pessoas e Desenvolvimento Técnico",
       "descricao": "Preservar e multiplicar conhecimento de engenharia e implementar o programa de Gestão de Conhecimento"
+    },
+    {
+      "id": "eixo_mxixocwb_3ibks",
+      "titulo": "Estudos e Projetos Externos",
+      "descricao": "Conduzir estudos externos e parcerias técnicas para modernização e melhoria dos sistemas"
     }
   ],
   "objetivos": [
@@ -213,22 +218,8 @@
       "descritivo": "Programa para identificar, tratar e controlar transbordamentos em coberturas da L10, reduzindo riscos operacionais, impactos a passageiros e danos, e elevando a confiabilidade da drenagem"
     },
     {
-      "id": "obj_mxg7c5lf_xpihg",
-      "eixoId": "eixo_mwtg4p4o_6omhv",
-      "titulo": "Desenvolver soluções para trabalho seguro em altura, em conformidade com a NR35",
-      "equipe": "DOTV",
-      "descritivo": "Capacitar profissionais para avaliar riscos em altura em coberturas, garantindo segurança e normas"
-    },
-    {
-      "id": "obj_mxg7ghim_kqp78",
-      "eixoId": "eixo_mwtg4p4o_6omhv",
-      "titulo": "Desenvolver competências técnicas em componentes de via permanente",
-      "equipe": "DOTV",
-      "descritivo": "Capacitar profissionais em via permanente, AMVs, trilhos, fixações e superestrutura para segurança e confiabilidade"
-    },
-    {
       "id": "obj_mxg7rxy2_n5yj7",
-      "eixoId": "eixo_mwtdrpgt_xtfwx",
+      "eixoId": "eixo_mwtfzsok_gjeld",
       "titulo": "Implantar solução de monitoramento remoto de componentes críticos da frota",
       "equipe": "DOTM",
       "descritivo": "Desenvolver capacidade de monitoramento contínuo da condição dos ativos ferroviários para suporte à manutenção preditiva e aumento da confiabilidade da frota"
@@ -241,18 +232,25 @@
       "descritivo": "Utilizar os dados de carregamento já disponíveis nos trens para geração e disponibilização de informações de lotação em tempo real"
     },
     {
-      "id": "obj_mxg7w0sr_yvwf8",
+      "id": "obj_mxix7m6l_ikyxr",
       "eixoId": "eixo_mwtg4p4o_6omhv",
-      "titulo": "Disseminar o conhecimento em instrumentação de material rodante",
-      "equipe": "DOTM",
-      "descritivo": "Ampliar a capacitação técnica da equipe em instrumentação ferroviária, reduzindo a dependência de conhecimento concentrado e fortalecendo a capacidade de desenvolvimento de soluções de monitoramento e aquisição de dados"
+      "titulo": "Capacitação e Disseminação Técnica em Diagnóstico de Ativos",
+      "equipe": "DOTI",
+      "descritivo": "Capacitar e disseminar conhecimento técnico em diagnóstico de transformadores e gestão do Prontuário de Instalações Elétricas"
     },
     {
-      "id": "obj_mxg7xy1p_7p08g",
-      "eixoId": "eixo_mwtg4p4o_6omhv",
-      "titulo": "Estruturar Rede de Especialistas em Sistemas de Material Rodante",
-      "equipe": "DOTM",
-      "descritivo": "Identificar, preservar e disseminar o conhecimento técnico especializado existente na CPTM sobre os sistemas dos trens, fortalecendo a capacidade técnica da organização"
+      "id": "obj_mxixp6ac_jm8ac",
+      "eixoId": "eixo_mxixocwb_3ibks",
+      "titulo": "Estudos e Projetos da EFCJ",
+      "equipe": "GOT",
+      "descritivo": "Prospectar soluções tecnológicas, conduzir estudos de viabilidade e gerenciar interfaces com a EFCJ para modernização e melhoria contínua dos sistemas"
+    },
+    {
+      "id": "obj_mxja80cv_ivbry",
+      "eixoId": "eixo_mwtfj8na_asj7x",
+      "titulo": "Ciclo de revisão de documentações técnicas",
+      "equipe": "GOT",
+      "descritivo": "Assegurar a rastreabilidade e o uso de documentos em sua última revisão válida no campo"
     }
   ],
   "acoes": [
@@ -707,24 +705,24 @@
     {
       "id": "ac_mwtg7td4_d0tzt",
       "objetivoId": "obj_mwtg5cy6_gbh4i",
-      "descricao": "Apresentar e alinhar o programa com os departamentos",
-      "responsavel": "Robson",
+      "descricao": "Desenvolver soluções em edificações para trabalho seguro em altura, em conformidade com a NR35",
+      "responsavel": "Sandro",
       "prazo": "2027-05-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg816z_e21v7",
       "objetivoId": "obj_mwtg5cy6_gbh4i",
-      "descricao": "Adaptar o modelo às necessidades de cada área",
-      "responsavel": "Robson",
+      "descricao": "Desenvolver competências técnicas em componentes de via permanente",
+      "responsavel": "Sandro",
       "prazo": "2027-07-30",
       "concluida": false
     },
     {
       "id": "ac_mwtg88an_mzopp",
       "objetivoId": "obj_mwtg5cy6_gbh4i",
-      "descricao": "Implantar e acompanhar a adesão ao programa",
-      "responsavel": "Robson",
+      "descricao": "Disseminar o conhecimento em instrumentação de material rodante",
+      "responsavel": "Wanderson",
       "prazo": "2027-12-30",
       "concluida": false
     },
@@ -1145,102 +1143,6 @@
       "concluida": false
     },
     {
-      "id": "ac_mxg7dkxz_mo8t1",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Mapear conhecimentos e competências internas em NR35 no departamento",
-      "responsavel": "Sandro",
-      "prazo": "2027-03-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7dxb8_ialfv",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Estruturar programa interno de transferência de conhecimento",
-      "responsavel": "Sandro",
-      "prazo": "2027-06-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7e9cc_9dbwc",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Realizar treinamentos e dinâmicas práticas",
-      "responsavel": "Sandro",
-      "prazo": "2027-09-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7eo6c_q3y3k",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Criar padrão técnico de risco, proteção e trabalho em altura em coberturas",
-      "responsavel": "Sandro",
-      "prazo": "2027-10-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7eypp_kyk71",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Elaborar material técnico de referência sobre trabalho em altura",
-      "responsavel": "Sandro",
-      "prazo": "2027-11-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7f7z1_s8ezz",
-      "objetivoId": "obj_mxg7c5lf_xpihg",
-      "descricao": "Formar equipe multidisciplinar para especificar, implantar e acompanhar trabalho em altura",
-      "responsavel": "Sandro",
-      "prazo": "2027-12-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7hznt_2u0tz",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Mapear conhecimentos e competências internas em via permanente no departamento",
-      "responsavel": "Sandro",
-      "prazo": "2027-03-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7ibmv_d895j",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Criar programa interno de transferência sobre trilhos, AMVs e fixações",
-      "responsavel": "Sandro",
-      "prazo": "2027-06-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7imum_q1vbz",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Fazer treinos práticos em trilhos AREMA e UIC, jacarés, agulhas e AMVs",
-      "responsavel": "Sandro",
-      "prazo": "2027-09-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7j57v_byyps",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Criar padrão técnico de inspeção, condição e controle de via permanente",
-      "responsavel": "Sandro",
-      "prazo": "2027-10-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7jgfu_so6la",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Elaborar material técnico sobre via permanente e patologias recorrentes",
-      "responsavel": "Sandro",
-      "prazo": "2027-11-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7jp18_cxvqi",
-      "objetivoId": "obj_mxg7ghim_kqp78",
-      "descricao": "Formar equipe multidisciplinar para especificar, inspecionar e acompanhar via",
-      "responsavel": "Sandro",
-      "prazo": "2027-12-30",
-      "concluida": false
-    },
-    {
       "id": "ac_mxg7mrbp_ugxcj",
       "objetivoId": "obj_mwtf67x6_5jvz2",
       "descricao": "Levantar o modelo atual de contratação e custos de manutenção",
@@ -1425,83 +1327,115 @@
       "concluida": false
     },
     {
-      "id": "ac_mxg7wdrw_p8gw9",
-      "objetivoId": "obj_mxg7w0sr_yvwf8",
-      "descricao": "Mapear os conhecimentos e competências em instrumentação de material rodante atualmente existentes no departamento",
-      "responsavel": "Wanderson",
-      "prazo": "2027-03-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7wn0s_sc1bu",
-      "objetivoId": "obj_mxg7w0sr_yvwf8",
-      "descricao": "Estruturar programa interno de transferência de conhecimento com especialistas da CPTM",
-      "responsavel": "Wanderson",
-      "prazo": "2027-06-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7ww04_nw5bg",
-      "objetivoId": "obj_mxg7w0sr_yvwf8",
-      "descricao": "Realizar treinamentos sobre sensores, aquisição de dados, telemetria e monitoramento embarcado",
-      "responsavel": "Wanderson",
-      "prazo": "2027-08-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7x76u_0u1l8",
-      "objetivoId": "obj_mxg7w0sr_yvwf8",
-      "descricao": "Elaborar material técnico de referência e banco de conhecimento sobre instrumentação de material rodante",
-      "responsavel": "Wanderson",
-      "prazo": "2027-10-30",
-      "concluida": false
-    },
-    {
-      "id": "ac_mxg7xgll_lvqzb",
-      "objetivoId": "obj_mxg7w0sr_yvwf8",
-      "descricao": "Formar equipe multidisciplinar apta a especificar, implantar e acompanhar projetos de instrumentação de material rodante",
+      "id": "ac_mxiwzpkc_xtsxf",
+      "objetivoId": "obj_mwtg5cy6_gbh4i",
+      "descricao": "Estruturar Rede de Especialistas em Sistemas de Material Rodante",
       "responsavel": "Wanderson",
       "prazo": "2027-12-30",
       "concluida": false
     },
     {
-      "id": "ac_mxg7y85p_9745n",
-      "objetivoId": "obj_mxg7xy1p_7p08g",
-      "descricao": "Identificar profissionais com experiência relevante nos sistemas de tração, freio, TCMS, portas, climatização, energia auxiliar e demais sistemas do material rodante",
+      "id": "ac_mxix7xva_8zu5p",
+      "objetivoId": "obj_mxix7m6l_ikyxr",
+      "descricao": "Mapear as lacunas de conhecimento técnico da equipe em relação à análise de ensaios de transformadores",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxix869a_0qgnx",
+      "objetivoId": "obj_mxix7m6l_ikyxr",
+      "descricao": "Consolidar materiais de referência, normas técnicas e históricos de laudos reais para servirem de base de estudo",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxix8fva_zy7ne",
+      "objetivoId": "obj_mxix7m6l_ikyxr",
+      "descricao": "Estruturar o cronograma e a trilha de aprendizagem, definindo os temas prioritários e o público-alvo de cada sessão",
+      "responsavel": "Allan",
+      "prazo": "2027-06-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxix8o9j_s55yt",
+      "objetivoId": "obj_mxix7m6l_ikyxr",
+      "descricao": "Elaborar um roteiro padrão para facilitar a leitura e interpretação crítica de laudos físico-químicos e elétricos.",
+      "responsavel": "Allan",
+      "prazo": "2027-06-03",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxj9nzmn_soavw",
+      "objetivoId": "obj_mxixp6ac_jm8ac",
+      "descricao": "Estudar e definir projeto de material rodante",
       "responsavel": "Wanderson",
       "prazo": "2027-03-30",
       "concluida": false
     },
     {
-      "id": "ac_mxg7yo7z_7xxgl",
-      "objetivoId": "obj_mxg7xy1p_7p08g",
-      "descricao": "Mapear especialistas das diversas áreas da CPTM e consolidar banco de referências técnicas por especialidade",
-      "responsavel": "Wanderson",
+      "id": "ac_mxj9oahz_tg87l",
+      "objetivoId": "obj_mxixp6ac_jm8ac",
+      "descricao": "Estudar e definir projeto de via permanente",
+      "responsavel": "Sandro",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxj9op08_qk5sj",
+      "objetivoId": "obj_mxixp6ac_jm8ac",
+      "descricao": "Estudar e definir projeto de rede aérea",
+      "responsavel": "Allan",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxj9owpt_sewe0",
+      "objetivoId": "obj_mxixp6ac_jm8ac",
+      "descricao": "Estudar e definir projeto de elétrica, telecom e sinalização",
+      "responsavel": "Allan",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxja8v6h_tpuuv",
+      "objetivoId": "obj_mxja80cv_ivbry",
+      "descricao": "Alinhar com o Cedoc a configuração de notificações automáticas para as equipes sempre que um documento sofrer alteração ou ganhar nova revisão",
+      "responsavel": "Robson",
       "prazo": "2027-06-30",
       "concluida": false
     },
     {
-      "id": "ac_mxg7yvzk_7hg74",
-      "objetivoId": "obj_mxg7xy1p_7p08g",
-      "descricao": "Avaliar oportunidades de integração dos especialistas identificados aos projetos do DOTM e promover intercâmbio de conhecimentos sobre os sistemas ferroviários",
-      "responsavel": "Wanderson",
-      "prazo": "2027-08-30",
+      "id": "ac_mxja97ft_2dznt",
+      "objetivoId": "obj_mxja80cv_ivbry",
+      "descricao": "Estabelecer um processo obrigatório de recolhimento, devolução ou destruição comprovada das vias físicas antigas de documentos em campo",
+      "responsavel": "Robson",
+      "prazo": "2027-06-30",
       "concluida": false
     },
     {
-      "id": "ac_mxg7z9m8_8bi1z",
-      "objetivoId": "obj_mxg7xy1p_7p08g",
-      "descricao": "Consolidar repositório de lições aprendidas, estudos, apresentações, especificações e documentação técnica produzida pelos especialistas",
-      "responsavel": "Wanderson",
+      "id": "ac_mxja9qpm_clabk",
+      "objetivoId": "obj_mxja80cv_ivbry",
+      "descricao": "Auditar a documentação em campo ao criar rotinas de verificação rápida para confirmar que a manutenção está trabalhando apenas com a versão atualizada DOTI",
+      "responsavel": "Allan",
       "prazo": "2027-10-30",
       "concluida": false
     },
     {
-      "id": "ac_mxg7zhqx_8qgxl",
-      "objetivoId": "obj_mxg7xy1p_7p08g",
-      "descricao": "Promover ações de transferência de conhecimento, capacitação técnica e formação de sucessores utilizando a rede de especialistas mapeada",
+      "id": "ac_mxjaa8yb_enkf0",
+      "objetivoId": "obj_mxja80cv_ivbry",
+      "descricao": "Auditar a documentação em campo ao criar rotinas de verificação rápida para confirmar que a manutenção está trabalhando apenas com a versão atualizada DOTV",
+      "responsavel": "Sandro",
+      "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxjaahff_u1l06",
+      "objetivoId": "obj_mxja80cv_ivbry",
+      "descricao": "Auditar a documentação em campo ao criar rotinas de verificação rápida para confirmar que a manutenção está trabalhando apenas com a versão atualizada DOTM",
       "responsavel": "Wanderson",
-      "prazo": "2027-12-30",
+      "prazo": "2027-10-30",
       "concluida": false
     }
   ]

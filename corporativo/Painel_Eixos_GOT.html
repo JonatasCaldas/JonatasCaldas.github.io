@@ -1970,7 +1970,7 @@
                 <input
                   type="text"
                   value="${escapeHtml(uiState.searchQuery)}"
-                  oninput="updateFilter('searchQuery', this.value)"
+                  oninput="handleSearchInput(this.value)"
                   placeholder="Buscar eixo, objetivo, ação ou responsável..."
                   class="w-full rounded-lg border border-zinc-200 bg-white pl-9 pr-8 py-2 text-xs text-zinc-950 placeholder:text-zinc-400 focus:border-zinc-950 focus:outline-none focus:ring-2 focus:ring-zinc-950/10"
                 />
@@ -2330,6 +2330,21 @@
     function updateFilter(key, value) {
       uiState[key] = value;
       renderApp();
+    }
+
+    let searchInputTimer = null;
+
+    function handleSearchInput(value) {
+      window.clearTimeout(searchInputTimer);
+      searchInputTimer = window.setTimeout(() => {
+        uiState.searchQuery = value;
+        renderApp();
+        const input = document.querySelector('input[oninput="handleSearchInput(this.value)"]');
+        if (input) {
+          input.focus();
+          input.setSelectionRange(input.value.length, input.value.length);
+        }
+      }, 300);
     }
 
     function clearAllFilters() {

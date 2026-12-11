@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Planejamento de Contratações 2027
+  </title>
+  <style>
+   :root{--bg:#f4f5f6;--surface:#fff;--surface2:#f8f9fa;--line:#dde1e5;--text:#20252a;--muted:#66717c;--soft:#8b949e;--accent:#b3222b;--accent2:#7f1820;--good:#237a53;--warn:#a76513;--bad:#a42d36;--radius:14px;--shadow:0 1px 2px rgba(20,25,30,.05)}*{box-sizing:border-box}body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}button,input,select{font:inherit}button:focus-visible,input:focus-visible,select:focus-visible,.row:focus-visible{outline:3px solid rgba(179,34,43,.22);outline-offset:2px}.app{min-height:100vh}.top{height:64px;background:#24292e;color:white;display:flex;align-items:center;padding:0 28px;gap:16px;position:sticky;top:0;z-index:20}.mark{width:28px;height:28px;border:2px solid #fff;border-radius:8px;display:grid;place-items:center;font-weight:600}.brand{font-size:16px;font-weight:600}.brand small{display:block;color:#b9c0c6;font-weight:400;font-size:12px}.top .spacer{flex:1}.iconbtn,.btn{height:36px;border:1px solid #596168;border-radius:9px;background:transparent;color:inherit;padding:0 12px;cursor:pointer;transition:background .16s,border-color .16s}.iconbtn:hover,.btn:hover{background:#343a40}.layout{display:grid;grid-template-columns:256px minmax(0,1fr);max-width:1600px;margin:auto}.side{padding:24px 16px;border-right:1px solid var(--line);min-height:calc(100vh - 64px);background:#f7f8f9;position:sticky;top:64px;height:calc(100vh - 64px);overflow:auto}.side h2{font-size:13px;font-weight:600;margin:0 8px 12px}.filter{margin:0 0 16px}.filter label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}.control{width:100%;height:38px;border:1px solid var(--line);border-radius:9px;background:var(--surface);padding:0 10px;color:var(--text)}.check{display:flex;gap:8px;align-items:flex-start;color:var(--muted);font-size:12px}.check input{margin-top:3px}.clear{width:100%;border:0;background:#e8ebee;color:#313840;height:36px;border-radius:9px;cursor:pointer}.main{padding:28px 32px 48px;min-width:0}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:24px}.hero h1{font-size:28px;line-height:1.15;font-weight:600;margin:0 0 6px}.hero p{margin:0;color:var(--muted)}.scope{color:var(--muted);font-size:12px;text-align:right}.kpis{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;gap:12px;margin-bottom:16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.kpi{padding:20px;min-height:112px}.kpi .label{color:var(--muted);font-size:12px;margin-bottom:10px}.kpi .value{font-size:26px;font-weight:600;line-height:1.1}.kpi .note{color:var(--soft);font-size:12px;margin-top:8px}.grid-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:16px;margin-bottom:16px}.panel{padding:20px;min-width:0}.panelhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.panelhead h2{font-size:16px;font-weight:600;margin:0}.panelhead p{font-size:12px;color:var(--muted);margin:3px 0 0}.legend{display:flex;gap:12px;color:var(--muted);font-size:12px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}.chart{height:278px;position:relative}.chart svg{width:100%;height:100%;overflow:visible}.axis{fill:var(--soft);font-size:11px}.grid{stroke:#e7eaed;stroke-width:1}.bar{fill:#cfd4d9}.bar.active{fill:var(--accent)}.bar:hover{fill:var(--accent2)}.rank{display:flex;flex-direction:column;gap:14px}.rankrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.rankname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rankval{font-weight:500}.track{grid-column:1/-1;height:5px;background:#eceff1;border-radius:4px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent);border-radius:4px}.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}.timeline{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;align-items:end;height:150px;padding-top:10px}.mbar{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;color:var(--soft);font-size:10px}.mbar i{display:block;width:100%;max-width:28px;background:#d5d9dd;border-radius:5px 5px 2px 2px;min-height:2px;position:relative}.mbar i.hot{background:var(--accent)}.mbar span{writing-mode:vertical-rl;transform:rotate(180deg);height:22px}.quality{padding:16px 20px;display:flex;gap:16px;align-items:center;margin-bottom:16px;border-left:4px solid var(--warn)}.quality strong{font-weight:600}.quality p{margin:2px 0 0;color:var(--muted);font-size:12px}.tablecard{overflow:hidden}.tabletools{display:flex;gap:10px;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--line)}.search{max-width:360px}.count{color:var(--muted);align-self:center;font-size:12px}.tablewrap{overflow:auto;max-height:520px}table{width:100%;border-collapse:collapse;min-width:900px}th{position:sticky;top:0;background:#f4f6f7;color:var(--muted);font-size:12px;font-weight:500;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);z-index:2}td{padding:12px 14px;border-bottom:1px solid #edf0f2;vertical-align:top}.service{font-weight:500;max-width:440px}.person{color:var(--muted);font-size:12px;margin-top:3px}.money{text-align:right;white-space:nowrap;font-weight:500}.date{white-space:nowrap}.tag{display:inline-block;background:#eef0f2;color:#56616b;border-radius:6px;padding:3px 7px;font-size:11px}.invalid{background:#fff7ed}.empty{padding:36px;text-align:center;color:var(--muted)}.modal{position:fixed;inset:0;background:rgba(15,18,20,.48);display:none;align-items:center;justify-content:center;padding:20px;z-index:40}.modal.open{display:flex}.dialog{width:min(720px,100%);max-height:85vh;overflow:auto;background:white;border-radius:16px;padding:24px;box-shadow:0 16px 50px rgba(0,0,0,.2)}.dialog h2{margin:0 36px 16px 0;font-size:20px}.dialog h3{font-size:13px;margin:18px 0 6px}.dialog p{margin:0;color:var(--muted);white-space:pre-wrap}.close{float:right;border:0;background:#eee;border-radius:8px;width:32px;height:32px;cursor:pointer}@media(max-width:1050px){.kpis{grid-template-columns:1fr 1fr}.grid-main,.duo{grid-template-columns:1fr}}@media(max-width:760px){.top{padding:0 16px}.layout{display:block}.side{position:static;height:auto;min-height:0;border-right:0;border-bottom:1px solid var(--line);display:none}.side.open{display:block}.main{padding:20px 16px 36px}.hero{align-items:flex-start;flex-direction:column}.scope{text-align:left}.kpis{grid-template-columns:1fr 1fr}.kpi{padding:16px;min-height:100px}.kpi .value{font-size:22px}.panel{padding:16px}.tabletools{flex-direction:column}.search{max-width:none}}@media(max-width:430px){.kpis{grid-template-columns:1fr}.brand small{display:none}}
+
+.donut-layout{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;align-items:center;min-height:160px}
+.donut-chart{width:160px;height:160px;position:relative}
+.donut-chart svg{display:block;width:100%;height:100%}
+.donut-segment{transition:opacity .16s ease}
+.donut-segment:hover{opacity:.78}
+.donut-center{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
+.donut-center strong{font-size:24px;font-weight:600;line-height:1}
+.donut-center span{color:var(--muted);font-size:11px;margin-top:5px}
+.donut-legend{display:flex;flex-direction:column;gap:10px}
+.donut-legend-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:8px;border-bottom:1px solid #edf0f2;font-size:12px}
+.donut-legend-row:last-child{padding-bottom:0;border-bottom:0}
+.donut-key{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.donut-key i{width:9px;height:9px;border-radius:50%;flex:none}
+.donut-legend-row strong{font-weight:600;white-space:nowrap}
+.donut-legend-row small{color:var(--soft);font-weight:400;margin-left:4px}
+.quality{margin-top:16px;margin-bottom:0}
+@media(max-width:520px){.donut-layout{grid-template-columns:1fr;justify-items:center}.donut-legend{width:100%}}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js">
+  </script>
+ </head>
+ <body>
+  <div class="app">
+   <header class="top">
+    <div class="mark">
+     10
+    </div>
+    <div class="brand">
+     Planejamento de Contratações
+     <small>
+      Linha 10 · ciclo 2027
+     </small>
+    </div>
+    <div class="spacer">
+    </div>
+    <input accept=".xlsx,.xls" hidden="" id="excelInput" type="file"/>
+    <button class="iconbtn" id="importBtn" type="button">
+     Importar
+    </button>
+    <button class="btn" id="exportBtn">
+     Exportar
+    </button>
+   </header>
+   <div class="layout">
+    <aside class="side" id="sidebar">
+     <h2>
+      Refinar análise
+     </h2>
+     <div class="filter">
+      <label for="year">
+       Ano de vigência
+      </label>
+      <select class="control" id="year">
+       <option value="">
+        Todos
+       </option>
+      </select>
+     </div>
+     <div class="filter">
+      <label for="owner">
+       Solicitante
+      </label>
+      <select class="control" id="owner">
+       <option value="">
+        Todos
+       </option>
+      </select>
+     </div>
+     <div class="filter">
+      <label for="category">
+       Categoria inferida
+      </label>
+      <select class="control" id="category">
+       <option value="">
+        Todas
+       </option>
+      </select>
+     </div>
+     <div class="filter">
+      <label for="similar">
+       Contratação similar
+      </label>
+      <select class="control" id="similar">
+       <option value="">
+        Todas
+       </option>
+      </select>
+     </div>
+     <div class="filter">
+      <label for="budget">
+       Faixa orçamentária
+      </label>
+      <select class="control" id="budget">
+       <option value="">
+        Todas
+       </option>
+       <option value="0-500000">
+        Até R$ 500 mil
+       </option>
+       <option value="500000-2000000">
+        R$ 500 mil a R$ 2 mi
+       </option>
+       <option value="2000000-10000000">
+        R$ 2 mi a R$ 10 mi
+       </option>
+       <option value="10000000-Infinity">
+        Acima de R$ 10 mi
+       </option>
+      </select>
+     </div>
+     <button class="clear" id="clearBtn">
+      Limpar filtros
+     </button>
+    </aside>
+    <main class="main">
+     <section class="hero">
+      <div>
+       <h1>
+        Carteira de contratações da manutenção
+       </h1>
+       <p>
+        Leitura gerencial de demanda, orçamento e vigência prevista
+       </p>
+      </div>
+      <div class="scope" id="scope">
+       Aguardando importação
+      </div>
+     </section>
+     <section class="kpis">
+      <article class="card kpi">
+       <div class="label">
+        Demandas válidas
+       </div>
+       <div class="value" id="kCount">
+        -
+       </div>
+       <div class="note" id="kCountNote">
+        de 102 registros
+       </div>
+      </article>
+      <article class="card kpi">
+       <div class="label">
+        Orçamento estimado
+       </div>
+       <div class="value" id="kBudget">
+        -
+       </div>
+       <div class="note" id="kBudgetNote">
+        soma das estimativas informadas
+       </div>
+      </article>
+      <article class="card kpi">
+       <div class="label">
+        Valor médio
+       </div>
+       <div class="value" id="kAvg">
+        -
+       </div>
+       <div class="note">
+        por demanda com valor informado
+       </div>
+      </article>
+      <article class="card kpi">
+       <div class="label">
+        Concentração principal
+       </div>
+       <div class="value" id="kTop">
+        -
+       </div>
+       <div class="note" id="kTopNote">
+        solicitante com maior orçamento
+       </div>
+      </article>
+     </section>
+     <section class="grid-main">
+      <article class="card panel">
+       <div class="panelhead">
+        <div>
+         <h2>
+          Orçamento por mês de vigência
+         </h2>
+         <p>
+          Distribuição das estimativas para o período filtrado
+         </p>
+        </div>
+        <div class="legend">
+         <span>
+          <i class="dot" style="background:var(--accent)">
+          </i>
+          Maior mês
+         </span>
+        </div>
+       </div>
+       <div class="chart" id="monthChart">
+       </div>
+      </article>
+      <article class="card panel">
+       <div class="panelhead">
+        <div>
+         <h2>
+          Maiores solicitantes
+         </h2>
+         <p>
+          Participação no orçamento estimado
+         </p>
+        </div>
+       </div>
+       <div class="rank" id="ownerRank">
+       </div>
+      </article>
+     </section>
+     <section class="duo">
+      <article class="card panel">
+       <div class="panelhead">
+        <div>
+         <h2>
+          Agenda anual de início de vigências
+         </h2>
+         <p>
+          Quantidade de demandas por mês
+         </p>
+        </div>
+       </div>
+       <div class="timeline" id="timeline">
+       </div>
+      </article>
+      <article class="card panel">
+       <div class="panelhead">
+        <div>
+         <h2>
+          Experiência em contratação similar
+         </h2>
+         <p>
+          Distribuição das respostas informadas nas demandas
+         </p>
+        </div>
+       </div>
+       <div id="similarity">
+       </div>
+      </article>
+     </section>
+     <section class="card tablecard">
+      <div class="tabletools">
+       <input aria-label="Pesquisar demandas" class="control search" id="search" placeholder="Pesquisar serviço, escopo, local ou solicitante" type="search"/>
+       <div class="count" id="resultCount">
+       </div>
+      </div>
+      <div class="tablewrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           ID
+          </th>
+          <th>
+           Serviço e solicitante
+          </th>
+          <th>
+           Categoria
+          </th>
+          <th>
+           Vigência
+          </th>
+          <th style="text-align:right">
+           Orçamento
+          </th>
+         </tr>
+        </thead>
+        <tbody id="tbody">
+        </tbody>
+       </table>
+       <div class="empty" hidden="" id="empty">
+        Nenhum registro encontrado
+       </div>
+      </div>
+     </section>
+     <footer class="card quality">
+      <div>
+       <strong>
+        Qualidade da base
+       </strong>
+       <p id="qualityText">
+        Importe um arquivo Excel com a estrutura da base para carregar o dashboard. Após a importação, os dados serão preservados neste navegador.
+       </p>
+      </div>
+     </footer>
+    </main>
+   </div>
+  </div>
+  <div aria-labelledby="modalTitle" aria-modal="true" class="modal" id="modal" role="dialog">
+   <div class="dialog">
+    <button aria-label="Fechar" class="close" id="modalClose">
+     ×
+    </button>
+    <h2 id="modalTitle">
+    </h2>
+    <div id="modalContent">
+    </div>
+   </div>
+  </div>
+  <script>
+   // Estado e seletores
+let data = [];
+const STORAGE_KEY='planejamentoContratacoes2027.v1';
+const BACKUP_FILE_NAME='backup_painel_contratacoes.txt';
+const BACKUP_URL = new URL('./backup_painel_contratacoes.txt', window.location.href).href;
+const $=s=>document.querySelector(s), fmtBRL=n=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0}).format(n||0), compact=n=>new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1}).format(n||0), fmtDate=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+const filters={year:$('#year'),owner:$('#owner'),category:$('#category'),similar:$('#similar'),budget:$('#budget'),search:$('#search')};
+// Filtros e estado da interface
+function options(el,vals){vals.filter(Boolean).sort((a,b)=>String(a).localeCompare(String(b),'pt-BR')).forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;el.appendChild(o)})}
+function refreshFilterOptions(){
+  [filters.year,filters.owner,filters.category,filters.similar].forEach(el=>{while(el.options.length>1)el.remove(1)});
+  options(filters.year,[...new Set(data.map(d=>d.vigencia.slice(0,4)))]);
+  options(filters.owner,[...new Set(data.map(d=>d.nome))]);
+  options(filters.category,[...new Set(data.map(d=>d.categoria))]);
+  options(filters.similar,[...new Set(data.map(d=>d.similaridade))]);
+}
+function current(){let q=filters.search.value.trim().toLocaleLowerCase('pt-BR');let [lo,hi]=filters.budget.value?filters.budget.value.split('-').map(Number):[-Infinity,Infinity];return data.filter(d=>d.valido&&(!filters.year.value||d.vigencia.startsWith(filters.year.value))&&(!filters.owner.value||d.nome===filters.owner.value)&&(!filters.category.value||d.categoria===filters.category.value)&&(!filters.similar.value||d.similaridade===filters.similar.value)&&(!filters.budget.value||(d.orcamento>=lo&&d.orcamento<hi))&&(!q||[d.servico,d.escopo,d.necessidade,d.nome,d.categoria].join(' ').toLocaleLowerCase('pt-BR').includes(q)))}
+function aggregate(arr,key){const m={};arr.forEach(d=>{const k=key(d);if(!k)return;m[k]=(m[k]||0)+(d.orcamento||0)});return m}
+// Renderizacao do dashboard
+function render(){const a=current(), budgets=a.filter(d=>Number.isFinite(d.orcamento)), total=budgets.reduce((s,d)=>s+d.orcamento,0);$('#kCount').textContent=a.length;$('#kCountNote').textContent=`de ${data.length} registros importados`;$('#kBudget').textContent=fmtBRL(total);$('#kAvg').textContent=fmtBRL(budgets.length?total/budgets.length:0);let owners=Object.entries(aggregate(a,d=>d.nome)).sort((x,y)=>y[1]-x[1]);$('#kTop').textContent=owners[0]?compact(owners[0][1]):'—';$('#kTopNote').textContent=owners[0]?owners[0][0]:'sem dados';$('#scope').textContent=`${a.length} demandas · ${budgets.length} com orçamento informado`;renderMonth(a);renderRanks(owners,total);renderTimeline(a);renderSimilarity(a);renderTable(a)}
+function renderMonth(a){const m=aggregate(a,d=>d.vigencia?d.vigencia.slice(0,7):'');const keys=Object.keys(m).sort();if(!keys.length){$('#monthChart').innerHTML='<div class="empty">Sem dados para o gráfico</div>';return}const vals=keys.map(k=>m[k]),max=Math.max(...vals,1),W=760,H=250,p={l:58,r:12,t:12,b:38},cw=(W-p.l-p.r)/keys.length,bw=Math.max(8,cw*.62);let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Orçamento por mês">`;for(let i=0;i<5;i++){let y=p.t+(H-p.t-p.b)*i/4,val=max*(1-i/4);svg+=`<line class="grid" x1="${p.l}" x2="${W-p.r}" y1="${y}" y2="${y}"/><text class="axis" x="${p.l-8}" y="${y+4}" text-anchor="end">${compact(val)}</text>`}vals.forEach((v,i)=>{let h=(H-p.t-p.b)*v/max,x=p.l+i*cw+(cw-bw)/2,y=H-p.b-h,hot=v===max?' active':'';svg+=`<rect class="bar${hot}" data-i="${i}" x="${x}" y="${y}" width="${bw}" height="${h}" rx="4"><title>${keys[i]}: ${fmtBRL(v)}</title></rect><text class="axis" x="${x+bw/2}" y="${H-16}" text-anchor="middle">${keys[i].slice(5)}/${keys[i].slice(2,4)}</text>`});svg+='</svg>';$('#monthChart').innerHTML=svg}
+function renderRanks(owners,total){const top=owners.slice(0,6),max=top[0]?.[1]||1;$('#ownerRank').innerHTML=top.map(([n,v])=>`<div class="rankrow"><div class="rankname" title="${escapeHtml(n)}">${escapeHtml(shortName(n))}</div><div class="rankval">${compact(v)}</div><div class="track"><i style="width:${v/max*100}%"></i></div></div>`).join('')||'<div class="empty">Sem dados</div>'}
+function renderTimeline(a){let c=Array(12).fill(0);a.forEach(d=>{let m=Number(d.vigencia.slice(5,7));if(m)c[m-1]++});let max=Math.max(...c,1),months=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];$('#timeline').innerHTML=c.map((v,i)=>`<div class="mbar" title="${months[i]}: ${v}"><b>${v||''}</b><i class="${v===max?'hot':''}" style="height:${Math.max(2,v/max*94)}px"></i><span>${months[i]}</span></div>`).join('')}
+function renderSimilarity(records) {
+  const counts = {};
+  const labels = ['Sim / parcial', 'Não / desconhecida', 'Indefinido', 'Não informado'];
+  const colors = ['#b3222b', '#66717c', '#a76513', '#c9ced3'];
+
+  records.forEach((record) => {
+    counts[record.similaridade] = (counts[record.similaridade] || 0) + 1;
+  });
+
+  const total = records.length;
+  const container = $('#similarity');
+
+  if (!total) {
+    container.innerHTML = '<div class="empty">Sem dados para o gráfico</div>';
+    return;
+  }
+
+  const radius = 52;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+
+  const segments = labels.map((label, index) => {
+    const value = counts[label] || 0;
+    const length = (value / total) * circumference;
+    const segment = `
+      <circle
+        class="donut-segment"
+        cx="70"
+        cy="70"
+        r="${radius}"
+        fill="none"
+        stroke="${colors[index]}"
+        stroke-width="18"
+        stroke-dasharray="${length} ${circumference - length}"
+        stroke-dashoffset="${-offset}"
+      >
+        <title>${label}: ${value} (${Math.round((value / total) * 100)}%)</title>
+      </circle>`;
+    offset += length;
+    return segment;
+  }).join('');
+
+  const legend = labels.map((label, index) => {
+    const value = counts[label] || 0;
+    const percentage = Math.round((value / total) * 100);
+
+    return `
+      <div class="donut-legend-row">
+        <span class="donut-key">
+          <i style="background:${colors[index]}"></i>
+          ${label}
+        </span>
+        <strong>${value} <small>${percentage}%</small></strong>
+      </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="donut-layout">
+      <div class="donut-chart">
+        <svg viewBox="0 0 140 140" role="img" aria-label="Distribuição do histórico de contratação similar">
+          <circle cx="70" cy="70" r="${radius}" fill="none" stroke="#eceff1" stroke-width="18"></circle>
+          <g transform="rotate(-90 70 70)">${segments}</g>
+        </svg>
+        <div class="donut-center">
+          <strong>${total}</strong>
+          <span>demandas</span>
+        </div>
+      </div>
+      <div class="donut-legend">${legend}</div>
+    </div>`;
+}
+
+function renderTable(a){$('#resultCount').textContent=`${a.length} registros`;$('#empty').hidden=!!a.length;$('#tbody').innerHTML=a.slice().sort((x,y)=>(x.vigencia||'').localeCompare(y.vigencia||'')).map(d=>`<tr class="row ${d.valido?'':'invalid'}" tabindex="0" data-id="${d.id}"><td>${d.id}</td><td><div class="service">${escapeHtml(d.servico)}</div><div class="person">${escapeHtml(shortName(d.nome))}</div></td><td><span class="tag">${escapeHtml(d.categoria)}</span></td><td class="date">${fmtDate(d.vigencia)}</td><td class="money">${d.orcamento==null?'—':fmtBRL(d.orcamento)}</td></tr>`).join('');document.querySelectorAll('.row').forEach(r=>{r.addEventListener('click',()=>openDetail(+r.dataset.id));r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(+r.dataset.id)}})})}
+function shortName(n){return String(n||'').toLocaleLowerCase('pt-BR').replace(/(^|\s)\S/g,c=>c.toLocaleUpperCase('pt-BR'))}
+function escapeHtml(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function openDetail(id){let d=data.find(x=>x.id===id);$('#modalTitle').textContent=d.servico;$('#modalContent').innerHTML=`<span class="tag">${escapeHtml(d.categoria)}</span><h3>Solicitante</h3><p>${escapeHtml(shortName(d.nome))}</p><h3>Escopo imaginado</h3><p>${escapeHtml(d.escopo||'Não informado')}</p><h3>Justificativa</h3><p>${escapeHtml(d.necessidade||'Não informada')}</p><h3>Contratação similar</h3><p>${escapeHtml(d.anterior||'Não informado')}</p><h3>Vigência e orçamento</h3><p>${fmtDate(d.vigencia)} · ${d.orcamento==null?'Não informado':fmtBRL(d.orcamento)}</p>`;$('#modal').classList.add('open')}
+Object.values(filters).forEach(el=>el.addEventListener(el===filters.search?'input':'change',render));$('#clearBtn').addEventListener('click',()=>{Object.values(filters).forEach(el=>{if(el.type==='checkbox')el.checked=false;else el.value=''});render()});$('#modalClose').addEventListener('click',()=>$('#modal').classList.remove('open'));$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('open')});
+// Leitura e normalizacao do Excel
+function normalizeText(value){return String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim()}
+function parseMoney(value){if(value==null||value==='')return null;if(typeof value==='number')return value;let s=String(value).toUpperCase().replace('R$','').replace('RS','').replace(/[^0-9,.-]/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)?n:null}
+function excelDate(value){if(!value)return '';if(value instanceof Date&&!Number.isNaN(value))return value.toISOString().slice(0,10);if(typeof value==='number'){const d=XLSX.SSF.parse_date_code(value);return d?`${d.y}-${String(d.m).padStart(2,'0')}-${String(d.d).padStart(2,'0')}`:''}const s=String(value).trim();const br=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);if(br)return `${br[3]}-${br[2].padStart(2,'0')}-${br[1].padStart(2,'0')}`;const d=new Date(s);return Number.isNaN(d)?s.slice(0,10):d.toISOString().slice(0,10)}
+function inferCategory(service){const s=normalizeText(service),groups=[['Energia e rede aérea',['rede aerea','subestacao','cabina','energia','3kv','34,5kv','34.5kv','13,2kv','13.2kv','retificador','transformador','feeder','aterramento','fotovoltaico','carregadores de bateria']],['Obras civis e edificações',['reforma','cobertura','telhado','piso','passarela','drenagem','gradis','corrimao','balau','pintura','base de manutencao','sala cofre','vestiario','sanitario','paisagismo','demolicao','zeladoria','berco de brita']],['Material rodante e oficinas',['locomotiva','rodeiro','prensa de rodas','torno','ponte rolante','socaria','guindaste','encarrilhador','veiculos auxiliares','bga','defeito eletronico']],['Telecomunicações e sistemas',['fibra','radio','sonorizacao','ihm','servidor','comunicacao visual digital','telecomunic','software','ebilo','ctc']],['Estações e passageiros',['estacao','plataforma','bloqueio','iluminacao','comunicacao visual','redutor de vao','ar-condicionado','bombeamento']],['Segurança e conformidade',['avcb','incendio','sdai','seguranca','pda','spda','aves','ultrassom','particulas magneticas','calibracao','ensaio de dureza','iso']],['Via permanente',['via','trilho','amv','esmerilhamento','balanca ferroviaria']]];for(const [name,keys] of groups)if(keys.some(k=>s.includes(k)))return name;return 'Outros'}
+function inferSimilarity(value){const s=normalizeText(value);if(!s)return 'Não informado';if(s.startsWith('sim')||s.includes('houve contrat')||s.includes('contrato da')||s.includes('servico semelhante')||s.includes('contratacoes foram'))return 'Sim / parcial';if(s.startsWith('nao')||s.includes('nunca houve')||s.includes('nao foi identific')||s.includes('nao temos conhecimento'))return 'Não / desconhecida';return 'Indefinido'}
+function valueByHeader(row,fragment){const key=Object.keys(row).find(k=>normalizeText(k).includes(fragment));return key?row[key]:''}
+function convertRows(rows){return rows.map((row,index)=>{const id=Number(valueByHeader(row,'id'))||index+1,service=String(valueByHeader(row,'informe qual e o servico')||'').trim();return{id,inicio:String(valueByHeader(row,'hora de inicio')||''),conclusao:String(valueByHeader(row,'hora de conclusao')||''),email:String(valueByHeader(row,'email')||''),nome:String(valueByHeader(row,'nome')||'').trim(),servico:service,escopo:String(valueByHeader(row,'descreva como imagina')||'').trim(),necessidade:String(valueByHeader(row,'por que essa contratacao')||'').trim(),anterior:String(valueByHeader(row,'existe contratacao anterior')||'').trim(),vigencia:excelDate(valueByHeader(row,'quando essa contratacao')),orcamento:parseMoney(valueByHeader(row,'qual e a estimativa')),categoria:inferCategory(service),similaridade:inferSimilarity(valueByHeader(row,'existe contratacao anterior')),valido:!(id===1||normalizeText(service).includes('mandar todo mundo'))}}).filter(d=>d.servico||d.nome||d.id)}
+// Persistencia local
+function saveData(records,fileName){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({records,fileName,savedAt:new Date().toISOString()}));const check=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');return Boolean(check&&Array.isArray(check.records)&&check.records.length===records.length)}catch(error){console.warn('Não foi possível gravar no localStorage',error);return false}}
+function loadSavedData(){try{const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');if(saved&&Array.isArray(saved.records)){data=saved.records;refreshFilterOptions();render();$('#qualityText').textContent=`Dados restaurados do navegador: ${saved.fileName||'arquivo Excel'} · ${data.length} registros`;return true}}catch(error){console.warn('Não foi possível restaurar o localStorage',error)}return false}
+async function importExcel(file){if(!file)return;try{if(typeof XLSX==='undefined')throw new Error('O leitor de Excel não foi carregado. Verifique a conexão e tente novamente.');const buffer=await file.arrayBuffer(),workbook=XLSX.read(buffer,{type:'array',cellDates:true}),sheet=workbook.Sheets[workbook.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:'',raw:true});if(!rows.length)throw new Error('A primeira planilha não contém registros.');const headers=Object.keys(rows[0]).map(normalizeText),required=['id','nome','informe qual e o servico','quando essa contratacao','qual e a estimativa'];const missing=required.filter(r=>!headers.some(h=>h.includes(r)));if(missing.length)throw new Error('A estrutura do arquivo não corresponde à base esperada.');data=convertRows(rows);refreshFilterOptions();Object.values(filters).forEach(el=>el.value='');render();const saved=saveData(data,file.name);$('#qualityText').textContent=`${file.name} importado com ${data.length} registros${saved?' e armazenado neste navegador':' · armazenamento local indisponível'}`}catch(error){alert(error.message||'Não foi possível importar o arquivo Excel.')}}
+// Backup e restauracao automatica
+function createBackupPayload(){
+  return {app:'Planejamento de Contratações',version:1,exportedAt:new Date().toISOString(),records:data};
+}
+function applyBackup(backup,sourceName){
+  const records=Array.isArray(backup)?backup:backup?.records;
+  if(!Array.isArray(records))throw new Error('O arquivo de backup não contém uma lista válida de registros.');
+  data=records;
+  refreshFilterOptions();
+  Object.values(filters).forEach(element=>{element.value=''});
+  render();
+  const saved=saveData(data,sourceName);
+  $('#qualityText').textContent=`${sourceName} carregado automaticamente com ${data.length} registros${saved?' e armazenado neste navegador':''}.`;
+}
+function exportBackup(){
+  const payload=JSON.stringify(createBackupPayload(),null,2);
+  const blob=new Blob([payload],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement('a');
+  link.href=url;
+  link.download=BACKUP_FILE_NAME;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+async function loadRootBackup(){
+  try{
+    const response=await fetch(BACKUP_URL,{cache:'no-store'});
+    if(!response.ok)throw new Error(`Backup não encontrado (${response.status}).`);
+    const text=(await response.text()).replace(/^\uFEFF/,'').trim();
+    if(!text)throw new Error('O arquivo de backup está vazio.');
+    applyBackup(JSON.parse(text),BACKUP_FILE_NAME);
+    return true;
+  }catch(error){
+    console.info('Backup automático não carregado:',error.message);
+    return false;
+  }
+}
+async function initializeApplication(){
+  const rootBackupLoaded=await loadRootBackup();
+  if(!rootBackupLoaded&&!loadSavedData()){refreshFilterOptions();render()}
+}
+// Eventos da interface
+$('#importBtn').addEventListener('click',()=>$('#excelInput').click());
+$('#excelInput').addEventListener('change',event=>{importExcel(event.target.files[0]);event.target.value=''});
+$('#exportBtn').addEventListener('click',exportBackup);
+initializeApplication();
+  </script>
+ </body>
+</html>

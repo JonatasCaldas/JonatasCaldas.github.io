@@ -2,12 +2,12 @@
   "meta": {
     "aplicacao": "Painel de Metas Estratégicas",
     "versao": "1.0",
-    "exportadoEm": "2026-12-11T17:53:54.047Z",
+    "exportadoEm": "2026-12-14T17:43:27.603Z",
     "resumo": {
       "totalEixos": 7,
-      "totalObjetivos": 29,
+      "totalObjetivos": 30,
       "objetivosConcluidos": 0,
-      "totalAcoes": 148,
+      "totalAcoes": 151,
       "percentualGlobal": 0
     }
   },
@@ -251,6 +251,13 @@
       "titulo": "Ciclo de revisão de documentações técnicas",
       "equipe": "GOT",
       "descritivo": "Assegurar a rastreabilidade e o uso de documentos em sua última revisão válida no campo"
+    },
+    {
+      "id": "obj_mxnk5c4s_ocxi8",
+      "eixoId": "eixo_mwtfj8na_asj7x",
+      "titulo": "Processo de RCA",
+      "equipe": "GOT",
+      "descritivo": "Implantar processo de RCA na engenharia"
     }
   ],
   "acoes": [
@@ -1436,6 +1443,30 @@
       "descricao": "Auditar a documentação em campo ao criar rotinas de verificação rápida para confirmar que a manutenção está trabalhando apenas com a versão atualizada DOTM",
       "responsavel": "Wanderson",
       "prazo": "2027-10-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxnk63a4_x9uoy",
+      "objetivoId": "obj_mxnk5c4s_ocxi8",
+      "descricao": "Criar procedimento comum a todos os departamentos na GOT",
+      "responsavel": "Jonny",
+      "prazo": "2026-12-31",
+      "concluida": true
+    },
+    {
+      "id": "ac_mxnk6t8r_pvss0",
+      "objetivoId": "obj_mxnk5c4s_ocxi8",
+      "descricao": "Criar checklists padronizados para cada departamento da GOT",
+      "responsavel": "Jonny",
+      "prazo": "2026-12-31",
+      "concluida": true
+    },
+    {
+      "id": "ac_mxnk7tie_bo394",
+      "objetivoId": "obj_mxnk5c4s_ocxi8",
+      "descricao": "Publicar procedimento como Instrução Técnica no CEDOC",
+      "responsavel": "Robson",
+      "prazo": "2027-01-30",
       "concluida": false
     }
   ]

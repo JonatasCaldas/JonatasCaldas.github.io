@@ -170,7 +170,13 @@ nav button{min-height:64px}
     #expansionsView .generation-checkbox{accent-color:var(--action)!important}
     #expansionsView #resultsSection .overflow-x-auto{border-color:var(--line)!important;border-radius:18px!important;background:#fff!important}
     #expansionsView #tableHead{background:var(--parchment)!important;color:var(--muted)!important;border-color:var(--line)!important}#expansionsView #tableResultsBody{background:#fff!important;color:var(--ink)!important}#expansionsView #tableResultsBody tr{border-color:var(--line)!important}#expansionsView #tableResultsBody tr:hover{background:#f8f8fa!important}
-    #expansionsView #tableResultsBody tr.border-l-amber-500{background:#f3faf5!important;border-left-color:var(--action)!important}#expansionsView #tableResultsBody tr.border-l-amber-500:hover{background:#eaf6ee!important}
+    /* Destaques condicionais por raridade na tabela Detalhamento de Referência. */
+    #expansionsView #tableResultsBody tr.rarity-default,
+    #expansionsView #tableResultsBody tr.rarity-default:hover{background:#fff!important}
+    #expansionsView #tableResultsBody tr.rarity-double,
+    #expansionsView #tableResultsBody tr.rarity-double:hover{background:#cdeac0!important}
+    #expansionsView #tableResultsBody tr.rarity-other,
+    #expansionsView #tableResultsBody tr.rarity-other:hover{background:#ffac81!important}
     #expansionsView #tableResultsBody .text-amber-400{color:var(--action)!important}#expansionsView #tableResultsBody .text-violet-300{color:var(--muted)!important}
     #expansionsView #tableResultsBody .bg-slate-800{background:var(--parchment)!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:10px!important}
     #expansionsView #paginationInfo, #expansionsView #pageIndicator{color:var(--muted)!important}#expansionsView #pageIndicator{color:var(--ink)!important}
@@ -1243,11 +1249,13 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
       } else {
         paginatedData.forEach(item => {
           const tr = document.createElement('tr');
-          tr.className = item.statusTag === 'OPPORTUNITY'
-            ? 'bg-amber-500/10 hover:bg-amber-500/20 transition border-l-4 border-l-amber-500'
-            : 'hover:bg-slate-800/40 transition';
-
           const groups = groupCardsByRarity(item.matchedCards);
+          const hasBasicRarity = groups.common.length || groups.uncommon.length || groups.rare.length;
+          tr.className = !hasBasicRarity && groups.doubleRare.length
+            ? 'rarity-double transition'
+            : !hasBasicRarity && !groups.doubleRare.length && groups.other.length
+              ? 'rarity-other transition'
+              : 'rarity-default transition';
           tr.innerHTML = `
             <td class="p-3.5 font-mono text-amber-400 font-bold">${item.dexNo}</td>
             <td class="p-3.5">

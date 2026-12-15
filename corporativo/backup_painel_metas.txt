@@ -2,12 +2,12 @@
   "meta": {
     "aplicacao": "Painel de Metas Estratégicas",
     "versao": "1.0",
-    "exportadoEm": "2026-12-14T17:43:27.603Z",
+    "exportadoEm": "2026-12-15T12:55:22.922Z",
     "resumo": {
       "totalEixos": 7,
-      "totalObjetivos": 30,
+      "totalObjetivos": 31,
       "objetivosConcluidos": 0,
-      "totalAcoes": 151,
+      "totalAcoes": 153,
       "percentualGlobal": 0
     }
   },
@@ -258,6 +258,13 @@
       "titulo": "Processo de RCA",
       "equipe": "GOT",
       "descritivo": "Implantar processo de RCA na engenharia"
+    },
+    {
+      "id": "obj_mxopboey_kalyf",
+      "eixoId": "eixo_mwtfzsok_gjeld",
+      "titulo": "Painel de Custos",
+      "equipe": "GOT",
+      "descritivo": "Criar painel de engenharia de custos para centralizar informações de custos evitados de monitoramentos, custos contratuais entre outros"
     }
   ],
   "acoes": [
@@ -1467,6 +1474,22 @@
       "descricao": "Publicar procedimento como Instrução Técnica no CEDOC",
       "responsavel": "Robson",
       "prazo": "2027-01-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxopcfro_1u5yo",
+      "objetivoId": "obj_mxopboey_kalyf",
+      "descricao": "Estudar sobre os custos evitados do PCDS",
+      "responsavel": "Jonny",
+      "prazo": "2027-03-30",
+      "concluida": false
+    },
+    {
+      "id": "ac_mxopcxri_njzry",
+      "objetivoId": "obj_mxopboey_kalyf",
+      "descricao": "Verificar módulo para engenharia de custos dos contratos GOT",
+      "responsavel": "Jonny",
+      "prazo": "2027-03-30",
       "concluida": false
     }
   ]

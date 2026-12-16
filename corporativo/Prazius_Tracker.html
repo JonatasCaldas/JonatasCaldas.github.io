@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prazius - Gestor de Prazos</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "primary-hover": "#0e4bce",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    cursor: {
+                        'col-resize': 'col-resize',
+                        'grab': 'grab',
+                        'grabbing': 'grabbing',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; user-select: none; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        
+        .gantt-grid {
+            background-size: 40px 40px; 
+            background-image: linear-gradient(to right, #e2e8f0 1px, transparent 1px);
+        }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #135bec;
+            box-shadow: 0 0 0 2px rgba(19, 91, 236, 0.2);
+        }
+
+        .task-bar { transition: background-color 0.2s, box-shadow 0.2s; }
+        .task-bar.dragging { opacity: 0.9; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06); cursor: grabbing; z-index: 50; }
+    .dash-panel{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;box-shadow:0 1px 2px rgba(15,23,42,.05)}
+.dash-panel h3{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#475569;margin-bottom:.75rem}.dash-bar{height:1.55rem;border-radius:.35rem;min-width:2px}.dash-row{display:grid;grid-template-columns:minmax(105px,1.3fr) 3fr 55px;gap:.5rem;align-items:center;margin:.45rem 0;font-size:.7rem}.dash-card{background:white;border:1px solid #e2e8f0;border-radius:.75rem;padding:1rem;box-shadow:0 1px 2px rgba(15,23,42,.05)}.dash-card b{display:block;font-size:1.7rem;line-height:1.1;margin:.25rem 0}#dashboardView th,#dashboardView td{padding:.55rem;text-align:left;border-bottom:1px solid #e2e8f0;white-space:nowrap} .spark{width:100%;height:220px} .heat{min-width:64px;text-align:center;padding:.5rem;border-radius:.35rem;font-weight:700;font-size:.7rem}
+</style>
+</head>
+<body class="bg-background-light text-slate-900 h-screen flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white border-b border-slate-200 px-6 flex items-center justify-between shrink-0 z-20 relative shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">dataset</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 leading-tight">Prazius Tracker</h1>
+<p class="text-xs font-medium text-slate-500">Gestor de Prazos</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-600 bg-slate-50 border border-slate-200 rounded-lg whitespace-nowrap" id="backupTimestamp" title="Data da base carregada pelo backup">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span id="backupTimestampText">Backup: não informado</span>
+</div>
+<button class="flex items-center gap-1 px-3 py-2 text-xs font-semibold border rounded-lg transition-colors" id="btnView-day" onclick="app.setViewMode('day')" title="Visualização por Dias">
+<span class="material-symbols-outlined text-lg">view_day</span> Dias
+                </button>
+<button class="flex items-center gap-1 px-3 py-2 text-xs font-semibold border rounded-lg transition-colors" id="btnView-week" onclick="app.setViewMode('week')" title="Visualização por Semanas">
+<span class="material-symbols-outlined text-lg">view_week</span> Semanas
+                </button>
+<button class="flex items-center gap-1 px-3 py-2 text-xs font-semibold border rounded-lg transition-colors" id="btnView-month" onclick="app.setViewMode('month')" title="Visualização por Meses">
+<span class="material-symbols-outlined text-lg">calendar_view_month</span> Meses
+                </button>
+<button class="flex items-center gap-1 px-3 py-2 text-xs font-semibold border rounded-lg transition-colors" id="btnView-year" onclick="app.setViewMode('year')" title="Visualização por Anos">
+<span class="material-symbols-outlined text-lg">calendar_month</span> Anos
+                </button>
+</div>
+<div class="h-6 w-px bg-slate-200 mx-2"></div>
+<button class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-lg transition-colors" onclick="app.scrollToToday()" title="Centralizar no Hoje">
+<span class="material-symbols-outlined text-lg">today</span> Hoje
+            </button>
+<button class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors" id="btnDashboard" onclick="app.toggleDashboard()" title="Abrir painel gerencial">
+<span class="material-symbols-outlined text-lg">dashboard</span> Painel
+</button>
+
+
+<button class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors" onclick="app.exportData()" title="Download JSON Backup">
+<span class="material-symbols-outlined text-lg">code</span> Exportar
+            </button>
+<button class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-lg transition-colors" onclick="document.getElementById('fileInput').click()">
+<span class="material-symbols-outlined text-lg">upload</span> Importar
+            </button>
+<input accept=".txt,.json" class="hidden" id="fileInput" onchange="app.importData(this)" type="file"/>
+<button class="flex items-center gap-2 px-3 py-2 text-xs font-semibold text-cyan-700 bg-cyan-50 hover:bg-cyan-100 border border-cyan-200 rounded-lg transition-colors" id="btnUpdate" onclick="app.updateFromBackup()" title="Atualizar dados pelo backup do SharePoint">
+<span class="material-symbols-outlined text-lg">sync</span> Atualizar
+            </button>
+<button class="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-semibold flex items-center gap-2 transition-colors shadow-sm shadow-primary/30" onclick="document.getElementById('xlsxDataInput').click()" title="Carregar dados da aba Dados Consolidados">
+<span class="material-symbols-outlined text-xl">upload_file</span> Carregar Dados
+</button>
+<input accept=".xlsx" class="hidden" id="xlsxDataInput" onchange="app.loadXlsxData(this)" type="file"/>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex overflow-hidden relative" id="ganttView">
+<!-- Sidebar (Task List) -->
+<div class="bg-white border-r border-slate-200 flex flex-col shrink-0 z-20 relative shadow-[4px_0_24px_-12px_rgba(0,0,0,0.1)]" id="sidebar" style="width: 320px; min-width: 250px; max-width: 800px;">
+<div class="absolute top-0 -right-1 bottom-0 w-2 cursor-col-resize hover:bg-primary z-50 transition-colors" id="sidebarResizer" title="Redimensionar"></div>
+<!-- Table Header & Legend Filter -->
+<div class="bg-slate-50 border-b border-slate-200 flex flex-col shrink-0 h-[73px]">
+<div class="h-10 flex items-center px-4 shrink-0">
+<div class="w-8"></div>
+<div class="flex-1 flex items-center gap-1">
+<input aria-label="Buscar tarefa" class="flex-1 min-w-0 px-2 py-1 border border-slate-300 rounded-md text-xs text-slate-700 placeholder-slate-400 bg-white" id="taskSearch" oninput="app.filterTasks(this.value)" placeholder="Buscar tarefa..." type="text"/>
+<div class="ml-auto flex gap-1">
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center justify-center rounded p-1 hover:bg-slate-200" id="groupTeamBtn" onclick="app.toggleGroupTeam()" title="Agrupar por Equipe">
+<span class="material-symbols-outlined text-[16px]">workspaces</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center justify-center rounded p-1 hover:bg-slate-200" id="groupPosBtn" onclick="app.toggleGroupPosition()" title="Agrupar por Posição">
+<span class="material-symbols-outlined text-[16px]">layers</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors flex items-center justify-center rounded p-1 hover:bg-slate-200" id="groupTypeBtn" onclick="app.toggleGroupType()" title="Agrupar por Tipo">
+<span class="material-symbols-outlined text-[16px]">category</span>
+</button>
+
+</div>
+</div>
+</div>
+<!-- Color Legend Filters -->
+<div class="h-8 px-4 flex items-center gap-3 border-t border-slate-200/50 bg-slate-100/50 shrink-0">
+<button class="color-filter-btn flex items-center gap-1 px-1.5 py-0.5 rounded border border-transparent opacity-60 hover:opacity-100 transition-all cursor-pointer" data-filter="green" onclick="app.toggleColorFilter('green')">
+<div class="w-2.5 h-2.5 rounded-full bg-green-500"></div><span class="text-[9px] font-bold text-slate-600 uppercase">Concluída</span>
+</button>
+<button class="color-filter-btn flex items-center gap-1 px-1.5 py-0.5 rounded border border-transparent opacity-60 hover:opacity-100 transition-all cursor-pointer" data-filter="orange" onclick="app.toggleColorFilter('orange')">
+<div class="w-2.5 h-2.5 rounded-full bg-orange-500"></div><span class="text-[9px] font-bold text-slate-600 uppercase">Em andamento</span>
+</button>
+<button class="color-filter-btn flex items-center gap-1 px-1.5 py-0.5 rounded border border-transparent opacity-60 hover:opacity-100 transition-all cursor-pointer" data-filter="black" onclick="app.toggleColorFilter('black')">
+<div class="w-2.5 h-2.5 rounded-full bg-black"></div><span class="text-[9px] font-bold text-slate-600 uppercase">Não iniciado</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-hidden hover:overflow-y-auto scroll-smooth" id="taskList">
+<!-- Tasks injected via JS -->
+</div>
+<div class="h-10 border-t border-slate-200 bg-slate-50 flex items-center px-4 justify-between text-xs text-slate-500 shrink-0">
+<span id="taskCount">0 tarefas</span>
+</div>
+</div>
+<!-- Gantt Chart Area -->
+<div class="flex-1 flex flex-col relative overflow-hidden bg-white" id="ganttContainer">
+<div class="h-[73px] bg-slate-50 border-b border-slate-200 shrink-0 relative overflow-x-hidden overflow-y-hidden select-none" id="timelineHeader">
+<div class="absolute top-0 left-0 h-full" id="timelineHeaderInner"></div>
+</div>
+<div class="flex-1 relative overflow-auto bg-white" id="timelineBody">
+<div class="absolute top-0 left-0 w-full z-0 pointer-events-none" id="gridCols"></div>
+<div class="absolute top-0 left-0 w-full z-10" id="taskBars"></div>
+<div class="absolute top-0 w-px bg-red-500 z-20 pointer-events-none hidden shadow-[0_0_4px_rgba(239,68,68,0.4)]" id="todayLine"></div>
+</div>
+<div class="h-10 border-t border-slate-200 bg-slate-50 shrink-0"></div>
+</div>
+</main>
+<section class="hidden flex-1 overflow-auto bg-slate-100" id="dashboardView">
+  <div class="max-w-[1800px] mx-auto p-5 space-y-5">
+    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3">
+      <div><h2 class="text-xl font-bold text-slate-900">Painel Gerencial de Serviços de Engenharia</h2><p class="text-xs text-slate-500">Prazos, análise e qualidade do Planner</p></div>
+      <div class="text-xs font-semibold text-slate-500" id="dashScope">Exibindo 0 de 0 tarefas</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm grid grid-cols-2 md:grid-cols-3 xl:grid-cols-7 gap-3">
+      <label class="text-[10px] font-bold uppercase text-slate-500">Equipe<select id="dashTeam" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="">Todas</option></select></label>
+      <label class="text-[10px] font-bold uppercase text-slate-500">Tipo<select id="dashType" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="">Todos</option></select></label>
+      <label class="text-[10px] font-bold uppercase text-slate-500">Posição<select id="dashPosition" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="active">Ativas</option><option value="">Todas</option><option>Concluída</option><option>Em andamento</option><option>Não iniciado</option></select></label>
+      <label class="text-[10px] font-bold uppercase text-slate-500">Prioridade<select id="dashPriority" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="">Todas</option></select></label>
+      <label class="text-[10px] font-bold uppercase text-slate-500">Prazo<select id="dashDeadline" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="">Todos</option><option value="overdue">Vencidas</option><option value="7">Até 7 dias</option><option value="30">Até 30 dias</option><option value="60">Até 60 dias</option><option value="90">Até 90 dias</option></select></label>
+      <label class="text-[10px] font-bold uppercase text-slate-500">Período<select id="dashPeriod" class="mt-1 w-full text-xs rounded-lg border-slate-300" onchange="app.renderDashboard()"><option value="30">30 dias</option><option value="90" selected>90 dias</option><option value="180">180 dias</option><option value="365">365 dias</option></select></label>
+      <button onclick="app.clearDashboardFilters()" class="self-end h-[34px] rounded-lg border border-slate-300 text-xs font-bold text-slate-600 hover:bg-slate-50">Limpar filtros</button>
+    </div>
+    <div id="dashCards" class="grid grid-cols-2 lg:grid-cols-5 gap-3"></div>
+    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+      <div class="dash-panel"><h3>Distribuição das atividades por situação de prazo</h3><p class="text-[11px] text-slate-500 mb-3">Quantidade de tarefas ativas por faixa de vencimento, calculada a partir do prazo final.</p><div id="dashDeadlineChart"></div></div>
+      <div class="dash-panel"><h3>Agenda de vencimentos — próximos 12 meses</h3><p class="text-[11px] text-slate-500 mb-3">Distribuição mensal dos prazos finais das tarefas ativas nos próximos 12 meses.</p><div id="dashAgenda"></div></div>
+      <div class="dash-panel"><h3>Tempo das tarefas em andamento</h3><p class="text-[11px] text-slate-500 mb-3">Tarefas em andamento há mais de 90 dias, por faixas de alerta calculadas desde a data de início.</p><div id="dashAge"></div></div>
+      <div class="dash-panel"><h3>Taxa de atraso por equipe</h3><p class="text-[11px] text-slate-500 mb-3">Volume de tarefas ativas por equipe e percentual com prazo já vencido.</p><div id="dashTeams"></div></div>
+      <div class="dash-panel"><h3>Matriz Equipe × situação de prazo</h3><p class="text-[11px] text-slate-500 mb-3">Cruzamento entre equipes e faixas de prazo; cores mais intensas indicam maior concentração.</p><div id="dashMatrix" class="overflow-x-auto"></div></div>
+      <div class="dash-panel"><h3>Tipos de atividade atrasadas com maior acúmulo</h3><p class="text-[11px] text-slate-500 mb-3">Ranking por tipo da coluna Categoria da planilha, com estoque ativo e percentual vencido.</p><div id="dashTypes"></div></div>
+      <div class="dash-panel"><h3>Pareto do estoque por tipo de atividade</h3><p class="text-[11px] text-slate-500 mb-3">Categorias da planilha ordenadas pelo estoque ativo e sua participação percentual acumulada.</p><div id="dashPareto"></div></div>
+      <div class="dash-panel"><h3>Qualidade e governança da base</h3><p class="text-[11px] text-slate-500 mb-3">Inconsistências apenas das tarefas Em andamento ou Não iniciado; concluídas não entram na contagem.</p><div id="dashQuality"></div></div>
+      
+      
+      
+    </div>
+          <div class="dash-panel" id="deadlineControlPanel">
+        <div class="flex flex-wrap justify-between items-start gap-3 mb-3"><div><h3 class="!mb-1">Controle de Prazos</h3><p class="text-[11px] text-slate-500">Compara datas atuais com a linha de base aprovada. Atualizações mensais não modificam a referência.</p><p id="baselineInfo" class="text-xs font-semibold text-slate-600 mt-1">Sem referência aprovada</p></div><div class="flex gap-2 flex-wrap"><button type="button" onclick="app.createBaseline()" class="bg-blue-600 text-white px-3 py-2 rounded-lg text-xs font-bold">Estabelecer referência</button></div></div>
+        <div id="baselineSummary" class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-3"></div>
+        <div class="flex flex-wrap gap-2 mb-3"><label class="text-xs">Alteração <select id="baselineKind" onchange="app.renderDeadlineControl()" class="rounded border-slate-300 text-xs"><option value="">Todas</option><option value="start">Início</option><option value="end">Término</option><option value="both">Ambas</option></select></label><label class="text-xs">Situação <select id="baselineState" onchange="app.renderDeadlineControl()" class="rounded border-slate-300 text-xs"><option value="pending">Pendentes</option><option value="approved">Autorizadas</option><option value="">Todas</option></select></label><label class="text-xs">Equipe <select id="baselineTeam" onchange="app.renderDeadlineControl()" class="rounded border-slate-300 text-xs"><option value="">Todas</option><option>DOTI</option><option>DOTV</option><option>DOTM</option><option value="none">Sem equipe</option></select></label></div>
+        <div class="overflow-auto max-h-[460px]"><table class="w-full text-xs"><thead class="sticky top-0 bg-slate-100"><tr><th>Tarefa</th><th>Equipe</th><th>Campo</th><th>Referência</th><th>Atual</th><th>Diferença</th><th>Primeira detecção</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="baselineTable"></tbody></table></div>
+      </div>
+      <div class="dash-panel"><h3>Evolução mensal: entradas, conclusões e saldo</h3><p class="text-[11px] text-slate-500 mb-3">Entradas por criação, conclusões por data de conclusão e saldo acumulado nos últimos 12 meses.</p><div id="dashEvolution"></div></div>
+    <div class="dash-panel"><div class="flex items-center justify-between gap-3 mb-3"><div><h3 class="!mb-0">Prioridades de atuação</h3><p class="text-[10px] text-slate-500 mt-1">Tarefas ativas agrupadas pela situação do prazo</p></div><span id="dashPriorityCount" class="shrink-0 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-extrabold">0</span></div><div id="dashPriorityGroups" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div></div>
+<div class="dash-panel">
+  <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+    <div><h3 class="!mb-0">Tarefas com problemas cadastrais</h3><p class="text-[11px] text-slate-500 mt-1">Inconsistências cadastrais somente de tarefas Em andamento ou Não iniciado. Tarefas concluídas não são exibidas.</p></div>
+    <span id="dashUnassignedCount" class="px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-extrabold">0</span>
+  </div>
+  <div class="mb-3 p-3 rounded-lg bg-slate-50 border border-slate-200">
+    <div class="flex items-center justify-between gap-2 mb-2"><span class="text-xs font-bold text-slate-700">Filtrar por problemas (seleção cumulativa)</span><button type="button" onclick="app.clearIssueFilters()" class="text-xs text-primary font-semibold hover:underline">Todos os problemas</button></div>
+    <div id="dashIssueFilters" class="flex flex-wrap gap-x-4 gap-y-2"></div>
+    <p class="text-[10px] text-slate-500 mt-2">Selecione um ou mais problemas. Os registros que apresentarem qualquer um dos tipos selecionados serão exibidos, respeitando também os filtros gerais do Painel.</p>
+  </div>
+  <div class="overflow-auto max-h-[460px]"><table class="w-full text-xs"><thead class="sticky top-0 bg-slate-100"><tr><th>Tarefa</th><th>Problemas identificados</th><th>Equipe</th><th>Tipo</th><th>Posição</th><th>Prioridade</th><th>Início</th><th>Prazo</th><th>Conclusão</th><th>Responsável</th><th>Ação</th></tr></thead><tbody id="dashUnassignedTable"></tbody></table></div>
+</div><div class="dash-panel"><h3>Tarefas paradas e alertas gerenciais</h3><p class="text-[11px] text-slate-500 mb-3">Tarefas em andamento agrupadas pelo tempo desde o início: moderado, alto, muito alto e extremo.</p><div id="dashStopped" class="grid grid-cols-1 lg:grid-cols-2 gap-2"></div></div>
+  </div>
+</section>
+<!-- Aviso temporário -->
+<div aria-live="polite" class="fixed top-5 right-5 hidden z-[110] min-w-[280px] max-w-md rounded-lg border px-4 py-3 shadow-xl transition-all" id="appToast" role="status">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-xl" id="appToastIcon">info</span>
+<span class="text-sm font-semibold" id="appToastMessage"></span>
+</div>
+</div>
+<!-- Tooltip Global (Histórico Rápido) -->
+<div class="fixed hidden z-[100] bg-white border border-slate-200 shadow-xl rounded-lg p-3 text-xs text-slate-700 pointer-events-none max-w-sm break-words" id="globalTooltip"></div>
+<!-- Task Modal -->
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-50" id="taskModal">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all scale-100">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50">
+<h3 class="text-lg font-bold text-slate-800" id="modalTitle">Editar Seção</h3>
+<button class="text-slate-400 hover:text-slate-600" onclick="app.closeModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="p-6 space-y-4" id="taskForm" onsubmit="app.saveTask(event)">
+<input id="taskId" type="hidden"/>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Nome da Tarefa</label>
+<input class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary text-slate-700 font-medium placeholder-slate-400" id="taskName" placeholder="e.g. Design System" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Empresa Contratada</label>
+<input class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary text-slate-700 placeholder-slate-400" id="taskContractedCompany" placeholder="Informe a empresa contratada" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Início</label>
+<input class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary text-slate-700" id="taskStart" required="" type="date"/>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Data Fim</label>
+<input class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary text-slate-700" id="taskEnd" required="" type="date"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Posição</label>
+<select class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary text-slate-700" id="taskPosition">
+<option value="Concluída">Concluída</option>
+<option value="Em andamento">Em andamento</option>
+<option value="Não iniciado">Não iniciado</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Cor</label>
+<input id="taskColor" type="hidden" value="gray"/>
+<div class="grid grid-cols-6 gap-2 pt-1 w-max" id="colorGrid">
+<!-- Gerado via JS -->
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div id="containerTeam">
+<label class="block text-xs font-bold text-slate-500 uppercase tracking-wide mb-1">Equipe</label>
+<select class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary text-slate-700" id="taskTeam">
+<option value="">Sem Equipe</option>
+<option value="DOTI">DOTI</option>
+<option value="DOTM">DOTM</option>
+<option value="DOTV">DOTV</option>
+</select>
+</div>
+</div>
+<div class="pt-4 flex items-center justify-between">
+<div class="flex gap-2">
+<button class="text-red-500 hover:bg-red-50 px-3 py-2 rounded-lg text-sm font-semibold transition-colors" id="btnDelete" onclick="app.deleteTask()" type="button">Deletar</button>
+<button class="text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-lg text-sm font-semibold transition-colors flex items-center gap-1 hidden" id="btnHistory" onclick="app.openHistoryModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">history</span> Histórico
+                        </button>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors" onclick="app.closeModal()" type="button">Cancelar</button>
+<button class="bg-primary hover:bg-primary-hover text-white px-6 py-2 rounded-lg text-sm font-semibold shadow-md shadow-primary/20 transition-all" type="submit">Salvar</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- Milestone Modal -->
+
+<!-- Sort Modal -->
+
+<!-- History Modal -->
+<div class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center z-[60]" id="historyModal">
+<div class="bg-white rounded-xl shadow-2xl w-full max-w-lg overflow-hidden transform transition-all scale-100 flex flex-col max-h-[90vh]">
+<div class="px-6 py-4 border-b border-slate-100 flex justify-between items-center bg-slate-50 shrink-0">
+<h3 class="text-lg font-bold text-slate-800">Histórico da Tarefa</h3>
+<button class="text-slate-400 hover:text-slate-600" onclick="app.closeHistoryModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-6 flex-1 overflow-y-auto space-y-4">
+<div class="space-y-2">
+<textarea class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:border-primary focus:ring-1 focus:ring-primary text-slate-700" id="historyInput" placeholder="Digite o registro..." rows="3"></textarea>
+<div class="flex justify-end">
+<button class="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-semibold shadow-md transition-all" id="btnSaveHistory" onclick="app.saveHistoryEntry()" type="button">Incluir</button>
+</div>
+</div>
+<div class="border-t border-slate-200 pt-4">
+<h4 class="text-xs font-bold text-slate-500 uppercase tracking-wide mb-3">Registros Anteriores (Máx 10)</h4>
+<div class="space-y-3" id="historyList">
+<!-- Entries injected via JS -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Logic -->
+<script>
+        const app = (() => {
+                          let tasks = [];
+              let baseline = { createdAt: null, tasks: {}, history: [], observations: [], imports: [] };
+              const baselineKey = t => String(t.sourceId || (t.id != null ? `manual:${t.id}` : '')).trim();
+              const approvedDates = t => baseline.tasks[baselineKey(t)];
+              const deltaDays = (a,b) => a && b ? dateUtils.diffDays(dateUtils.parseDate(a),dateUtils.parseDate(b)) : null;
+              const formatDelta = (a,b) => { const n=deltaDays(a,b);return n===null?'Data ausente':`${n>0?'+':''}${n} dias`; };
+              function deadlineChanges(t) {
+                  const ref=approvedDates(t); if(!ref)return [];
+                  return ['start','end'].filter(field => (ref[field]||'') !== (t[field]||'')).map(field => ({field, old:ref[field]||'', current:t[field]||''}));
+              }
+              function observeDeadlineChanges(origin='edição') {
+                  if(!baseline.createdAt)return;
+                  const stamp=new Date().toISOString();
+                  tasks.forEach(t=>deadlineChanges(t).forEach(change=>{
+                      const key=baselineKey(t), signature=`${key}|${change.field}|${change.old}|${change.current}`;
+                      if(!baseline.observations.some(o=>o.signature===signature))baseline.observations.push({signature,key,field:change.field,old:change.old,current:change.current,firstSeen:stamp,origin});
+                  }));
+              }
+              function createBaseline() {
+                  const eligible=tasks.filter(t=>baselineKey(t)&&t.start&&t.end);
+                  if(!eligible.length)return alert('Não há tarefas com identificador e ambas as datas para estabelecer referência.');
+                  const existing=!!baseline.createdAt;
+                  if(!confirm(existing?'ATENÇÃO: estabelecer uma nova referência substituirá as datas vigentes aprovadas. O histórico será mantido. Confirma a autorização para essa nova referência?':`Estabelecer referência aprovada para ${eligible.length} tarefas com datas válidas? Exporte um backup após confirmar.`))return;
+                  const actor=prompt('Responsável pela aprovação da referência:');if(!actor?.trim())return;
+                  const reason=prompt('Justificativa ou documento de aprovação:');if(!reason?.trim())return;
+                  const stamp=new Date().toISOString();
+                  if(existing)baseline.history.push({type:'reference_replaced',at:stamp,actor,reason,previous:structuredClone(baseline.tasks)});
+                  baseline.tasks=Object.fromEntries(eligible.map(t=>[baselineKey(t),{start:t.start,end:t.end,approvedAt:stamp,actor,reason}]));
+                  baseline.createdAt=stamp;saveToStorage();render();if(dashboardOpen)renderDashboard();
+                  showToast('Referência aprovada registrada. Exporte um backup para preservá-la.');
+              }
+              function approveDeadlineChange(key) {
+                  const t=tasks.find(x=>baselineKey(x)===key),ref=t&&approvedDates(t);
+                  if(!t||!ref)return;
+                  const changes=deadlineChanges(t);if(!changes.length)return;
+                  const actor=prompt('Nome de quem autorizou a reprogramação:');if(!actor?.trim())return;
+                  const reason=prompt('Justificativa e referência documental da autorização:');if(!reason?.trim())return;
+                  const date=prompt('Data da autorização (AAAA-MM-DD):',dateUtils.format(new Date()));
+                  if(!/^\d{4}-\d{2}-\d{2}$/.test(date||''))return alert('Informe uma data no formato AAAA-MM-DD.');
+                  if(!confirm(`Aprovar ${changes.length} alteração(ões) da tarefa ${t.name}? As datas anteriores permanecerão no histórico.`))return;
+                  const stamp=new Date().toISOString();
+                  baseline.history.push({type:'authorization',key,name:t.name,previous:{start:ref.start,end:ref.end},approved:{start:t.start,end:t.end},actor,reason,authorizationDate:date,at:stamp});
+                  baseline.tasks[key]={start:t.start,end:t.end,approvedAt:stamp,actor,reason};
+                  saveToStorage();render();renderDashboard();showToast('Alteração autorizada e referência vigente atualizada.');
+              }
+              function renderDeadlineControl() {
+                  const info=document.getElementById('baselineInfo'),body=document.getElementById('baselineTable');if(!info||!body)return;
+                  info.textContent=baseline.createdAt?`Referência estabelecida em ${new Date(baseline.createdAt).toLocaleString('pt-BR')} • ${Object.keys(baseline.tasks).length} tarefas referenciadas • ${baseline.imports.length} importações registradas`:'Sem linha de base. Corrija os dados e clique em Estabelecer referência.';
+                  const changes=tasks.flatMap(t=>deadlineChanges(t).map(c=>({t,...c})));
+                  const pendingKeys=new Set(changes.map(x=>baselineKey(x.t)));
+                  const historic=baseline.history.filter(h=>h.type==='authorization');
+                  const stats=[['Tarefas alteradas',pendingKeys.size],['Inícios alterados',changes.filter(c=>c.field==='start').length],['Términos alterados',changes.filter(c=>c.field==='end').length],['Alterações pendentes',changes.length]];
+                  document.getElementById('baselineSummary').innerHTML=stats.map(([label,value])=>`<div class="dash-card"><span class="text-[10px] font-bold uppercase text-slate-500">${label}</span><b class="text-amber-700">${value}</b></div>`).join('');
+                  const kind=document.getElementById('baselineKind').value,state=document.getElementById('baselineState').value,team=document.getElementById('baselineTeam').value;
+                  let rows=[];
+                  if(state!=='approved')rows.push(...changes.map(c=>({...c,state:'Pendente',firstSeen:baseline.observations.find(o=>o.signature===`${baselineKey(c.t)}|${c.field}|${c.old}|${c.current}`)?.firstSeen||''})));
+                  if(state!=='pending')historic.forEach(h=>{const t=tasks.find(x=>baselineKey(x)===h.key);if(!t)return;['start','end'].forEach(field=>{if(h.previous[field]!==h.approved[field])rows.push({t,field,old:h.previous[field],current:h.approved[field],state:'Autorizada',firstSeen:h.at,authorization:h});});});
+                  rows=rows.filter(r=>(!kind||(kind==='both'?rows.some(x=>x.t===r.t&&x.field!==r.field&&x.state===r.state):r.field===kind))&&(!team||(team==='none'?!r.t.team:r.t.team===team)));
+                  body.innerHTML=rows.length?rows.map(r=>`<tr><td>${esc(r.t.name)}</td><td>${esc(r.t.team||'Sem equipe')}</td><td>${r.field==='start'?'Início':'Término'}</td><td>${esc(r.old||'Sem data')}</td><td>${esc(r.current||'Sem data')}</td><td class="font-bold">${formatDelta(r.old,r.current)}</td><td>${esc(r.firstSeen?new Date(r.firstSeen).toLocaleDateString('pt-BR'):'—')}</td><td class="font-semibold ${r.state==='Pendente'?'text-amber-700':'text-green-700'}">${r.state}</td><td>${r.state==='Pendente'?`<button class="text-blue-700 font-bold hover:underline" onclick="app.approveDeadlineChange(decodeURIComponent('${encodeURIComponent(baselineKey(r.t))}'))">Registrar autorização</button>`:esc(r.authorization?.actor||'')}</td></tr>`).join(''):'<tr><td colspan="9" class="text-center text-slate-500 py-5">Nenhuma alteração para os filtros selecionados.</td></tr>';
+              }
+
+            let visibleTasks = [];
+            let groupByTeam = false;
+            let groupByPosition = false;
+            let groupByType = false;
+            let activeColorFilters = new Set(['orange', 'black']);
+            let taskSearchQuery = '';
+            
+
+            let config = {
+                viewMode: 'month', 
+                zoom: 3, 
+                headerHeight: 48,
+                rowHeight: 48,
+                barHeight: 32,
+                startDate: new Date(),
+                endDate: new Date(),
+            };
+            
+            let dragState = {
+                active: false,
+                type: null,
+                task: null,
+                startX: 0,
+                initialLeft: 0,
+                initialWidth: 0,
+                element: null
+            };
+
+            let sidebarDragState = {
+                active: false,
+                startX: 0,
+                startWidth: 0
+            };
+
+            let currentHistoryTaskId = null;
+            let editingHistoryIndex = null;
+            let toastTimer = null;
+            const BACKUP_URL = new URL('./Prazius_Backup.txt', window.location.href).href;
+            let backupTimestamp = null;
+
+            const dom = {
+                taskList: document.getElementById('taskList'),
+                timelineHeaderInner: document.getElementById('timelineHeaderInner'),
+                timelineHeader: document.getElementById('timelineHeader'),
+                timelineBody: document.getElementById('timelineBody'),
+                taskBars: document.getElementById('taskBars'),
+                todayLine: document.getElementById('todayLine'),
+                gridCols: document.getElementById('gridCols'),
+                modal: document.getElementById('taskModal'),
+                form: document.getElementById('taskForm'),
+                taskCount: document.getElementById('taskCount'),
+                containerTeam: document.getElementById('containerTeam'),
+                taskTeam: document.getElementById('taskTeam'),
+                taskPosition: document.getElementById('taskPosition'),
+                taskContractedCompany: document.getElementById('taskContractedCompany'),
+                sidebar: document.getElementById('sidebar'),
+                sidebarResizer: document.getElementById('sidebarResizer'),
+                btnHistory: document.getElementById('btnHistory'),
+                historyModal: document.getElementById('historyModal'),
+                historyInput: document.getElementById('historyInput'),
+                btnSaveHistory: document.getElementById('btnSaveHistory'),
+                historyList: document.getElementById('historyList'),
+                updateButton: document.getElementById('btnUpdate'),
+                toast: document.getElementById('appToast'),
+                toastIcon: document.getElementById('appToastIcon'),
+                toastMessage: document.getElementById('appToastMessage'),
+                globalTooltip: document.getElementById('globalTooltip'),
+                backupTimestampText: document.getElementById('backupTimestampText'),
+                taskSearch: document.getElementById('taskSearch'),
+                ganttView: document.getElementById('ganttView'), dashboardView: document.getElementById('dashboardView'), btnDashboard: document.getElementById('btnDashboard')
+            };
+
+            const dateUtils = {
+                parseDate: (str) => {
+                    if (!str) return new Date();
+                    const [y, m, d] = str.split('-');
+                    return new Date(y, m - 1, d);
+                },
+                stripTime: (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()),
+                addDays: (d, days) => {
+                    const result = new Date(d);
+                    result.setDate(result.getDate() + days);
+                    return result;
+                },
+                diffDays: (d1, d2) => {
+                    const utc1 = Date.UTC(d1.getFullYear(), d1.getMonth(), d1.getDate());
+                    const utc2 = Date.UTC(d2.getFullYear(), d2.getMonth(), d2.getDate());
+                    return Math.floor((utc2 - utc1) / (1000 * 60 * 60 * 24));
+                },
+                format: (d) => {
+                    const y = d.getFullYear();
+                    const m = String(d.getMonth() + 1).padStart(2, '0');
+                    const day = String(d.getDate()).padStart(2, '0');
+                    return `${y}-${m}-${day}`;
+                }
+            };
+
+            function formatBackupTimestamp(value) {
+                if (!value) return null;
+                const date = new Date(value);
+                if (Number.isNaN(date.getTime())) return null;
+                return new Intl.DateTimeFormat('pt-BR', {
+                    day: '2-digit', month: '2-digit', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: false
+                }).format(date).replace(',', '');
+            }
+            function setBackupTimestamp(value) {
+                const formatted = formatBackupTimestamp(value);
+                backupTimestamp = formatted;
+                dom.backupTimestampText.textContent = formatted ? `Backup: ${formatted}` : 'Backup: não informado';
+                if (formatted) localStorage.setItem('gantt_backup_timestamp', formatted);
+                else localStorage.removeItem('gantt_backup_timestamp');
+            }
+            function restoreBackupTimestamp() {
+                const saved = localStorage.getItem('gantt_backup_timestamp');
+                backupTimestamp = saved || null;
+                dom.backupTimestampText.textContent = saved ? `Backup: ${saved}` : 'Backup: não informado';
+            }
+            const colors = {
+                primary: { bg: 'bg-primary', border: 'border-primary' },
+                blue:   { bg: 'bg-blue-500', border: 'border-blue-500' },
+                sky:    { bg: 'bg-sky-500', border: 'border-sky-500' },
+                cyan:   { bg: 'bg-cyan-500', border: 'border-cyan-500' },
+                teal:   { bg: 'bg-teal-500', border: 'border-teal-500' },
+                emerald:{ bg: 'bg-emerald-500', border: 'border-emerald-500' },
+                green:  { bg: 'bg-green-500', border: 'border-green-500' },
+                lime:   { bg: 'bg-lime-500', border: 'border-lime-500' },
+                yellow: { bg: 'bg-yellow-500', border: 'border-yellow-500' },
+                amber:  { bg: 'bg-amber-500', border: 'border-amber-500' },
+                orange: { bg: 'bg-orange-500', border: 'border-orange-500' },
+                red:    { bg: 'bg-red-500', border: 'border-red-500' },
+                rose:   { bg: 'bg-rose-500', border: 'border-rose-500' },
+                pink:   { bg: 'bg-pink-500', border: 'border-pink-500' },
+                fuchsia:{ bg: 'bg-fuchsia-500', border: 'border-fuchsia-500' },
+                purple: { bg: 'bg-purple-500', border: 'border-purple-500' },
+                violet: { bg: 'bg-violet-500', border: 'border-violet-500' },
+                indigo: { bg: 'bg-indigo-500', border: 'border-indigo-500' },
+                slate:  { bg: 'bg-slate-500', border: 'border-slate-500' },
+                gray:   { bg: 'bg-gray-700', border: 'border-gray-700' },
+                zinc:   { bg: 'bg-zinc-500', border: 'border-zinc-500' },
+                neutral:{ bg: 'bg-neutral-600', border: 'border-neutral-600' },
+                stone:  { bg: 'bg-stone-500', border: 'border-stone-500' },
+                black:  { bg: 'bg-black', border: 'border-black' },
+                white:  { bg: 'bg-white', border: 'border-black' }
+            };
+
+            function getExportFilename(extension) {
+                if (extension === 'txt') return 'Prazius_Backup.txt';
+                const now = new Date();
+                const y = now.getFullYear();
+                const m = String(now.getMonth() + 1).padStart(2, '0');
+                const d = String(now.getDate()).padStart(2, '0');
+                const h = String(now.getHours()).padStart(2, '0');
+                const min = String(now.getMinutes()).padStart(2, '0');
+                const s = String(now.getSeconds()).padStart(2, '0');
+                return `Prazius_Backup_${y}-${m}-${d}T${h}_${min}_${s}.${extension}`;
+            }
+
+            function init() {
+                loadFromStorage();
+                restoreBackupTimestamp();
+                
+                // MÁQUINA DE ESTADOS ANTI-ECO PARA O SCROLL
+                let isSyncingLeft = false;
+                let isSyncingRight = false;
+
+                dom.timelineBody.addEventListener('scroll', () => {
+                    if (!isSyncingLeft) {
+                        isSyncingRight = true;
+                        dom.timelineHeader.scrollLeft = dom.timelineBody.scrollLeft;
+                        dom.taskList.scrollTop = dom.timelineBody.scrollTop;
+                    }
+                    isSyncingLeft = false;
+                });
+                
+                dom.taskList.addEventListener('scroll', () => {
+                    if (!isSyncingRight) {
+                        isSyncingLeft = true;
+                        dom.timelineBody.scrollTop = dom.taskList.scrollTop;
+                    }
+                    isSyncingRight = false;
+                });
+
+                window.addEventListener('mousemove', handleGlobalMouseMove);
+                window.addEventListener('mouseup', handleGlobalMouseUp);
+
+                dom.sidebarResizer.addEventListener('mousedown', initSidebarResize);
+                const savedWidth = localStorage.getItem('gantt_sidebar_width');
+                if (savedWidth) dom.sidebar.style.width = savedWidth;
+
+                groupByTeam = false;
+                groupByPosition = false;
+                groupByType = false;
+                localStorage.setItem('gantt_group_by_team', 'false');
+                localStorage.setItem('gantt_group_by_position', 'false');
+                localStorage.setItem('gantt_group_by_type', 'false');
+                setViewMode('month', true);
+
+            }
+
+
+            function setViewMode(mode, initial = false) {
+                config.viewMode = mode;
+                
+                if (mode === 'day') config.zoom = 40;
+                if (mode === 'week') config.zoom = 10;
+                if (mode === 'month') config.zoom = 3;
+                if (mode === 'year') config.zoom = 0.5;
+
+                const viewStyles = {
+                    day: { active: ['text-purple-700', 'bg-purple-50', 'border-purple-200', 'shadow-sm'], inactive: ['text-slate-500', 'bg-white', 'border-slate-200', 'hover:bg-purple-50', 'hover:text-purple-700', 'hover:border-purple-200'] },
+                    week: { active: ['text-amber-700', 'bg-amber-50', 'border-amber-200', 'shadow-sm'], inactive: ['text-slate-500', 'bg-white', 'border-slate-200', 'hover:bg-amber-50', 'hover:text-amber-700', 'hover:border-amber-200'] },
+                    month: { active: ['text-pink-700', 'bg-pink-50', 'border-pink-200', 'shadow-sm'], inactive: ['text-slate-500', 'bg-white', 'border-slate-200', 'hover:bg-pink-50', 'hover:text-pink-700', 'hover:border-pink-200'] },
+                    year: { active: ['text-teal-700', 'bg-teal-50', 'border-teal-200', 'shadow-sm'], inactive: ['text-slate-500', 'bg-white', 'border-slate-200', 'hover:bg-teal-50', 'hover:text-teal-700', 'hover:border-teal-200'] }
+                };
+
+                ['day', 'week', 'month', 'year'].forEach(m => {
+                    const btn = document.getElementById(`btnView-${m}`);
+                    if (btn) {
+                        Object.values(viewStyles).forEach(style => btn.classList.remove(...style.active, ...style.inactive));
+                        if (m === mode) btn.classList.add(...viewStyles[m].active);
+                        else btn.classList.add(...viewStyles[m].inactive);
+                    }
+                });
+
+                calculateProjectBounds();
+                render();
+                
+                if (initial) setTimeout(() => scrollToToday(false), 50);
+                else scrollToToday(true);
+            }
+
+            function toggleGroupTeam() {
+                groupByTeam = !groupByTeam;
+                localStorage.setItem('gantt_group_by_team', groupByTeam);
+                render();
+            }
+
+            function toggleGroupPosition() {
+                groupByPosition = !groupByPosition;
+                localStorage.setItem('gantt_group_by_position', groupByPosition);
+                render();
+            }
+            function toggleGroupType() {
+                groupByType = !groupByType;
+                localStorage.setItem('gantt_group_by_type', groupByType);
+                render();
+            }
+
+            function calculateProjectBounds() {
+                if (tasks.length === 0) {
+                    config.startDate = dateUtils.addDays(new Date(), -7);
+                    config.endDate = dateUtils.addDays(new Date(), 30);
+                    return;
+                }
+                
+                let baseTasks = activeColorFilters.size ? tasks.filter(t => activeColorFilters.has(t.color)) : tasks;
+                if(baseTasks.length === 0) baseTasks = tasks; 
+
+                baseTasks=baseTasks.filter(t=>t.start&&t.end);if(!baseTasks.length){config.startDate=dateUtils.addDays(new Date(),-7);config.endDate=dateUtils.addDays(new Date(),30);return;}
+                let min = dateUtils.parseDate(baseTasks[0].start);
+                let max = dateUtils.parseDate(baseTasks[0].end);
+
+                baseTasks.forEach(t => {
+                    const s = dateUtils.parseDate(t.start);
+                    const e = dateUtils.parseDate(t.end);
+                    if (s < min) min = s;
+                    if (e > max) max = e;
+                });
+
+                const today = dateUtils.stripTime(new Date());
+                if (today < min) min = today;
+                if (today > max) max = today;
+
+                if (config.viewMode === 'day') {
+                    config.startDate = dateUtils.addDays(min, -15);
+                    config.endDate = dateUtils.addDays(max, 365);
+                } else if (config.viewMode === 'week') {
+                    config.startDate = dateUtils.addDays(min, -30);
+                    config.endDate = dateUtils.addDays(max, 365);
+                } else if (config.viewMode === 'month') {
+                    config.startDate = new Date(min.getFullYear(), min.getMonth() - 2, 1);
+                    config.endDate = new Date(max.getFullYear() + 2, max.getMonth(), 0);
+                } else if (config.viewMode === 'year') {
+                    config.startDate = new Date(min.getFullYear() - 2, 0, 1);
+                    config.endDate = new Date(max.getFullYear() + 5, 0, 1);
+                }
+            }
+
+            function buildVisibleTasks() {
+                visibleTasks = [];
+                
+                let validTasks = [];
+                if (activeColorFilters.size) {
+                    validTasks = tasks.filter(t => activeColorFilters.has(t.color));
+                } else {
+                    validTasks = [...tasks];
+                }
+
+                if (taskSearchQuery) {
+                    validTasks = validTasks.filter(t => (t.name || '').toLocaleLowerCase('pt-BR').includes(taskSearchQuery));
+                }
+
+                validTasks.sort((a, b) => {
+                    
+                    const prio = { 'orange': 1, 'black': 2, 'green': 3 };
+                    const pA = prio[a.color] || 5;
+                    const pB = prio[b.color] || 5;
+                    if (pA !== pB) return pA - pB;
+                    return (a.name || '').localeCompare(b.name || '');
+                });
+
+                const groupingLevels = [];
+                if (groupByTeam) groupingLevels.push({
+                    type: 'team_header',
+                    label: 'Equipe',
+                    value: task => task.team && task.team.trim() ? task.team : 'Sem Equipe',
+                    order: ['DOTI', 'DOTM', 'DOTV', 'Sem Equipe']
+                });
+                if (groupByPosition) groupingLevels.push({
+                    type: 'pos_header',
+                    label: 'Posição',
+                    value: task => task.position && task.position.trim() ? task.position : 'Não iniciado'
+                });
+                if (groupByType) groupingLevels.push({
+                    type: 'type_header',
+                    label: 'Tipo',
+                    value: task => task.contractedCompany && task.contractedCompany.trim() ? task.contractedCompany : 'Sem Tipo'
+                });
+                function appendGrouped(items, levelIndex) {
+                    if (levelIndex >= groupingLevels.length) {
+                        items.forEach(task => visibleTasks.push(task));
+                        return;
+                    }
+                    const level = groupingLevels[levelIndex];
+                    const groups = {};
+                    items.forEach(task => {
+                        const key = level.value(task);
+                        if (!groups[key]) groups[key] = [];
+                        groups[key].push(task);
+                    });
+                    let keys = Object.keys(groups);
+                    if (level.order) {
+                        keys.sort((a, b) => {
+                            const ia = level.order.indexOf(a);
+                            const ib = level.order.indexOf(b);
+                            return (ia === -1 ? 999 : ia) - (ib === -1 ? 999 : ib) || a.localeCompare(b, 'pt-BR');
+                        });
+                    } else {
+                        keys.sort((a, b) => a.localeCompare(b, 'pt-BR'));
+                    }
+                    keys.forEach(key => {
+                        visibleTasks.push({ _type: level.type, name: key, _groupDepth: levelIndex });
+                        appendGrouped(groups[key], levelIndex + 1);
+                    });
+                }
+                if (groupingLevels.length) appendGrouped(validTasks, 0);
+                else validTasks.forEach(task => visibleTasks.push(task));
+            }
+            function updateLegendUI() {
+                const btns = document.querySelectorAll('.color-filter-btn');
+                btns.forEach(btn => {
+                    if (activeColorFilters.size) {
+                        if (activeColorFilters.has(btn.dataset.filter)) {
+                            btn.classList.remove('opacity-60');
+                            btn.classList.add('bg-white', 'shadow-sm', 'border-slate-200', '!opacity-100');
+                        } else {
+                            btn.classList.add('opacity-60');
+                            btn.classList.remove('bg-white', 'shadow-sm', 'border-slate-200', '!opacity-100');
+                        }
+                    } else {
+                        btn.classList.remove('bg-white', 'shadow-sm', 'border-slate-200', '!opacity-100');
+                        btn.classList.add('opacity-60');
+                    }
+                });
+            }
+
+            function render() {
+                buildVisibleTasks();
+                renderGrid();
+                renderTaskList();
+                renderTaskBars();
+                updateLegendUI();
+                dom.taskCount.innerText = `${tasks.length} Tarefas`;
+
+                setTimeout(() => {
+                    const scrollbarHeight = dom.timelineBody.offsetHeight - dom.timelineBody.clientHeight;
+                    dom.taskList.style.paddingBottom = `${scrollbarHeight}px`;
+                }, 0);
+            }
+
+            function renderGrid() {
+                dom.timelineHeaderInner.innerHTML = '';
+                const totalDays = dateUtils.diffDays(config.startDate, config.endDate);
+                const totalWidth = totalDays * config.zoom;
+                
+                dom.timelineHeaderInner.style.width = `${totalWidth}px`;
+                dom.timelineBody.firstElementChild.style.width = `${totalWidth}px`; 
+                
+                const today = dateUtils.stripTime(new Date());
+                dom.todayLine.classList.add('hidden');
+
+                let currentDate = new Date(config.startDate);
+                let currentTopText = null;
+                let currentTopDiv = null;
+                let currentTopStartLeft = 0;
+                let gridColsHtml = '';
+
+                while (currentDate <= config.endDate) {
+                    let nextDate, bottomText, topText;
+
+                    if (config.viewMode === 'day') {
+                        nextDate = dateUtils.addDays(currentDate, 1);
+                        bottomText = String(currentDate.getDate()).padStart(2, '0');
+                        topText = currentDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+                    } else if (config.viewMode === 'week') {
+                        const daysToSunday = 7 - currentDate.getDay();
+                        nextDate = dateUtils.addDays(currentDate, daysToSunday === 0 ? 7 : daysToSunday);
+                        bottomText = currentDate.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' });
+                        topText = currentDate.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+                    } else if (config.viewMode === 'month') {
+                        nextDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1);
+                        bottomText = currentDate.toLocaleDateString('pt-BR', { month: 'short' });
+                        topText = currentDate.getFullYear().toString();
+                    } else if (config.viewMode === 'year') {
+                        nextDate = new Date(currentDate.getFullYear() + 1, 0, 1);
+                        bottomText = currentDate.getFullYear().toString();
+                        topText = (Math.floor(currentDate.getFullYear() / 10) * 10) + "s";
+                    }
+
+                    let segmentDays = dateUtils.diffDays(currentDate, nextDate);
+                    const leftPos = dateUtils.diffDays(config.startDate, currentDate) * config.zoom;
+                    
+                    if (currentDate.getTime() + (segmentDays * 86400000) > config.endDate.getTime()) {
+                        segmentDays = dateUtils.diffDays(currentDate, config.endDate);
+                    }
+                    if (segmentDays <= 0) break;
+
+                    const segmentWidth = segmentDays * config.zoom;
+
+                    if (topText !== currentTopText) {
+                        if (currentTopDiv) currentTopDiv.style.width = `${leftPos - currentTopStartLeft}px`;
+                        currentTopDiv = document.createElement('div');
+                        currentTopDiv.className = 'absolute top-0 border-r border-slate-200 px-2 py-1 text-[10px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap overflow-hidden flex items-center bg-slate-50/30';
+                        currentTopDiv.style.bottom = '20px';
+                        currentTopDiv.style.left = `${leftPos}px`;
+                        currentTopDiv.innerText = topText;
+                        dom.timelineHeaderInner.appendChild(currentTopDiv);
+                        currentTopText = topText;
+                        currentTopStartLeft = leftPos;
+                    }
+
+                    const bottomDiv = document.createElement('div');
+                    bottomDiv.className = 'absolute bottom-0 border-r border-slate-100 flex items-center justify-center text-[10px] font-bold text-slate-500 overflow-hidden';
+                    bottomDiv.style.left = `${leftPos}px`;
+                    bottomDiv.style.width = `${segmentWidth}px`;
+                    bottomDiv.style.height = '20px';
+                    bottomDiv.innerText = bottomText;
+                    
+                    if (config.viewMode === 'day') {
+                        const dayOfWeek = currentDate.getDay();
+                        if (dayOfWeek === 0 || dayOfWeek === 6) bottomDiv.classList.add('bg-slate-50/50', 'text-slate-300');
+                    }
+
+                    if (today >= currentDate && today < nextDate) {
+                        bottomDiv.classList.remove('bg-slate-50/50', 'text-slate-300', 'text-slate-500');
+                        bottomDiv.classList.add('bg-red-50', 'text-red-600', 'font-extrabold');
+                    }
+
+                    dom.timelineHeaderInner.appendChild(bottomDiv);
+                    gridColsHtml += `<div class="absolute top-0 bottom-0 border-r border-slate-200/60 pointer-events-none" style="left: ${leftPos}px; width: ${segmentWidth}px;"></div>`;
+                    currentDate = nextDate;
+                }
+
+                if (currentTopDiv) currentTopDiv.style.width = `${totalWidth - currentTopStartLeft}px`;
+                dom.gridCols.innerHTML = gridColsHtml;
+
+                const contentHeight = visibleTasks.length * config.rowHeight;
+                dom.gridCols.style.height = `max(100%, ${contentHeight}px)`;
+                dom.taskBars.style.height = `max(100%, ${contentHeight}px)`;
+
+                const todayOffset = dateUtils.diffDays(config.startDate, today);
+                if (todayOffset >= 0 && todayOffset <= totalDays) {
+                    dom.todayLine.style.left = `${(todayOffset * config.zoom)}px`;
+                    dom.todayLine.style.height = `max(100%, ${contentHeight}px)`;
+                    dom.todayLine.classList.remove('hidden');
+                }
+            }
+
+            function renderTaskList() {
+                dom.taskList.innerHTML = '';
+                
+                const groupTeamBtn = document.getElementById('groupTeamBtn');
+                if (groupTeamBtn) {
+                    if (groupByTeam) {
+                        groupTeamBtn.classList.add('text-primary', 'bg-primary/10');
+                        groupTeamBtn.classList.remove('text-slate-400');
+                    } else {
+                        groupTeamBtn.classList.remove('text-primary', 'bg-primary/10');
+                        groupTeamBtn.classList.add('text-slate-400');
+                    }
+                }
+
+                const groupPosBtn = document.getElementById('groupPosBtn');
+                if (groupPosBtn) {
+                    if (groupByPosition) {
+                        groupPosBtn.classList.add('text-primary', 'bg-primary/10');
+                        groupPosBtn.classList.remove('text-slate-400');
+                    } else {
+                        groupPosBtn.classList.remove('text-primary', 'bg-primary/10');
+                        groupPosBtn.classList.add('text-slate-400');
+                    }
+                }
+
+                const groupTypeBtn = document.getElementById('groupTypeBtn');
+                if (groupTypeBtn) {
+                    if (groupByType) {
+                        groupTypeBtn.classList.add('text-primary', 'bg-primary/10');
+                        groupTypeBtn.classList.remove('text-slate-400');
+                    } else {
+                        groupTypeBtn.classList.remove('text-primary', 'bg-primary/10');
+                        groupTypeBtn.classList.add('text-slate-400');
+                    }
+                }
+                if (visibleTasks.length === 0) {
+                    dom.taskList.innerHTML = '<div class="px-4 py-6 text-center text-xs text-slate-400">Nenhum resultado encontrado.</div>';
+                    return;
+                }
+
+                visibleTasks.forEach((task, index) => {
+                    if (task._type === 'team_header') {
+                        const row = document.createElement('div');
+                        row.className = 'h-12 border-b border-slate-200 bg-slate-50 flex items-center px-4 shrink-0';
+                        row.innerHTML = `<span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Equipe: ${task.name}</span>`;
+                        dom.taskList.appendChild(row);
+                        return;
+                    }
+
+                    if (task._type === 'pos_header' || task._type === 'type_header') {
+                        const row = document.createElement('div');
+                        const indentClass = task._groupDepth > 0 ? 'pl-8' : 'px-4';
+                        row.className = `h-12 border-b border-slate-200 bg-slate-100/50 flex items-center shrink-0 ${indentClass}`;
+                        const label = task._type === 'type_header' ? 'Tipo' : 'Posição';
+                        row.innerHTML = `<span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">${label}: ${task.name}</span>`;
+                        dom.taskList.appendChild(row);
+                        return;
+                    }
+
+                    const row = document.createElement('div');
+                    row.className = 'h-12 border-b border-slate-100 flex items-center px-4 hover:bg-slate-50 transition-colors group relative';
+                    const colorClass = (colors[task.color] || colors.gray).bg;
+                    const colorBorderClass = task.color === 'white' ? 'border border-black' : '';
+                    
+                    row.innerHTML = `
+                        <div class="w-8 flex items-center justify-center shrink-0">
+                            <span class="text-xs text-slate-400 font-mono">${task.id}</span>
+                        </div>
+                        <div class="flex-1 min-w-0 flex items-center pr-3">
+                            <div class="flex items-center gap-2 cursor-pointer min-w-0" onclick="app.openModal(${task.id})" onmousemove="app.showTooltip(event, ${task.id})" onmouseleave="app.hideTooltip()">
+                                <div class="w-3 h-3 rounded-full ${colorClass} ${colorBorderClass} shrink-0"></div>
+                                                                  ${deadlineChanges(task).length ? `<span class="material-symbols-outlined text-amber-600 text-[17px] shrink-0" title="Prazo alterado sem autorização: ${deadlineChanges(task).map(c=>`${c.field==='start'?'Início':'Término'} ${c.old||'—'} → ${c.current||'—'} (${formatDelta(c.old,c.current)})`).join('; ')}">warning</span>` : (baseline.history.some(h=>h.type==='authorization'&&h.key===baselineKey(task)) ? '<span class="material-symbols-outlined text-green-600 text-[15px] shrink-0" title="Reprogramação autorizada">verified</span>' : '')}
+                                  <div class="min-w-0">
+                                      <div class="text-sm truncate group-hover:text-primary transition-colors font-bold text-slate-800">${task.name}</div>
+                                    ${task.contractedCompany && task.contractedCompany.trim() ? `<div class="text-[10px] font-normal text-slate-500 uppercase truncate">${task.contractedCompany}</div>` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    dom.taskList.appendChild(row);
+                });
+            }
+
+            function renderTaskBars() {
+                dom.taskBars.innerHTML = '';
+                
+                const totalDays = dateUtils.diffDays(config.startDate, config.endDate);
+                const totalWidth = totalDays * config.zoom;
+
+                visibleTasks.forEach((task, index) => {
+                    const top = (index * config.rowHeight) + ((config.rowHeight - config.barHeight) / 2);
+
+                    if (task._type === 'team_header') {
+                        const sep = document.createElement('div');
+                        sep.className = 'absolute left-0 bg-slate-50/50 border-b border-slate-200 pointer-events-none z-0';
+                        sep.style.top = `${index * config.rowHeight}px`;
+                        sep.style.height = `${config.rowHeight}px`;
+                        sep.style.width = `${totalWidth}px`;
+                        dom.taskBars.appendChild(sep);
+                        return;
+                    }
+
+                    if (task._type === 'pos_header' || task._type === 'type_header') {
+                        const sep = document.createElement('div');
+                        sep.className = 'absolute left-0 bg-slate-100/30 border-b border-slate-200 pointer-events-none z-0';
+                        sep.style.top = `${index * config.rowHeight}px`;
+                        sep.style.height = `${config.rowHeight}px`;
+                        sep.style.width = `${totalWidth}px`;
+                        dom.taskBars.appendChild(sep);
+                        return;
+                    }
+
+                    const rowGrid = document.createElement('div');
+                    rowGrid.className = 'absolute left-0 border-b border-slate-100 pointer-events-none z-0';
+                    rowGrid.style.top = `${index * config.rowHeight}px`;
+                    rowGrid.style.height = `${config.rowHeight}px`;
+                    rowGrid.style.width = `${totalWidth}px`;
+                    dom.taskBars.appendChild(rowGrid);
+
+                    if(!task.start||!task.end)return;
+                    const startDate = dateUtils.parseDate(task.start);
+                    const endDate = dateUtils.parseDate(task.end);
+                    
+                    const offsetDays = dateUtils.diffDays(config.startDate, startDate);
+                    const durationDays = dateUtils.diffDays(startDate, endDate);
+                    
+                    const left = offsetDays * config.zoom;
+                    const width = Math.max(durationDays * config.zoom, 8); 
+
+                    const styleObj = colors[task.color] || colors.gray;
+
+                    const bar = document.createElement('div');
+                    const barBorderClass = task.color === 'white' ? 'border-black' : 'border-slate-400';
+                    bar.className = `absolute border shadow-sm group select-none flex items-center overflow-visible task-bar rounded-md opacity-90 ${barBorderClass} ${styleObj.bg}`;
+                    bar.style.left = `${left}px`;
+                    bar.style.top = `${top}px`;
+                    bar.style.width = `${width}px`;
+                    bar.style.height = `${config.barHeight}px`;
+                    
+                    bar.dataset.id = task.id;
+
+                    const hoverLabel = document.createElement('div');
+                    hoverLabel.className = 'absolute left-full ml-2 text-xs font-bold text-slate-700 opacity-100 whitespace-nowrap bg-white/90 px-1.5 py-0.5 rounded shadow-sm z-50 pointer-events-none';
+                    hoverLabel.innerText = task.name;
+                    bar.appendChild(hoverLabel);
+
+                    const dragArea = document.createElement('div');
+                    dragArea.className = 'absolute inset-0 cursor-grab active:cursor-grabbing z-10';
+                    dragArea.onmousedown = (e) => startDrag(e, task, 'move', bar);
+                    bar.appendChild(dragArea);
+
+                    const resizeHandle = document.createElement('div');
+                    resizeHandle.className = 'absolute right-0 top-0 bottom-0 w-4 cursor-col-resize hover:bg-black/10 z-20 rounded-r-md';
+                    resizeHandle.onmousedown = (e) => startDrag(e, task, 'resize', bar);
+                    bar.appendChild(resizeHandle);
+
+                    dom.taskBars.appendChild(bar);
+
+                });
+
+                const spacer = document.createElement('div');
+                spacer.className = 'absolute left-0 w-px pointer-events-none opacity-0';
+                spacer.style.top = '0';
+                spacer.style.height = `${visibleTasks.length * config.rowHeight}px`;
+                dom.taskBars.appendChild(spacer);
+            }
+
+
+            let dashboardOpen = false;
+            function toggleDashboard() {
+                dashboardOpen = !dashboardOpen;
+                dom.ganttView.classList.toggle('hidden', dashboardOpen);
+                dom.dashboardView.classList.toggle('hidden', !dashboardOpen);
+                dom.dashboardView.classList.toggle('block', dashboardOpen);
+                dom.btnDashboard.classList.toggle('ring-2', dashboardOpen);
+                if (dashboardOpen) renderDashboard(true);
+            }
+            const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            function daysFromToday(value) { const d = dateUtils.parseDate(value); return dateUtils.diffDays(dateUtils.stripTime(new Date()), d); }
+            function deadlineClass(t) { if (!t.end) return 'Sem prazo válido'; const d=daysFromToday(t.end); if(t.position==='Concluída')return 'Concluída'; if(d< -90)return 'Vencida > 90 dias'; if(d< -30)return 'Vencida 31–90 dias'; if(d<0)return 'Vencida 1–30 dias'; if(d<=7)return 'Vence em até 7 dias'; if(d<=30)return 'Vence em 8–30 dias'; if(d<=60)return 'Vence em 31–60 dias'; return 'Vence após 60 dias'; }
+            function barRows(data, color='#f97316') { const max=Math.max(1,...data.map(x=>x.value)); return data.map(x=>`<div class="dash-row"><span title="${esc(x.label)}" class="truncate">${esc(x.label)}</span><div class="bg-slate-100 rounded"><div class="dash-bar" style="width:${Math.max(1,x.value/max*100)}%;background:${x.color||color}"></div></div><b>${x.value}</b></div>`).join(''); }
+            function svgLines(series, labels) {
+                const W=1600,H=360,PL=56,PR=24,PT=30,PB=52;
+                const max=Math.max(1,...series.flatMap(s=>s.values));
+                const step=Math.max(1,Math.ceil(max/5));
+                const yMax=Math.ceil(max/step)*step;
+                const x=i=>PL+i*(W-PL-PR)/Math.max(1,labels.length-1);
+                const y=v=>PT+(yMax-v)*(H-PT-PB)/yMax;
+                const grid=Array.from({length:6},(_,i)=>Math.round(yMax*i/5));
+                return `<div class="w-full overflow-x-auto"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" class="w-full h-[360px] min-w-[900px]">${grid.map(v=>`<line x1="${PL}" y1="${y(v)}" x2="${W-PR}" y2="${y(v)}" stroke="#e2e8f0" stroke-width="1"/><text x="${PL-10}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="#64748b">${v}</text>`).join('')}<line x1="${PL}" y1="${PT}" x2="${PL}" y2="${H-PB}" stroke="#94a3b8"/><line x1="${PL}" y1="${H-PB}" x2="${W-PR}" y2="${H-PB}" stroke="#94a3b8"/>${labels.map((l,i)=>`<line x1="${x(i)}" y1="${H-PB}" x2="${x(i)}" y2="${H-PB+5}" stroke="#94a3b8"/><text x="${x(i)}" y="${H-18}" text-anchor="middle" font-size="11" fill="#475569">${esc(l)}</text>`).join('')}${series.map(s=>`<polyline fill="none" stroke="${s.color}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="${s.values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}"/>${s.values.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="5" fill="white" stroke="${s.color}" stroke-width="3"/><text x="${x(i)}" y="${Math.max(14,y(v)-10)}" text-anchor="middle" font-size="12" font-weight="700" fill="${s.color}" paint-order="stroke" stroke="white" stroke-width="4">${v}</text>`).join('')}`).join('')}</svg></div><div class="flex flex-wrap justify-center gap-5 mt-2 text-xs font-semibold">${series.map(s=>`<span><i class="inline-block w-3 h-3 rounded-full mr-1.5 align-middle" style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+              }
+            function dashboardTasks() {
+                let a=[...tasks]; const team=document.getElementById('dashTeam').value,type=document.getElementById('dashType').value,pos=document.getElementById('dashPosition').value,prio=document.getElementById('dashPriority').value,deadline=document.getElementById('dashDeadline').value;
+                if(team)a=a.filter(t=>(t.team||'Sem Equipe')===team); if(type)a=a.filter(t=>(t.contractedCompany||'Sem Tipo')===type); if(pos==='active')a=a.filter(t=>t.position!=='Concluída'); else if(pos)a=a.filter(t=>t.position===pos); if(prio)a=a.filter(t=>(t.priority||'Não informada')===prio);
+                if(deadline)a=a.filter(t=>{const d=daysFromToday(t.end); return deadline==='overdue'?t.position!=='Concluída'&&d<0:t.position!=='Concluída'&&d>=0&&d<=+deadline}); return a;
+            }
+            function fillDashFilters() { const fill=(id,vals)=>{const e=document.getElementById(id),old=e.value,first=e.options[0].outerHTML;e.innerHTML=first+[...new Set(vals.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(v=>`<option>${esc(v)}</option>`).join(''); if([...e.options].some(o=>o.value===old))e.value=old;}; fill('dashTeam',tasks.map(t=>t.team||'Sem Equipe'));fill('dashType',tasks.map(t=>t.contractedCompany||'Sem Tipo'));fill('dashPriority',tasks.map(t=>t.priority||'Não informada')); }
+            function clearDashboardFilters(){selectedIssueFilters.clear();['dashTeam','dashType','dashPriority','dashDeadline'].forEach(id=>document.getElementById(id).value='');document.getElementById('dashPosition').value='active';document.getElementById('dashPeriod').value='90';renderDashboard();}
+                          const issueDefinitions = [
+                ['Sem equipe', t => !['DOTI','DOTV','DOTM'].includes(String(t.team||'').trim())],
+                ['Sem tipo', t => !String(t.contractedCompany||'').trim()],
+                ['Sem responsável', t => !String(t.assignedTo||'').trim()],
+                ['Sem início', t => !t.start],
+                ['Sem prazo', t => !t.end],
+                ['Datas inconsistentes', t => !!(t.start && t.end && dateUtils.parseDate(t.end) < dateUtils.parseDate(t.start))],
+                ['Concluída sem data de conclusão', t => t.position === 'Concluída' && !t.completionDate],
+                ['Ativa com data de conclusão', t => t.position !== 'Concluída' && !!t.completionDate]
+              ];
+              const selectedIssueFilters = new Set();
+              function taskIssues(t) { return issueDefinitions.filter(([,test]) => test(t)).map(([name]) => name); }
+              function renderIssueFilters() {
+                const container=document.getElementById('dashIssueFilters');
+                container.innerHTML=issueDefinitions.map(([name])=>`<label class="inline-flex items-center gap-1.5 text-[11px] text-slate-700 cursor-pointer"><input type="checkbox" class="rounded border-slate-300 text-primary" value="${esc(name)}" ${selectedIssueFilters.has(name)?'checked':''} onchange="app.toggleIssueFilter(this.value,this.checked)"><span>${esc(name)}</span></label>`).join('');
+              }
+              function toggleIssueFilter(name,checked) { if(checked)selectedIssueFilters.add(name);else selectedIssueFilters.delete(name);renderDashboard(); }
+              function clearIssueFilters() { selectedIssueFilters.clear();renderDashboard(); }
+function renderDashboard(initial=false) {
+                                  if(initial)fillDashFilters(); renderDeadlineControl(); const a=dashboardTasks(), active=a.filter(t=>t.position!=='Concluída'), overdue=active.filter(t=>daysFromToday(t.end)<0), soon7=active.filter(t=>{const d=daysFromToday(t.end);return d>=0&&d<=7}),soon30=active.filter(t=>{const d=daysFromToday(t.end);return d>7&&d<=30}), completed=a.filter(t=>t.position==='Concluída');
+                const invalid=a.filter(t=>!t.start||!t.end||dateUtils.parseDate(t.end)<dateUtils.parseDate(t.start)); document.getElementById('dashScope').textContent=`Exibindo ${a.length} de ${tasks.length} tarefas`;
+                const pct=(n,d)=>d?Math.round(n/d*100):0, maxLate=overdue.length?Math.max(...overdue.map(t=>-daysFromToday(t.end))):0;
+                document.getElementById('dashCards').innerHTML=[['Total de Atividades',active.length,`${pct(active.length,a.length)}% do recorte`,'#0f172a'],['Atividades Vencidas',overdue.length,`${pct(overdue.length,active.length)}% • maior atraso ${maxLate} dias`,'#dc2626'],['Vencimento próximo',soon7.length+soon30.length,`${soon7.length} até 7d • ${soon30.length} em 8–30d`,'#ea580c'],['Sem data válida',invalid.length,'Controle de qualidade','#7c3aed'],['Atividades Concluídas',completed.length,`${pct(completed.length,a.length)}% do recorte`,'#16a34a']].map(c=>`<div class="dash-card"><span class="text-[10px] font-bold uppercase text-slate-500">${c[0]}</span><b style="color:${c[3]}">${c[1]}</b><small class="text-slate-500">${c[2]}</small></div>`).join('');
+                const bands=['Vencida > 90 dias','Vencida 31–90 dias','Vencida 1–30 dias','Vence em até 7 dias','Vence em 8–30 dias','Vence em 31–60 dias','Vence após 60 dias','Sem prazo válido'],cols=['#991b1b','#dc2626','#ef4444','#f97316','#f59e0b','#eab308','#64748b','#7c3aed']; document.getElementById('dashDeadlineChart').innerHTML=barRows(bands.map((b,i)=>({label:b,value:active.filter(t=>deadlineClass(t)===b).length,color:cols[i]})));
+                const now=new Date(), months=Array.from({length:12},(_,i)=>new Date(now.getFullYear(),now.getMonth()+i,1)), ml=months.map(d=>d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'})), mvals=months.map(d=>active.filter(t=>{const x=dateUtils.parseDate(t.end);return x.getFullYear()===d.getFullYear()&&x.getMonth()===d.getMonth()}).length); document.getElementById('dashAgenda').innerHTML=barRows(ml.map((l,i)=>({label:l,value:mvals[i],color:'#f59e0b'})));
+                const ageBands=[
+                    ['Alerta moderado (91–115 dias)',91,115,'#eab308'],
+                    ['Alerta alto (116–140 dias)',116,140,'#f97316'],
+                    ['Alerta muito alto (141–160 dias)',141,160,'#ef4444'],
+                    ['Alerta extremo (acima de 161 dias)',162,999999,'#7e22ce']
+                  ];document.getElementById('dashAge').innerHTML=barRows(ageBands.map(([l,min,max,color])=>({label:l,value:active.filter(t=>t.position==='Em andamento'&&t.start).filter(t=>{const age=-daysFromToday(t.start);return age>=min&&age<=max}).length,color})));
+                const teams=['DOTI','DOTM','DOTV','Sem Equipe']; document.getElementById('dashTeams').innerHTML=barRows(teams.map(team=>{const x=active.filter(t=>(t.team||'Sem Equipe')===team),v=x.filter(t=>daysFromToday(t.end)<0).length;return{label:`${team} (${pct(v,x.length)}% venc.)`,value:x.length,color:'#2563eb'}}));
+                const matrixBands=['Vencidas','Até 7d','8–30d','31–60d','>60d']; let mx=1,vals={};teams.forEach(team=>matrixBands.forEach(b=>{const x=active.filter(t=>(t.team||'Sem Equipe')===team),n=x.filter(t=>{const d=daysFromToday(t.end);return b==='Vencidas'?d<0:b==='Até 7d'?d>=0&&d<=7:b==='8–30d'?d>7&&d<=30:b==='31–60d'?d>30&&d<=60:d>60}).length;vals[team+b]=n;mx=Math.max(mx,n)}));document.getElementById('dashMatrix').innerHTML=`<table class="w-full text-xs"><tr><th>Equipe</th>${matrixBands.map(b=>`<th>${b}</th>`).join('')}</tr>${teams.map(t=>`<tr><th>${t}</th>${matrixBands.map(b=>{const n=vals[t+b],alpha=.08+.72*n/mx;return`<td><div class="heat" style="background:rgba(220,38,38,${alpha})">${n}</div></td>`}).join('')}</tr>`).join('')}</table>`;
+                const typeMap={};active.forEach(t=>{const k=String(t.category ?? t.contractedCompany ?? '').trim()||'Sem Tipo';(typeMap[k]??=[]).push(t)});const types=Object.entries(typeMap).map(([k,v])=>({label:k,value:v.length,late:v.filter(t=>daysFromToday(t.end)<0).length})).sort((a,b)=>b.value-a.value);document.getElementById('dashTypes').innerHTML=barRows(types.slice(0,10).map(x=>({label:`${x.label} (${pct(x.late,x.value)}% venc.)`,value:x.value,color:'#8b5cf6'}))); let cum=0,total=types.reduce((z,x)=>z+x.value,0);document.getElementById('dashPareto').innerHTML=barRows(types.slice(0,12).map(x=>{cum+=x.value;return{label:`${x.label} • ${pct(cum,total)}% acum.`,value:x.value,color:pct(cum,total)<=80?'#7c3aed':'#c4b5fd'}}));
+                const monthDates=Array.from({length:12},(_,i)=>new Date(now.getFullYear(),now.getMonth()-11+i,1));
+                  const monthKeys=monthDates.map(d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`);
+                  const monthLabels=monthDates.map(d=>d.toLocaleDateString('pt-BR',{month:'short',year:'2-digit'}).replace('.',''));
+                  const evolutionBase=a;
+                  const entries=monthKeys.map(k=>evolutionBase.filter(t=>(t.position==='Em andamento'||t.position==='Não iniciado')&&(t.created||'').startsWith(k)).length);
+                  const completedWithoutDate=evolutionBase.filter(t=>t.position==='Concluída'&&!t.completionDate).length;
+                  const completedByMonth=monthKeys.map(k=>evolutionBase.filter(t=>t.position==='Concluída'&&(t.completionDate||'').startsWith(k)).length);
+                  const currentBacklog=evolutionBase.filter(t=>t.position==='Em andamento').length;
+                  const saldo=new Array(monthKeys.length).fill(0);
+                  saldo[monthKeys.length-1]=currentBacklog;
+                  for(let i=monthKeys.length-1;i>0;i--) saldo[i-1]=Math.max(0,saldo[i]-entries[i]+completedByMonth[i]);
+                  document.getElementById('dashEvolution').innerHTML=svgLines([{name:'Entradas',values:entries,color:'#f97316'},{name:'Conclusões',values:completedByMonth,color:'#16a34a'},{name:'Saldo',values:saldo,color:'#2563eb'}],monthLabels)+(completedWithoutDate?`<p class="mt-3 text-[10px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">${completedWithoutDate} tarefa(s) concluída(s) sem Data de Conclusão foram ignoradas na linha de conclusões.</p>`:'');
+                
+                const quality=issueDefinitions;document.getElementById('dashQuality').innerHTML=barRows(quality.map(([l,f])=>({label:l,value:active.filter(f).length,color:'#7c3aed'})));
+                  const priorityGroupStyles = {
+                    'Vencida > 90 dias': { border: 'border-purple-700', bg: 'bg-purple-50', badge: 'bg-purple-100 text-purple-800', count: 'text-purple-700' },
+                    'Vencida 31–90 dias': { border: 'border-red-600', bg: 'bg-red-50', badge: 'bg-red-100 text-red-800', count: 'text-red-700' },
+                    'Vencida 1–30 dias': { border: 'border-red-400', bg: 'bg-red-50/60', badge: 'bg-red-100 text-red-700', count: 'text-red-600' },
+                    'Vence em até 7 dias': { border: 'border-orange-500', bg: 'bg-orange-50', badge: 'bg-orange-100 text-orange-800', count: 'text-orange-700' },
+                    'Vence em 8–30 dias': { border: 'border-amber-500', bg: 'bg-amber-50', badge: 'bg-amber-100 text-amber-800', count: 'text-amber-700' },
+                    'Vence em 31–60 dias': { border: 'border-yellow-400', bg: 'bg-yellow-50', badge: 'bg-yellow-100 text-yellow-800', count: 'text-yellow-700' },
+                    'Vence após 60 dias': { border: 'border-blue-500', bg: 'bg-blue-50', badge: 'bg-blue-100 text-blue-800', count: 'text-blue-700' },
+                    'Sem prazo válido': { border: 'border-slate-500', bg: 'bg-slate-50', badge: 'bg-slate-200 text-slate-700', count: 'text-slate-700' }
+                  };
+                  const priorityOrder = ['Vencida > 90 dias','Vencida 31–90 dias','Vencida 1–30 dias','Vence em até 7 dias','Vence em 8–30 dias','Vence em 31–60 dias','Vence após 60 dias','Sem prazo válido'];
+                  const priorityGroups = priorityOrder.map(situation => ({
+                    situation,
+                    style: priorityGroupStyles[situation],
+                    tasks: active
+                      .filter(t => deadlineClass(t) === situation)
+                      .sort((x, y) => {
+                        const xDeadline = x.end ? daysFromToday(x.end) : Number.MAX_SAFE_INTEGER;
+                        const yDeadline = y.end ? daysFromToday(y.end) : Number.MAX_SAFE_INTEGER;
+                        return xDeadline - yDeadline || (x.name || '').localeCompare(y.name || '', 'pt-BR');
+                      })
+                  }));
+                  document.getElementById('dashPriorityCount').textContent = active.length;
+                  document.getElementById('dashPriorityGroups').innerHTML = priorityGroups.map(group => `
+                    <section class="rounded-xl border-l-4 ${group.style.border} ${group.style.bg} border-y border-r border-slate-200 overflow-hidden">
+                      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200/70">
+                        <div><h4 class="text-xs font-extrabold uppercase tracking-wide text-slate-800">${esc(group.situation)}</h4><p class="text-[10px] text-slate-500 mt-0.5">Situação calculada pelo prazo final</p></div>
+                        <span class="text-lg font-extrabold ${group.style.count}">${group.tasks.length}</span>
+                      </div>
+                      <div class="p-3 space-y-2 max-h-80 overflow-y-auto">
+                        ${group.tasks.length ? group.tasks.map(t => `<button onclick="app.openDashboardTask(${t.id})" class="w-full text-left bg-white border border-slate-200 rounded-lg p-3 hover:border-primary hover:shadow-sm transition-all"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><b class="block text-xs text-slate-800 truncate">${esc(t.name)}</b><span class="block mt-1 text-[10px] text-slate-500 truncate">${esc(t.team || 'Sem Equipe')} • ${esc(t.contractedCompany || 'Sem Tipo')}</span><span class="block mt-1 text-[10px] text-slate-400">Prazo: ${esc(t.end || 'Não informado')} • ${esc(t.position || 'Não iniciado')}</span></div><span class="shrink-0 px-2 py-1 rounded text-[10px] font-extrabold ${group.style.badge}">${esc(t.priority || 'Não informada')}</span></div></button>`).join('') : '<p class="py-4 text-center text-xs text-slate-400">Nenhuma tarefa nesta situação.</p>'}
+                      </div>
+                    </section>`).join('');
+                                      // A tabela cadastral usa os filtros gerais, mas inclui concluídas quando
+                    // a posição global está no padrão "Ativas", para não ocultar erros de conclusão.
+                    const qualityBase = active;
+                      const problematic=qualityBase.map(t=>({task:t,issues:taskIssues(t)}))
+                      .filter(item=>item.issues.length && (!selectedIssueFilters.size || item.issues.some(issue=>selectedIssueFilters.has(issue))))
+                      .sort((x,y)=>x.issues.length===y.issues.length ? (x.task.name||'').localeCompare(y.task.name||'','pt-BR') : y.issues.length-x.issues.length);
+                    renderIssueFilters();
+                    document.getElementById('dashUnassignedCount').textContent=problematic.length;
+                    document.getElementById('dashUnassignedTable').innerHTML=problematic.length ? problematic.map(({task:t,issues})=>`<tr class="hover:bg-red-50"><td class="font-semibold max-w-[320px] truncate" title="${esc(t.name)}">${esc(t.name||'Sem nome')}</td><td class="max-w-[380px] whitespace-normal">${issues.map(issue=>`<span class="inline-block bg-red-50 text-red-700 border border-red-100 rounded px-2 py-0.5 text-[10px] mr-1 mb-1">${esc(issue)}</span>`).join('')}</td><td>${esc(t.team||'Sem Equipe')}</td><td>${esc(t.contractedCompany||'Sem Tipo')}</td><td>${esc(t.position||'Não iniciado')}</td><td>${esc(t.priority||'Não informada')}</td><td>${esc(t.start||'—')}</td><td>${esc(t.end||'—')}</td><td>${esc(t.completionDate||'—')}</td><td>${esc(t.assignedTo||'Responsável não informado')}</td><td><button type="button" onclick="app.openDashboardTask(${t.id})" class="text-primary font-bold hover:underline">Abrir</button></td></tr>`).join(''):'<tr><td colspan="11" class="py-6 text-center text-slate-500">Nenhum problema cadastral encontrado para os filtros selecionados.</td></tr>';
+const alertGroups = [
+                    { label: 'Alerta moderado', range: '91 a 115 dias', min: 91, max: 115, border: 'border-yellow-400', bg: 'bg-yellow-50', badge: 'bg-yellow-100 text-yellow-800', count: 'text-yellow-700' },
+                    { label: 'Alerta alto', range: '116 a 140 dias', min: 116, max: 140, border: 'border-orange-500', bg: 'bg-orange-50', badge: 'bg-orange-100 text-orange-800', count: 'text-orange-700' },
+                    { label: 'Alerta muito alto', range: '141 a 160 dias', min: 141, max: 160, border: 'border-red-500', bg: 'bg-red-50', badge: 'bg-red-100 text-red-800', count: 'text-red-700' },
+                    { label: 'Alerta extremo', range: 'Acima de 161 dias', min: 162, max: Infinity, border: 'border-purple-600', bg: 'bg-purple-50', badge: 'bg-purple-100 text-purple-800', count: 'text-purple-700' }
+                  ].map(group => ({
+                    ...group,
+                    tasks: active
+                      .filter(t => t.position === 'Em andamento' && t.start)
+                      .map(t => ({ task: t, age: -daysFromToday(t.start) }))
+                      .filter(item => item.age >= group.min && item.age <= group.max)
+                      .sort((a, b) => b.age - a.age)
+                  }));
+                  const alertTaskCount = alertGroups.reduce((total, group) => total + group.tasks.length, 0);
+                  document.getElementById('dashStopped').className = 'grid grid-cols-1 xl:grid-cols-2 gap-4';
+                  document.getElementById('dashStopped').innerHTML = alertTaskCount ? alertGroups.map(group => `
+                    <section class="rounded-xl border-l-4 ${group.border} ${group.bg} border-y border-r border-slate-200 overflow-hidden">
+                      <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-slate-200/70">
+                        <div><h4 class="text-xs font-extrabold uppercase tracking-wide text-slate-800">${group.label}</h4><p class="text-[10px] text-slate-500 mt-0.5">${group.range} de andamento</p></div>
+                        <span class="text-lg font-extrabold ${group.count}">${group.tasks.length}</span>
+                      </div>
+                      <div class="p-3 space-y-2 max-h-80 overflow-y-auto">
+                        ${group.tasks.length ? group.tasks.map(item => `<button onclick="app.openDashboardTask(${item.task.id})" class="w-full text-left bg-white border border-slate-200 rounded-lg p-3 hover:border-primary hover:shadow-sm transition-all"><div class="flex items-start justify-between gap-3"><div class="min-w-0"><b class="block text-xs text-slate-800 truncate">${esc(item.task.name)}</b><span class="block mt-1 text-[10px] text-slate-500 truncate">${esc(item.task.team || 'Sem Equipe')} • ${esc(item.task.contractedCompany || 'Sem Tipo')}</span></div><span class="shrink-0 px-2 py-1 rounded text-[10px] font-extrabold ${group.badge}">${item.age} dias</span></div></button>`).join('') : '<p class="py-4 text-center text-xs text-slate-400">Nenhuma tarefa nesta faixa.</p>'}
+                      </div>
+                    </section>`).join('') : '<p class="text-sm text-slate-500">Nenhuma tarefa em andamento possui mais de 90 dias.</p>';
+            }
+            function openDashboardTask(id){if(dashboardOpen)toggleDashboard();openModal(id);}
+
+            // --- Interaction Logic ---
+            function scrollToToday(smooth = true) {
+                const today = dateUtils.stripTime(new Date());
+                const offsetDays = dateUtils.diffDays(config.startDate, today);
+
+                if (offsetDays < 0) return;
+
+                const positionX = (offsetDays * config.zoom);
+                const containerWidth = dom.timelineBody.clientWidth;
+                const scrollTarget = positionX - (containerWidth / 2);
+
+                dom.timelineBody.scrollTo({
+                    left: scrollTarget,
+                    behavior: smooth ? 'smooth' : 'auto'
+                });
+            }
+
+            function toggleColorFilter(color) {
+                if (activeColorFilters.has(color)) activeColorFilters.delete(color);
+                else activeColorFilters.add(color);
+                calculateProjectBounds();
+                render();
+            }
+
+            function filterTasks(value) {
+                taskSearchQuery = (value || '').trim().toLocaleLowerCase('pt-BR');
+                render();
+            }
+
+            function initSidebarResize(e) {
+                e.preventDefault();
+                sidebarDragState.active = true;
+                sidebarDragState.startX = e.clientX;
+                sidebarDragState.startWidth = dom.sidebar.offsetWidth;
+                document.body.classList.add('cursor-col-resize', 'select-none');
+            }
+
+            function startDrag(e, task, type, element) {
+                e.stopPropagation();
+                e.preventDefault();
+                dragState = {
+                    active: true,
+                    type: type,
+                    task: task,
+                    startX: e.clientX,
+                    initialLeft: parseFloat(element.style.left),
+                    initialWidth: parseFloat(element.style.width),
+                    element: element
+                };
+                element.classList.add('dragging');
+                document.body.style.cursor = type === 'move' ? 'grabbing' : 'col-resize';
+            }
+
+            function handleGlobalMouseMove(e) {
+                if (sidebarDragState.active) {
+                    e.preventDefault();
+                    const delta = e.clientX - sidebarDragState.startX;
+                    let newWidth = sidebarDragState.startWidth + delta;
+                    newWidth = Math.max(250, Math.min(newWidth, 800));
+                    dom.sidebar.style.width = `${newWidth}px`;
+                    return;
+                }
+
+                if (!dragState.active) return;
+                e.preventDefault();
+                const delta = e.clientX - dragState.startX;
+
+                if (dragState.type === 'move') {
+                    const newLeft = dragState.initialLeft + delta;
+                    dragState.element.style.left = `${newLeft}px`;
+                } else if (dragState.type === 'resize') {
+                    const newWidth = Math.max(8, dragState.initialWidth + delta);
+                    dragState.element.style.width = `${newWidth}px`;
+                }
+            }
+
+            function handleGlobalMouseUp(e) {
+                if (sidebarDragState.active) {
+                    sidebarDragState.active = false;
+                    document.body.classList.remove('cursor-col-resize', 'select-none');
+                    localStorage.setItem('gantt_sidebar_width', dom.sidebar.style.width);
+                    return;
+                }
+
+                if (!dragState.active) return;
+
+                const { task, type, element } = dragState;
+                const currentLeft = parseFloat(element.style.left);
+                const currentWidth = parseFloat(element.style.width);
+                
+                if (type === 'move') {
+                    const daysOffset = Math.round(currentLeft / config.zoom);
+                    const oldStart = dateUtils.parseDate(task.start);
+                    const newStart = dateUtils.addDays(config.startDate, daysOffset);
+                    const duration = dateUtils.diffDays(oldStart, dateUtils.parseDate(task.end));
+                    const newEnd = dateUtils.addDays(newStart, duration);
+
+                    task.start = dateUtils.format(newStart);
+                    task.end = dateUtils.format(newEnd);
+
+                } else if (type === 'resize') {
+                    const durationDays = Math.round(currentWidth / config.zoom);
+                    const finalDays = Math.max(1, durationDays);
+                    const newEnd = dateUtils.addDays(dateUtils.parseDate(task.start), finalDays);
+                    task.end = dateUtils.format(newEnd);
+                }
+
+                element.classList.remove('dragging');
+                document.body.style.cursor = '';
+                dragState.active = false;
+                dragState.element = null;
+
+                                  observeDeadlineChanges('Gantt');saveToStorage();
+                  calculateProjectBounds();
+                  render();
+              }
+            function renderColorGrid(selectedColor) {
+                const grid = document.getElementById('colorGrid');
+                const input = document.getElementById('taskColor');
+                const allowedColors = ['green', 'orange', 'black'];
+                selectedColor = allowedColors.includes(selectedColor) ? selectedColor : 'orange';
+                input.value = selectedColor;
+                dom.taskPosition.value = { green: 'Concluída', orange: 'Em andamento', black: 'Não iniciado' }[selectedColor];
+                grid.innerHTML = '';
+                
+                allowedColors.forEach(colorKey => {
+                    const colorObj = colors[colorKey];
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.title = colorKey.charAt(0).toUpperCase() + colorKey.slice(1);
+                    
+                    const colorBorderClass = colorKey === 'white' ? 'border border-black' : '';
+                    btn.className = `w-[22px] h-[22px] rounded-full cursor-pointer transition-all hover:scale-125 focus:outline-none ring-offset-2 ${colorObj.bg} ${colorBorderClass}`;
+                    
+                    if (colorKey === selectedColor) {
+                        btn.classList.add('ring-2', 'ring-slate-400', 'scale-110', 'shadow-md');
+                    }
+
+                    btn.onclick = () => renderColorGrid(colorKey);
+                    
+                    grid.appendChild(btn);
+                });
+            }
+
+            // --- Modal & Data Ops ---
+            function openModal(taskId = null) {
+                dom.form.reset();
+                dom.modal.classList.remove('hidden');
+                dom.modal.classList.add('flex');
+                
+                const title = document.getElementById('modalTitle');
+                const btnDelete = document.getElementById('btnDelete');
+
+                if (!taskId) {
+                    btnDelete.classList.add('hidden');
+                    if (dom.btnHistory) dom.btnHistory.classList.add('hidden');
+                    document.getElementById('taskId').value = '';
+                    title.innerText = 'Nova Seção';
+                    dom.taskTeam.value = '';
+                    dom.taskPosition.value = 'Em andamento';
+                    
+                    document.getElementById('taskStart').value = dateUtils.format(new Date());
+                    document.getElementById('taskEnd').value = dateUtils.format(dateUtils.addDays(new Date(), 3));
+                    
+                    renderColorGrid('orange');
+                } else {
+                    const task = tasks.find(t => t.id == taskId);
+                    
+                    title.innerText = `Editar Tarefa #${task.id}`;
+                    btnDelete.classList.remove('hidden');
+                    if (dom.btnHistory) dom.btnHistory.classList.remove('hidden');
+                    
+                    document.getElementById('taskId').value = task.id;
+                    document.getElementById('taskName').value = task.name;
+                    dom.taskContractedCompany.value = task.contractedCompany || '';
+                    document.getElementById('taskStart').value = task.start;
+                    document.getElementById('taskEnd').value = task.end;
+                    dom.taskPosition.value = task.position || 'Em andamento';
+                    
+                    renderColorGrid(task.color || 'green');
+                    dom.taskTeam.value = task.team || '';
+                }
+            }
+
+            function closeModal() {
+                dom.modal.classList.add('hidden');
+                dom.modal.classList.remove('flex');
+            }
+
+            function saveTask(e) {
+                e.preventDefault();
+                const id = document.getElementById('taskId').value;
+                const name = document.getElementById('taskName').value;
+                const contractedCompany = dom.taskContractedCompany.value.trim();
+                const start = document.getElementById('taskStart').value;
+                const end = document.getElementById('taskEnd').value;
+                const position = document.getElementById('taskPosition').value;
+                const positionColors = { 'Concluída': 'green', 'Em andamento': 'orange', 'Não iniciado': 'black' };
+                const color = positionColors[position] || document.getElementById('taskColor').value;
+                const team = document.getElementById('taskTeam').value;
+
+                if (dateUtils.parseDate(end) < dateUtils.parseDate(start)) {
+                    alert('Data final não pode ser anterior à data inicial');
+                    return;
+                }
+
+                if (id) {
+                    const task = tasks.find(t => t.id == id);
+                    task.name = name;
+                    task.contractedCompany = contractedCompany;
+                    task.start = start;
+                    task.end = end;
+                    task.position = position;
+                    task.color = color;
+                    task.team = team;
+                } else {
+                    const newId = tasks.length > 0 ? Math.max(...tasks.map(t => parseInt(t.id))) + 1 : 1;
+                    tasks.push({
+                        id: newId,
+                        name, contractedCompany, start, end, 
+                        position: position,
+                        color,
+                        team: team
+                    });
+                }
+
+                closeModal();
+                observeDeadlineChanges('edição manual');
+                saveToStorage();
+                calculateProjectBounds();
+                render();
+            }
+
+            function deleteTask() {
+                const id = document.getElementById('taskId').value;
+                if (!id) return;
+                if (!confirm('Tem certeza?')) return;
+                
+                tasks = tasks.filter(t => t.id != id);
+
+                closeModal();
+                saveToStorage();
+                calculateProjectBounds();
+                render();
+            }
+
+
+
+
+
+
+
+
+
+
+            // --- History Logic ---
+              function normalizeText(value) {
+                  return String(value ?? '')
+                      .normalize('NFD')
+                      .replace(/[\u0300-\u036f]/g, '')
+                      .trim()
+                      .toLocaleLowerCase('pt-BR');
+              }
+              function parseSpreadsheetDate(value) {
+                  if (value === null || value === undefined || value === '') return '';
+                  if (value instanceof Date && !Number.isNaN(value.getTime())) return dateUtils.format(value);
+                  if (typeof value === 'number' && window.XLSX && XLSX.SSF) {
+                      const parsed = XLSX.SSF.parse_date_code(value);
+                      if (parsed) return `${parsed.y}-${String(parsed.m).padStart(2, '0')}-${String(parsed.d).padStart(2, '0')}`;
+                  }
+                  const text = String(value).trim();
+                  let match = text.match(/^(\d{4})-(\d{2})-(\d{2})/);
+                  if (match) return `${match[1]}-${match[2]}-${match[3]}`;
+                  match = text.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/);
+                  if (match) return `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
+                  const parsed = new Date(text);
+                  return Number.isNaN(parsed.getTime()) ? '' : dateUtils.format(parsed);
+              }
+              function getTeamFromLabels(labels) {
+                  const normalized = normalizeText(labels);
+                  const includesAny = terms => terms.some(term => normalized.includes(normalizeText(term)));
+                  if (includesAny(['Energia', 'Sinalização/Telecom', 'Auxiliares'])) return 'DOTI';
+                  if (includesAny(['Via Permanente', 'Estrutura Civil'])) return 'DOTV';
+                  if (includesAny(['Manutenção de Trens', 'Manutenção de Veículos'])) return 'DOTM';
+                  return '';
+              }
+              function getColorFromPosition(position) {
+                  const normalized = normalizeText(position);
+                  if (normalized === normalizeText('Concluída')) return 'green';
+                  if (normalized === normalizeText('Em andamento')) return 'orange';
+                  if (normalized === normalizeText('Não iniciado')) return 'black';
+                  return 'black';
+              }
+              async function loadXlsxData(input) {
+                  const file = input.files[0];
+                  if (!file) return;
+                  try {
+                      if (!window.XLSX) throw new Error('A biblioteca de leitura de Excel não foi carregada.');
+                      const buffer = await file.arrayBuffer();
+                      const workbook = XLSX.read(buffer, { type: 'array', cellDates: true });
+                      const worksheet = workbook.Sheets['Dados Consolidados'];
+                      if (!worksheet) throw new Error('A aba "Dados Consolidados" não foi encontrada.');
+                      const rows = XLSX.utils.sheet_to_json(worksheet, { defval: '', raw: true });
+                      const requiredFields = ['Nome da tarefa', 'Categoria', 'Data de início', 'Prazo final', 'Status', 'Rótulos'];
+                      if (rows.length === 0) throw new Error('A aba "Dados Consolidados" não contém registros.');
+                      const availableFields = Object.keys(rows[0]);
+                      const missingFields = requiredFields.filter(field => !availableFields.includes(field));
+                      if (missingFields.length) throw new Error(`Campo(s) obrigatório(s) não encontrado(s): ${missingFields.join(', ')}.`);
+                      const importedTasks = rows.map((row, index) => {
+                          const start = parseSpreadsheetDate(row['Data de início']);
+                          const end = parseSpreadsheetDate(row['Prazo final']);
+                          const position = String(row['Status'] ?? '').trim() || 'Não iniciado';
+                          return {
+                              id: index + 1,
+                              name: String(row['Nome da tarefa'] ?? '').trim(),
+                              contractedCompany: String(row['Categoria'] ?? '').trim(),
+                              category: String(row['Categoria'] ?? '').trim(),
+                              start,
+                              end,
+                              position,
+                              color: getColorFromPosition(position),
+                              team: getTeamFromLabels(row['Rótulos']),
+                                sourceId: String(row['Identificação da tarefa'] ?? '').trim(), priority: String(row['Prioridade'] ?? '').trim(),
+                                assignedTo: String(row['Atribuído a'] ?? '').trim(), created: parseSpreadsheetDate(row['Criado em']), completionDate: parseSpreadsheetDate(row['Data de Conclusão']),
+                                checkDone: Number(row['Itens concluídos da lista de verificação']) || 0, checkTotal: Number(row['Itens da lista de verificação']) || 0,
+                                labels: String(row['Rótulos'] ?? ''), notes: String(row['Notas'] ?? ''), completedBy: String(row['Concluída por'] ?? '')
+                          };
+                      });
+                      if (importedTasks.length === 0) throw new Error('Nenhuma tarefa foi encontrada.');
+                      const ids=importedTasks.map(t=>String(t.sourceId||'').trim());
+                    if(ids.some(id=>!id)||new Set(ids).size!==ids.length)throw new Error('Identificadores originais ausentes ou duplicados. A importação foi cancelada para proteger a rastreabilidade.');
+                    if(!confirm(`Substituir ${tasks.length} tarefas atuais por ${importedTasks.length} registros da planilha? A referência aprovada e as autorizações serão preservadas.`))return;
+                    const oldIds=new Set(tasks.map(baselineKey));
+                    const newCount=importedTasks.filter(t=>!oldIds.has(baselineKey(t))).length;
+                    const removedCount=tasks.filter(t=>!ids.includes(baselineKey(t))).length;
+                    const oldHistory=new Map(tasks.map(t=>[baselineKey(t),t.history]));
+                    const previousIds=new Map(tasks.map(t=>[baselineKey(t),t.id]));
+                    let nextId=Math.max(0,...tasks.map(t=>Number(t.id)||0))+1;
+                    importedTasks.forEach(t=>{const key=baselineKey(t);t.id=previousIds.has(key)?previousIds.get(key):nextId++;if(oldHistory.has(key))t.history=oldHistory.get(key);});
+                    tasks = importedTasks;
+                    if(baseline.createdAt){
+                      const stamp=new Date().toISOString();
+                      // Tarefas novas recebem referência própria apenas após confirmação explícita.
+                      const newcomers=tasks.filter(t=>!approvedDates(t)&&t.start&&t.end);
+                      if(newcomers.length && confirm(`${newcomers.length} tarefa(s) sem referência aprovada. Deseja estabelecer a primeira referência dessas novas tarefas?`)){
+                        const actor=prompt('Responsável pela aprovação das novas tarefas:');
+                        const reason=actor?.trim()?prompt('Documento ou justificativa de aprovação:'):null;
+                        if(actor?.trim()&&reason?.trim())newcomers.forEach(t=>baseline.tasks[baselineKey(t)]={start:t.start,end:t.end,approvedAt:stamp,actor,reason});
+                      }
+                      observeDeadlineChanges('importação XLSX');
+                    }
+                    baseline.imports.push({at:new Date().toISOString(),file:file.name,total:tasks.length,newCount,removedCount,changes:tasks.filter(t=>deadlineChanges(t).length).length});
+                      activeColorFilters = new Set(['orange', 'black']);
+                      groupByTeam = false;
+                      groupByPosition = false;
+                      taskSearchQuery = '';
+                      if (dom.taskSearch) dom.taskSearch.value = '';
+                      saveToStorage();
+                      setBackupTimestamp(new Date());
+                      setViewMode('month');
+                      const altered=tasks.filter(t=>deadlineChanges(t).length).length;
+                    showToast(`Importação: ${tasks.length} tarefas; ${altered} com prazo alterado; ${newCount} novas; ${removedCount} ausentes.`, 'success');
+                    if(altered&&confirm(`${altered} tarefa(s) apresentam alteração em relação à referência aprovada. Abrir Controle de Prazos no Painel?`)){if(!dashboardOpen)toggleDashboard();else renderDashboard();document.getElementById('deadlineControlPanel').scrollIntoView({behavior:'smooth'});}
+                  } catch (error) {
+                      console.error('Erro ao carregar a planilha:', error);
+                      showToast(`Não foi possível carregar a planilha: ${error.message}`, 'error');
+                  } finally {
+                      input.value = '';
+                  }
+              }
+            function openHistoryModal() {
+                const taskId = document.getElementById('taskId').value;
+                if (!taskId) return;
+                currentHistoryTaskId = parseInt(taskId);
+                editingHistoryIndex = null;
+                dom.historyInput.value = '';
+                dom.btnSaveHistory.innerText = 'Incluir';
+                renderHistoryList();
+                dom.historyModal.classList.remove('hidden');
+                dom.historyModal.classList.add('flex');
+            }
+
+            function closeHistoryModal() {
+                dom.historyModal.classList.add('hidden');
+                dom.historyModal.classList.remove('flex');
+                currentHistoryTaskId = null;
+            }
+
+            function renderHistoryList() {
+                dom.historyList.innerHTML = '';
+                const task = tasks.find(t => t.id === currentHistoryTaskId);
+                if (!task || !task.history || task.history.length === 0) {
+                    dom.historyList.innerHTML = '<div class="text-sm text-slate-500 italic">Nenhum registro encontrado.</div>';
+                    return;
+                }
+
+                task.history.forEach((entry, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'p-3 bg-slate-50 border border-slate-200 rounded-lg space-y-2';
+                    div.innerHTML = `
+                        <div class="flex justify-between items-center border-b border-slate-200 pb-2">
+                            <span class="text-[10px] font-bold text-slate-500 flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">event</span> ${entry.date}</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="app.editHistoryEntry(${index})" class="text-blue-500 hover:text-blue-700 text-[10px] font-bold uppercase transition-colors" title="Editar">Editar</button>
+                                <button type="button" onclick="app.deleteHistoryEntry(${index})" class="text-red-500 hover:text-red-700 text-[10px] font-bold uppercase transition-colors" title="Excluir">Excluir</button>
+                            </div>
+                        </div>
+                        <div class="text-sm text-slate-700 whitespace-pre-wrap">${entry.text}</div>
+                    `;
+                    dom.historyList.appendChild(div);
+                });
+            }
+
+            function saveHistoryEntry() {
+                const text = dom.historyInput.value;
+                if (!text || text.trim() === '') return;
+
+                const task = tasks.find(t => t.id === currentHistoryTaskId);
+                if (!task) return;
+                
+                if (!task.history) task.history = [];
+
+                if (editingHistoryIndex !== null) {
+                    task.history[editingHistoryIndex].text = text;
+                } else {
+                    const now = new Date();
+                    const d = String(now.getDate()).padStart(2, '0');
+                    const m = String(now.getMonth() + 1).padStart(2, '0');
+                    const y = now.getFullYear();
+                    
+                    task.history.unshift({ text: text, date: `${d}-${m}-${y}` });
+
+                    if (task.history.length > 10) {
+                        task.history.pop();
+                    }
+                }
+
+                saveToStorage();
+                dom.historyInput.value = '';
+                editingHistoryIndex = null;
+                dom.btnSaveHistory.innerText = 'Incluir';
+                renderHistoryList();
+            }
+
+            function editHistoryEntry(index) {
+                const task = tasks.find(t => t.id === currentHistoryTaskId);
+                if (!task || !task.history || !task.history[index]) return;
+                
+                editingHistoryIndex = index;
+                dom.historyInput.value = task.history[index].text;
+                dom.btnSaveHistory.innerText = 'Salvar Alteração';
+                dom.historyInput.focus();
+            }
+
+            function deleteHistoryEntry(index) {
+                if (!confirm('Tem certeza que deseja excluir este registro do histórico?')) return;
+                
+                const task = tasks.find(t => t.id === currentHistoryTaskId);
+                if (!task || !task.history) return;
+                
+                task.history.splice(index, 1);
+                saveToStorage();
+                
+                if (editingHistoryIndex === index) {
+                    editingHistoryIndex = null;
+                    dom.historyInput.value = '';
+                    dom.btnSaveHistory.innerText = 'Incluir';
+                }
+                
+                renderHistoryList();
+            }
+
+            // --- Persistence & IO ---
+            function saveToStorage() {
+                localStorage.setItem('gantt_tasks', JSON.stringify(tasks));
+                localStorage.setItem('prazius_baseline_v1', JSON.stringify(baseline));
+            }
+
+            function loadFromStorage() {
+                try { const saved=JSON.parse(localStorage.getItem('prazius_baseline_v1')||'null');if(saved?.tasks)baseline={createdAt:saved.createdAt||null,tasks:saved.tasks,history:saved.history||[],observations:saved.observations||[],imports:saved.imports||[]};}catch(e){console.warn('Referência local inválida',e);}
+                const stored = localStorage.getItem('gantt_tasks');
+                if (stored) {
+                    tasks = JSON.parse(stored);
+                    
+                    // Tratamento legados
+                    tasks.forEach(t => {
+                        if(t.parentId !== undefined) delete t.parentId;
+                        if(t.dependencies !== undefined) delete t.dependencies;
+                        if(t.progress !== undefined) delete t.progress;
+                        if(t.expanded !== undefined) delete t.expanded;
+                        if (!['Concluída', 'Em andamento', 'Não iniciado'].includes(t.position)) {
+                            if (t.position === 'Em gestão') t.position = 'Concluída';
+                            else if (t.position === 'Em produção') t.position = 'Em andamento';
+                            else t.position = 'Não iniciado';
+                        }
+                        t.color = { 'Concluída': 'green', 'Em andamento': 'orange', 'Não iniciado': 'black' }[t.position];
+                    });
+                } else {
+                    const today = new Date();
+                    tasks = [
+                        { id: 1, name: "VARA DE MANOBRAS", start: dateUtils.format(dateUtils.addDays(today, -5)), end: dateUtils.format(dateUtils.addDays(today, 10)), position: "Concluída", color: "green", team: "DOTI" },
+                        { id: 2, name: "SISTEMA ELÉTRICO", start: dateUtils.format(dateUtils.addDays(today, 6)), end: dateUtils.format(dateUtils.addDays(today, 20)), position: "Em andamento", color: "orange", team: "DOTM" }
+                    ];
+                }
+            }
+
+            function showToast(message, type = 'success') {
+                clearTimeout(toastTimer);
+                const success = type === 'success';
+                dom.toastMessage.textContent = message;
+                dom.toastIcon.textContent = success ? 'check_circle' : 'error';
+                dom.toast.className = `fixed top-5 right-5 z-[110] min-w-[280px] max-w-md rounded-lg border px-4 py-3 shadow-xl transition-all ${success ? 'border-green-200 text-green-700 bg-green-50' : 'border-red-200 text-red-700 bg-red-50'}`;
+                toastTimer = setTimeout(() => dom.toast.classList.add('hidden'), 3000);
+            }
+
+            function applyBackupData(json) {
+                const exportDate = !Array.isArray(json) && json && json.metadata ? json.metadata.export_date : null;
+                if(baseline.createdAt && (!json || Array.isArray(json) || !json.baseline?.tasks) && !confirm('Este backup não contém linha de base aprovada. Importar as tarefas preservando a referência local?'))throw new Error('Importação cancelada para proteger a referência.');
+                if (Array.isArray(json)) tasks = json;
+                else if (json && Array.isArray(json.tasks)) tasks = json.tasks;
+                else throw new Error('Formato de backup incompatível.');
+
+                tasks.forEach(t => {
+                    if (t.parentId !== undefined) delete t.parentId;
+                    if (t.dependencies !== undefined) delete t.dependencies;
+                    if (t.progress !== undefined) delete t.progress;
+                    if (t.expanded !== undefined) delete t.expanded;
+                    if (!['Concluída', 'Em andamento', 'Não iniciado'].includes(t.position)) {
+                        if (t.position === 'Em gestão') t.position = 'Concluída';
+                        else if (t.position === 'Em produção') t.position = 'Em andamento';
+                        else t.position = 'Não iniciado';
+                    }
+                    t.color = { 'Concluída': 'green', 'Em andamento': 'orange', 'Não iniciado': 'black' }[t.position];
+                });
+                if(!Array.isArray(json) && json.baseline?.tasks)baseline={createdAt:json.baseline.createdAt||null,tasks:json.baseline.tasks,history:json.baseline.history||[],observations:json.baseline.observations||[],imports:json.baseline.imports||[]};
+                else if(baseline.createdAt)observeDeadlineChanges('restauração de backup');
+                setBackupTimestamp(exportDate);
+                saveToStorage();
+                activeColorFilters = new Set(['orange', 'black']);
+                groupByTeam = false;
+                groupByPosition = false;
+                groupByType = false;
+                setViewMode('month');
+            }
+
+            async function updateFromBackup() {
+                const isAutomatic = dom.updateButton.dataset.automaticLoad === 'true';
+                delete dom.updateButton.dataset.automaticLoad;
+                const originalContent = dom.updateButton.innerHTML;
+                dom.updateButton.disabled = true;
+                dom.updateButton.classList.add('opacity-60', 'cursor-wait');
+                dom.updateButton.innerHTML = '<span class="material-symbols-outlined text-lg animate-spin">sync</span> Atualizando';
+                try {
+                    const response = await fetch(`${BACKUP_URL}?v=${Date.now()}`, {
+                        credentials: 'include',
+                        cache: 'no-store',
+                        headers: { Accept: 'text/plain, application/json' }
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const content = await response.text();
+                    const normalizedContent = content.replace(/^\uFEFF/, '').trim();
+
+                    if (/^<!doctype html|^<html/i.test(normalizedContent)) {
+                        throw new Error('O SharePoint retornou uma página HTML de autenticação em vez do arquivo JSON.');
+                    }
+
+                    const parsedBackup=JSON.parse(normalizedContent);
+                    if(isAutomatic && baseline.createdAt && !parsedBackup.baseline?.tasks)throw new Error('Backup remoto antigo sem referência aprovada. Atualização automática bloqueada para preservar o controle de prazos.');
+                    applyBackupData(parsedBackup);
+                    showToast(
+                        isAutomatic
+                            ? `Você está visualizando os dados mais recentes vindos do backup: ${tasks.length} registro(s) carregado(s).`
+                            : `Atualização concluída: ${tasks.length} registro(s) carregado(s).`,
+                        'success'
+                    );
+                } catch (error) {
+                    console.error('Erro ao atualizar pelo backup:', error);
+                    const localFile = window.location.protocol === 'file:';
+                    showToast(
+                        localFile
+                            ? 'O backup não pode ser acessado ao abrir o HTML como arquivo local. Publique e abra a aplicação pelo SharePoint.'
+                            : `Não foi possível carregar o backup: ${error.message}`,
+                        'error'
+                    );
+                } finally {
+                    dom.updateButton.disabled = false;
+                    dom.updateButton.classList.remove('opacity-60', 'cursor-wait');
+                    dom.updateButton.innerHTML = originalContent;
+                }
+            }
+
+            function exportData() {
+                const exportDate = new Date();
+                setBackupTimestamp(exportDate);
+                // Wrapper de metadados
+                const backup = {
+                    metadata: {
+                        export_date: exportDate.toISOString(),
+                        app: "Prazius Gantt"
+                    },
+                    settings: {
+                        groupByTeam: groupByTeam,
+                        groupByPosition: groupByPosition,
+                        groupByType: groupByType,
+                        sidebarWidth: dom.sidebar.style.width
+                    },
+                    tasks: tasks,
+                    baseline: baseline
+                };
+                
+                const jsonStr = JSON.stringify(backup, null, 2);
+                const blob = new Blob([jsonStr], { type: "text/plain;charset=utf-8;" });
+                const url = URL.createObjectURL(blob);
+                
+                const link = document.createElement("a");
+                const filename = getExportFilename('txt');
+                
+                link.setAttribute("href", url);
+                link.setAttribute("download", filename);
+                link.style.visibility = 'hidden';
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                URL.revokeObjectURL(url);
+            }
+
+
+            function importData(input) {
+                const file = input.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    try {
+                        applyBackupData(JSON.parse(e.target.result.replace(/^\uFEFF/, '')));
+                        showToast(`Importação concluída: ${tasks.length} registro(s) carregado(s).`, 'success');
+                    } catch (error) {
+                        console.error('Erro ao importar backup:', error);
+                        showToast('Erro ao processar o arquivo de backup importado.', 'error');
+                    }
+                };
+                reader.readAsText(file);
+                input.value = '';
+            }
+            return {
+                init,
+                openModal,
+                closeModal,
+                saveTask,
+                deleteTask,
+                setViewMode,
+                toggleGroupTeam,
+                toggleGroupPosition,
+                toggleGroupType,
+                toggleColorFilter,
+                filterTasks,
+                exportData,
+                updateFromBackup,
+                importData,
+                loadXlsxData, createBaseline, approveDeadlineChange, renderDeadlineControl,
+                toggleDashboard, renderDashboard, clearDashboardFilters, toggleIssueFilter, clearIssueFilters, openDashboardTask,
+                scrollToToday,
+                openHistoryModal,
+                closeHistoryModal,
+                saveHistoryEntry,
+                editHistoryEntry,
+                deleteHistoryEntry,
+                showTooltip: (e, taskId) => {
+                    const task = tasks.find(t => t.id === taskId);
+                    if (!task) return;
+
+                    if (task.history && task.history.length > 0) {
+                        const lastEntry = task.history[0];
+                        dom.globalTooltip.innerHTML = `<div class="font-bold text-[10px] mb-1 text-slate-500"><span class="material-symbols-outlined text-[12px] align-middle">history</span> ${lastEntry.date}</div><div class="whitespace-pre-wrap">${lastEntry.text}</div>`;
+                    } else {
+                        dom.globalTooltip.innerHTML = `<div class="italic text-slate-500">Nenhuma alteração registrada</div>`;
+                    }
+
+                    dom.globalTooltip.classList.remove('hidden');
+                    
+                    let topPos = e.clientY + 15;
+                    const tooltipHeight = dom.globalTooltip.offsetHeight;
+                    if (topPos + tooltipHeight > window.innerHeight) {
+                        topPos = e.clientY - tooltipHeight - 10;
+                    }
+                    
+                    dom.globalTooltip.style.left = (e.clientX + 15) + 'px';
+                    dom.globalTooltip.style.top = topPos + 'px';
+                },
+                hideTooltip: () => {
+                    dom.globalTooltip.classList.add('hidden');
+                }
+            };
+        })();
+
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+
+            // Reutiliza exatamente o mesmo fluxo do clique manual no botão Atualizar.
+            const updateButton = document.getElementById('btnUpdate');
+            updateButton.dataset.automaticLoad = 'true';
+
+            // Aguarda a inicialização e a primeira renderização da interface.
+            window.setTimeout(() => updateButton.click(), 0);
+        }, { once: true });
+    </script>
+</body>
+</html>

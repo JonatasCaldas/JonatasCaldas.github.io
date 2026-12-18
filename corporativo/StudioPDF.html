@@ -1,0 +1,2525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Studio PDF | SPA Offline</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ff453a'/%3E%3Cstop offset='100%25' stop-color='%23c81d25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23bg)'/%3E%3Cpath d='M18 12h19l11 11v29a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4V16a4 4 0 0 1 4-4z' fill='white' opacity='0.97'/%3E%3Cpath d='M37 12v11h11z' fill='%23ffd6d3'/%3E%3Crect x='19' y='34' width='26' height='14' rx='4' fill='%231d1d1f'/%3E%3Ctext x='32' y='44.5' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='10.5' fill='white'%3EPDF%3C/text%3E%3Crect x='20' y='21' width='13' height='2.8' rx='1.4' fill='%23d1d5db'/%3E%3Crect x='20' y='26.5' width='19' height='2.8' rx='1.4' fill='%23d1d5db'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #f5f5f7;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(220, 38, 38, 0.05), transparent 42%),
+                 radial-gradient(circle at 85% 10%, rgba(0, 113, 227, 0.06), transparent 42%);
+      --header-bg: rgba(255, 255, 255, 0.78);
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --subsurface: #f5f5f7;
+      --seg-bg: rgba(118, 118, 128, 0.12);
+      --seg-active: #ffffff;
+      --border: rgba(0, 0, 0, 0.08);
+      --border-strong: rgba(0, 0, 0, 0.14);
+      --text: #1d1d1f;
+      --muted: #6e6e73;
+      --primary: #0071e3;
+      --primary-hover: #0077ed;
+      --danger: #ff3b30;
+      --danger-bg: rgba(255, 59, 48, 0.12);
+      --success: #248a3d;
+      --success-bg: rgba(52, 199, 89, 0.15);
+      --warn-bg: rgba(255, 159, 10, 0.14);
+      --warn: #b25000;
+      --shadow-card: 0 8px 30px rgba(0, 0, 0, 0.045), 0 1px 2px rgba(0, 0, 0, 0.04);
+      --shadow-pill: 0 2px 6px rgba(0, 0, 0, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.06);
+      --radius: 18px;
+    }
+
+    body.dark {
+      --bg: #161618;
+      --bg-grad: radial-gradient(circle at 15% 0%, rgba(255, 69, 58, 0.10), transparent 45%),
+                 radial-gradient(circle at 85% 10%, rgba(10, 132, 255, 0.11), transparent 42%);
+      --header-bg: rgba(28, 28, 30, 0.80);
+      --surface: rgba(44, 44, 46, 0.90);
+      --surface-solid: #2c2c2e;
+      --subsurface: #1c1c1e;
+      --seg-bg: rgba(118, 118, 128, 0.24);
+      --seg-active: #3a3a3c;
+      --border: rgba(255, 255, 255, 0.10);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f5f5f7;
+      --muted: #98989d;
+      --primary: #0a84ff;
+      --primary-hover: #409cff;
+      --danger: #ff453a;
+      --danger-bg: rgba(255, 69, 58, 0.18);
+      --success: #30d158;
+      --success-bg: rgba(48, 209, 88, 0.18);
+      --warn-bg: rgba(255, 159, 10, 0.18);
+      --warn: #ffd60a;
+      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.35);
+      --shadow-pill: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image: var(--bg-grad);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    header {
+      background: var(--header-bg);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .mac-dots { display: flex; gap: 6px; margin-right: 2px; }
+    .mac-dot { width: 11px; height: 11px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.15); }
+    .mac-dot.r { background: #ff5f56; }
+    .mac-dot.y { background: #ffbd2e; }
+    .mac-dot.g { background: #27c93f; }
+
+    .logo {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(145deg, #ff453a 0%, #c81d25 100%);
+      color: white;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 3px 10px rgba(200, 29, 37, 0.30);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0; font-size: 16px; font-weight: 700;
+      letter-spacing: -0.02em; line-height: 1.2;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .ver-pill {
+      font-size: 10.5px; font-weight: 600;
+      background: var(--seg-bg); color: var(--muted);
+      padding: 2px 8px; border-radius: 999px; letter-spacing: 0;
+    }
+
+    .brand p { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    main { max-width: 840px; margin: 16px auto; padding: 0 16px 32px; }
+
+    .banner {
+      background: var(--warn-bg); color: var(--warn);
+      border: 1px solid rgba(255, 159, 10, 0.28);
+      padding: 11px 16px; border-radius: 12px;
+      font-size: 13px; margin-bottom: 16px; display: none;
+    }
+
+    .tabs {
+      display: inline-flex; gap: 3px; margin-bottom: 18px;
+      background: var(--seg-bg); padding: 4px; border-radius: 13px;
+      flex-wrap: wrap; max-width: 100%;
+    }
+
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 7px 15px; border-radius: 10px; font-size: 13px;
+      font-weight: 600; letter-spacing: -0.01em; cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { background: var(--seg-active); color: var(--text); box-shadow: var(--shadow-pill); }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+    }
+    .panel.active { display: block; animation: fadeIn 0.2s ease; }
+    .tab-btn:focus-visible, .sub-mode-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -0.025em; }
+    .panel-sub { margin: 0 0 18px; font-size: 12.8px; color: var(--muted); line-height: 1.45; }
+
+    .editor-head-row {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      flex-wrap: wrap; gap: 12px; margin-bottom: 14px;
+    }
+
+    .sub-modes {
+      display: inline-flex; gap: 3px; background: var(--seg-bg);
+      padding: 3px; border-radius: 11px; flex-shrink: 0;
+    }
+
+    .sub-mode-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 6px 13px; border-radius: 8px; font-size: 12.5px;
+      font-weight: 600; cursor: pointer; transition: all 0.18s ease;
+    }
+    .sub-mode-btn:hover { color: var(--text); }
+    .sub-mode-btn.active { background: var(--seg-active); color: var(--text); box-shadow: var(--shadow-pill); }
+
+    .dropzone {
+      border: 1.5px dashed var(--border-strong); border-radius: 15px;
+      padding: 26px 18px; text-align: center; background: var(--subsurface);
+      transition: all 0.2s ease; cursor: pointer; margin-bottom: 16px;
+    }
+    .dropzone:hover { border-color: var(--primary); }
+    .dropzone.dragover {
+      border-color: var(--primary); background: rgba(0, 113, 227, 0.08);
+      transform: scale(1.005);
+    }
+    .dropzone strong { display: block; font-size: 14px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 4px; }
+    .dropzone span { font-size: 12px; color: var(--muted); }
+
+    .btn {
+      border: 1px solid var(--border-strong); background: var(--surface-solid);
+      color: var(--text); padding: 7px 14px; border-radius: 999px;
+      font-size: 12.8px; font-weight: 550; letter-spacing: -0.01em;
+      cursor: pointer; transition: all 0.16s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover:not(:disabled) { filter: brightness(0.96); }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary); border-color: transparent; color: white;
+      box-shadow: 0 2px 8px rgba(0, 113, 227, 0.25);
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); filter: none; }
+    .btn-danger { color: var(--danger); border-color: rgba(255, 59, 48, 0.28); background: transparent; }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-bg); filter: none; }
+    .btn-sm { padding: 4px 10px; font-size: 11.5px; }
+
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+    }
+    .toolbar-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    input[type="text"], input[type="number"], select {
+      border: 1px solid var(--border-strong); border-radius: 10px;
+      padding: 6px 11px; font-size: 12.8px; font-family: inherit;
+      color: var(--text); background: var(--surface-solid); outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input[type="number"] { width: 68px; text-align: center; padding: 5px 7px; border-radius: 9px; }
+    input[type="text"]:focus, input[type="number"]:focus, select:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18);
+    }
+
+    .office-range-input {
+      width: 140px;
+      padding: 4px 8px !important;
+      font-size: 11.5px !important;
+      border-radius: 8px !important;
+    }
+
+    .file-list {
+      border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; background: var(--surface-solid); margin-bottom: 14px;
+    }
+    .file-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--border); font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .file-row:last-child { border-bottom: none; }
+    .file-row.draggable-row {
+      cursor: grab; user-select: none;
+      transition: background 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+    .file-row.draggable-row:active { cursor: grabbing; }
+    .file-row.draggable-row.dragging { opacity: 0.42; background: var(--subsurface); }
+    .file-row.draggable-row.drag-over-top { box-shadow: inset 0 3px 0 0 var(--primary); }
+    .file-row.draggable-row.drag-over-bottom { box-shadow: inset 0 -3px 0 0 var(--primary); }
+
+    .drag-handle {
+      color: var(--muted); cursor: grab; font-size: 14px; line-height: 1;
+      letter-spacing: -1px; padding: 2px 4px; user-select: none;
+    }
+
+    .merge-order-badge {
+      min-width: 24px; height: 24px; padding: 0 7px; border-radius: 999px;
+      background: var(--seg-bg); color: var(--text); font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+
+    .pdf-pill-icon {
+      width: 34px; height: 38px; border-radius: 8px;
+      background: var(--danger-bg); color: var(--danger);
+      font-size: 10.5px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; letter-spacing: 0.3px;
+    }
+    .word-pill-icon {
+      width: 34px; height: 38px; border-radius: 8px;
+      background: rgba(0, 113, 227, 0.14); color: var(--primary);
+      font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; letter-spacing: 0.2px;
+    }
+    .excel-pill-icon {
+      width: 34px; height: 38px; border-radius: 8px;
+      background: var(--success-bg); color: var(--success);
+      font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; letter-spacing: 0.2px;
+    }
+
+    .file-info { display: flex; flex-direction: column; min-width: 140px; flex: 1; }
+    .file-name { font-weight: 600; letter-spacing: -0.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .file-meta { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    .badge { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    .badge-wait { background: var(--seg-bg); color: var(--muted); }
+    .badge-work { background: rgba(0, 113, 227, 0.14); color: var(--primary); animation: pulse 1.2s ease-in-out infinite; }
+    .badge-ok   { background: var(--success-bg); color: var(--success); }
+    .badge-err  { background: var(--danger-bg); color: var(--danger); }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+    .progress-box {
+      display: none; margin-bottom: 14px; background: var(--subsurface);
+      border: 1px solid var(--border); border-radius: 14px; padding: 11px 15px;
+    }
+    .progress-box.show { display: block; }
+    .progress-head { display: flex; justify-content: space-between; font-size: 12.2px; font-weight: 600; margin-bottom: 7px; }
+    .progress-track { width: 100%; height: 6px; background: var(--seg-bg); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--primary); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-fill.done { background: #34c759; }
+    .progress-fill.indeterminate { width: 40% !important; animation: slideBar 1.05s ease-in-out infinite; }
+    @keyframes slideBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(280%); } }
+
+    .split-file-banner {
+      display: none; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 15px; border: 1px solid var(--border);
+      border-radius: 14px; background: var(--surface-solid); margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .split-file-banner.show { display: flex; }
+    .split-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border);
+      flex-wrap: wrap; font-size: 13px;
+    }
+    .split-row:last-child { border-bottom: none; }
+    .split-range-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .split-name-input { width: 200px; padding: 5px 9px !important; font-size: 12px !important; }
+    .split-quick-bar {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 10px 13px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--subsurface); margin-bottom: 12px; font-size: 12.2px; color: var(--muted);
+    }
+
+    .limit-badge {
+      font-size: 11.5px; font-weight: 600;
+      padding: 3px 9px; border-radius: 999px;
+      background: var(--warn-bg); color: var(--warn);
+      display: none;
+    }
+    .limit-badge.show { display: inline-flex; }
+
+    .reorder-hint { font-size: 12px; color: var(--muted); margin: 4px 0 0; display: none; }
+    .reorder-hint.show { display: block; }
+
+    .pages-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 14px; margin-top: 12px;
+    }
+    .page-card {
+      border: 1px solid var(--border); border-radius: 14px; background: var(--surface-solid);
+      padding: 9px; display: flex; flex-direction: column; gap: 7px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04); cursor: grab; user-select: none; position: relative;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease, border-color 0.15s ease;
+    }
+    .page-card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); }
+    .page-card:active { cursor: grabbing; }
+    .page-card.dragging { opacity: 0.4; transform: scale(0.96); box-shadow: none; }
+    .page-card.drag-over-before { border-color: var(--primary); box-shadow: -4px 0 0 0 var(--primary), 0 8px 20px rgba(0, 113, 227, 0.16); }
+    .page-card.drag-over-after { border-color: var(--primary); box-shadow: 4px 0 0 0 var(--primary), 0 8px 20px rgba(0, 113, 227, 0.16); }
+
+    .page-thumb-wrap {
+      width: 100%; height: 185px; background: var(--subsurface);
+      border: 1px solid var(--border); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .page-thumb-wrap img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      pointer-events: none; user-select: none;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .blank-thumb {
+      width: 112px; height: 158px; background: #ffffff; color: #6e6e73;
+      border: 1.5px dashed rgba(0, 0, 0, 0.22); border-radius: 6px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; font-size: 11px; font-weight: 600; gap: 4px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); pointer-events: none;
+      transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    .page-label { font-size: 12px; font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
+    .page-label-left { display: inline-flex; align-items: center; gap: 4px; }
+    .page-source { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .page-actions { display: flex; justify-content: space-between; gap: 4px; }
+    .page-actions-sub { display: flex; gap: 4px; }
+
+    .icon-btn {
+      flex: 1; border: 1px solid var(--border); background: var(--subsurface);
+      color: var(--text); border-radius: 8px; padding: 5px 0;
+      font-size: 13px; cursor: pointer; font-weight: 600; transition: background 0.15s;
+    }
+    .icon-btn:hover { background: var(--seg-bg); }
+    .icon-btn.del { color: var(--danger); }
+    .icon-btn.del:hover { background: var(--danger-bg); }
+    .icon-btn.sub { font-size: 10.5px; padding: 4px 4px; font-weight: 600; color: var(--muted); }
+    .icon-btn.sub:hover { color: var(--text); }
+
+    /* Modal Seletor Visual de Paginas */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.48);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 780px; max-height: 86vh;
+      background: var(--surface-solid); border: 1px solid var(--border-strong);
+      border-radius: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-header h3 { margin: 0; font-size: 15.5px; font-weight: 700; }
+    .modal-header p { margin: 2px 0 0; font-size: 12px; color: var(--muted); }
+    .modal-controls {
+      padding: 10px 18px; border-bottom: 1px solid var(--border); background: var(--subsurface);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .modal-body { padding: 14px 18px; overflow-y: auto; flex: 1; }
+    .picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 11px; }
+    .picker-card {
+      border: 2px solid var(--border); border-radius: 12px; background: var(--surface-solid);
+      padding: 7px; display: flex; flex-direction: column; gap: 6px;
+      cursor: pointer; user-select: none; transition: border-color 0.15s, background 0.15s;
+    }
+    .picker-card:hover, .picker-card.selected { border-color: var(--primary); }
+    .picker-card.selected { background: rgba(0, 113, 227, 0.08); }
+    .picker-thumb {
+      width: 100%; height: 142px; border-radius: 8px; background: var(--subsurface);
+      border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+      overflow: hidden; font-size: 11.5px; color: var(--muted);
+    }
+    .picker-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; pointer-events: none; }
+    .picker-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11.8px; font-weight: 600; }
+    .picker-check {
+      width: 19px; height: 19px; border-radius: 999px; border: 1.5px solid var(--border-strong);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: transparent; background: var(--surface-solid);
+    }
+    .picker-card.selected .picker-check { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .modal-footer {
+      padding: 12px 18px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    .empty-state { text-align: center; color: var(--muted); padding: 26px; font-size: 13px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px;
+      background: rgba(29, 29, 31, 0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      color: white; padding: 11px 17px; border-radius: 14px;
+      font-size: 13px; font-weight: 500;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      display: none; z-index: 80; max-width: 390px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="mac-dots" aria-hidden="true">
+        <span class="mac-dot r"></span>
+        <span class="mac-dot y"></span>
+        <span class="mac-dot g"></span>
+      </div>
+      <div class="logo" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="white" fill-opacity="0.96"/>
+          <path d="M14 2v6h6" fill="#ffd6d3"/>
+          <rect x="6.5" y="13" width="11" height="5.5" rx="1.5" fill="#1d1d1f"/>
+          <text x="12" y="17.2" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="4.6" fill="white">PDF</text>
+        </svg>
+      </div>
+      <div>
+        <h1>Studio PDF <span class="ver-pill">SPA 2.3</span></h1>
+        <p>Offline · Portátil · Sem limites</p>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button class="btn btn-sm" id="btnTheme" title="Alternar modo claro/escuro">&#9790; Escuro</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="libBanner" class="banner"></div>
+
+    <nav class="tabs" aria-label="Ferramentas do Studio PDF">
+      <button type="button" class="tab-btn active" data-tab="word2pdf">Word / Excel &rarr; PDF</button>
+      <button type="button" class="tab-btn" data-tab="pdf2word">PDF &rarr; Word</button>
+      <button type="button" class="tab-btn" data-tab="img2pdf">Imagem &rarr; PDF</button>
+      <button type="button" class="tab-btn" data-tab="editor">Editor de PDF</button>
+    </nav>
+
+    <!-- ABA 1: WORD / EXCEL -> PDF (COM SELECAO DE PAGINAS E DIVISAO EM BLOCOS) -->
+    <section id="tab-word2pdf" class="panel active">
+      <h2 class="panel-title">Converter Word e Excel para PDF</h2>
+      <p class="panel-sub">Converta arquivos Word (<code>.docx</code>), Excel (<code>.xlsx</code>, <code>.csv</code>) e texto (<code>.txt</code>) para PDF 100% offline. Você pode converter inteiro, escolher páginas específicas (<code>1-5, 8</code>), selecionar visualmente ou <strong>dividir um único arquivo em vários PDFs por blocos</strong>.</p>
+
+      <div class="dropzone" id="dzWord">
+        <strong>Arraste e solte seus arquivos Word (.docx) ou Excel (.xlsx, .csv) aqui ou clique para selecionar</strong>
+        <span>Suporta .docx (texto, títulos, tabelas e imagens), .xlsx, .csv e .txt — tudo processado offline</span>
+        <input type="file" id="inWord" multiple hidden accept=".docx,.xlsx,.csv,.txt" />
+      </div>
+
+      <div class="toolbar">
+        <span id="wordCount" style="font-size:13px;color:var(--muted);">0 arquivo(s)</span>
+        <div class="toolbar-group">
+          <button class="btn btn-danger" id="btnClearWord">Limpar</button>
+          <button class="btn btn-primary" id="btnRunWord" disabled>Converter para PDF</button>
+        </div>
+      </div>
+
+      <div id="wordProgress" class="progress-box">
+        <div class="progress-head">
+          <span id="wordProgressText">Convertendo...</span>
+          <span id="wordProgressPct">0%</span>
+        </div>
+        <div class="progress-track"><div id="wordProgressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div id="wordList" class="file-list">
+        <div class="empty-state">Nenhum arquivo Word adicionado ainda.</div>
+      </div>
+    </section>
+
+    <!-- ABA 2: PDF -> WORD (.docx) -->
+    <section id="tab-pdf2word" class="panel">
+      <h2 class="panel-title">Converter PDF para Word (.docx)</h2>
+      <p class="panel-sub">Converte PDFs em documentos Word (<code>.docx</code>) 100% offline, sem limites diários.</p>
+
+      <div class="dropzone" id="dzPdfWord">
+        <strong>Arraste e solte arquivos PDF aqui ou clique para selecionar</strong>
+        <span>Escolha entre preservação visual (com imagens) ou extração de texto editável</span>
+        <input type="file" id="inPdfWord" multiple hidden accept=".pdf" />
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <span id="pdfWordCount" style="font-size:13px;color:var(--muted);">0 arquivo(s)</span>
+          <select id="pdfWordMode" title="Escolha o modo de conversão">
+            <option value="visual" selected>Modo Visual Offline (100% das imagens e layout preservados)</option>
+            <option value="fast">Modo Texto Rápido Offline (texto editável, sem imagens)</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-danger" id="btnClearPdfWord">Limpar</button>
+          <button class="btn btn-primary" id="btnRunPdfWord" disabled>Converter para Word</button>
+        </div>
+      </div>
+
+      <div id="pdfWordProgress" class="progress-box">
+        <div class="progress-head">
+          <span id="pdfWordProgressText">Convertendo...</span>
+          <span id="pdfWordProgressPct">0%</span>
+        </div>
+        <div class="progress-track"><div id="pdfWordProgressFill" class="progress-fill"></div></div>
+      </div>
+
+      <div id="pdfWordList" class="file-list">
+        <div class="empty-state">Nenhum PDF adicionado ainda.</div>
+      </div>
+    </section>
+
+    <!-- ABA 3: IMAGEM -> PDF -->
+    <section id="tab-img2pdf" class="panel">
+      <h2 class="panel-title">Converter Imagens para PDF</h2>
+      <p class="panel-sub">Transforme fotos e imagens (JPG, PNG, WebP, BMP) em PDF. Você pode girar, arrastar para reordenar e renomear o arquivo final.</p>
+
+      <div class="dropzone" id="dzImg">
+        <strong>Arraste e solte imagens aqui ou clique para selecionar</strong>
+        <span>Suporta JPG, PNG, WebP e BMP</span>
+        <input type="file" id="inImg" multiple hidden accept="image/*" />
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <label style="font-size:12.5px;color:var(--muted);">Nome do PDF:</label>
+          <input type="text" id="imgOutName" value="imagens_convertidas.pdf" style="width:210px;" />
+          <select id="imgPageSize">
+            <option value="a4">Página A4 (ajustar imagem)</option>
+            <option value="fit">Tamanho exato da imagem</option>
+          </select>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" id="btnImgRotateAll">&#8635; Girar todas 90°</button>
+          <button class="btn btn-danger" id="btnClearImg">Limpar</button>
+          <button class="btn btn-primary" id="btnRunImg" disabled>Gerar PDF</button>
+        </div>
+      </div>
+
+      <div id="imgReorderHint" class="reorder-hint">Dica: arraste e solte qualquer imagem para mudar a ordem no PDF.</div>
+      <div id="imgGrid" class="pages-grid"></div>
+      <div id="imgEmpty" class="empty-state">Nenhuma imagem adicionada ainda.</div>
+    </section>
+
+    <!-- ABA 4: EDITOR DE PDF (EDITAR PAGINAS + JUNTAR PDFS + SEPARAR PDF/WORD EM BLOCOS) -->
+    <section id="tab-editor" class="panel">
+      <div class="editor-head-row">
+        <div>
+          <h2 class="panel-title" id="editorMainTitle">Editor de Páginas de PDF</h2>
+          <p class="panel-sub" id="editorMainSub" style="margin-bottom:0;">Visualize cada página, arraste para reordenar, gire, acrescente páginas em branco ou de outros arquivos, duplique, remova e salve.</p>
+        </div>
+        <div class="sub-modes" role="tablist" aria-label="Modo do Editor de PDF">
+          <button class="sub-mode-btn active" data-edmode="pages">Editar Páginas</button>
+          <button class="sub-mode-btn" data-edmode="merge">Juntar PDFs</button>
+          <button class="sub-mode-btn" data-edmode="split">Separar em Blocos</button>
+        </div>
+      </div>
+
+      <!-- MODO 1: EDITAR PAGINAS -->
+      <div id="editorPagesView">
+        <div class="dropzone" id="dzEditor">
+          <strong>Arraste PDFs ou imagens aqui para abrir ou acrescentar páginas</strong>
+          <span>Você pode misturar vários PDFs, imagens e páginas em branco no mesmo documento</span>
+          <input type="file" id="inEditorPdf" multiple hidden accept=".pdf,image/*" />
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label style="font-size:12.5px;color:var(--muted);">Salvar como:</label>
+            <input type="text" id="editorOutName" value="documento_editado.pdf" style="width:210px;" />
+            <span id="editorCount" style="font-size:12.5px;color:var(--muted);">0 página(s)</span>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn" id="btnEditorAdd">+ Adicionar PDF/Imagem</button>
+            <button class="btn" id="btnEditorAddBlank">+ Página em branco</button>
+            <button class="btn" id="btnEditorRotAllL">&#8634; Girar -90°</button>
+            <button class="btn" id="btnEditorRotAllR">&#8635; Girar +90°</button>
+            <button class="btn btn-danger" id="btnClearEditor">Limpar</button>
+            <button class="btn btn-primary" id="btnSaveEditor" disabled>Salvar PDF Editado</button>
+          </div>
+        </div>
+
+        <div id="editorReorderHint" class="reorder-hint">Dica: arraste e solte qualquer página para mudar a posição, ou use "+ Inserir após" no cartão para acrescentar páginas no meio do documento.</div>
+        <div id="editorGrid" class="pages-grid"></div>
+        <div id="editorEmpty" class="empty-state">Abra um PDF ou arraste arquivos acima para começar a editar as páginas.</div>
+      </div>
+
+      <!-- MODO 2: JUNTAR PDFS (BLOCOS UNICOS) -->
+      <div id="editorMergeView" style="display:none;">
+        <div class="dropzone" id="dzMerge">
+          <strong>Arraste e solte seus arquivos PDF aqui ou clique para selecionar</strong>
+          <span>Cada PDF aparece como um bloco único (sem abrir todas as páginas) — ordene e junte rapidamente</span>
+          <input type="file" id="inMerge" multiple hidden accept=".pdf" />
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <label style="font-size:12.5px;color:var(--muted);">Salvar como:</label>
+            <input type="text" id="mergeOutName" value="pdfs_juntos.pdf" style="width:210px;" />
+            <span id="mergeCount" style="font-size:12.5px;color:var(--muted);">0 arquivo(s)</span>
+          </div>
+          <div class="toolbar-group">
+            <button class="btn" id="btnMergeAdd">+ Adicionar PDF</button>
+            <button class="btn btn-danger" id="btnClearMerge">Limpar</button>
+            <button class="btn btn-primary" id="btnRunMerge" disabled>Juntar PDFs</button>
+          </div>
+        </div>
+
+        <div id="mergeProgress" class="progress-box">
+          <div class="progress-head">
+            <span id="mergeProgressText">Juntando PDFs...</span>
+            <span id="mergeProgressPct">0%</span>
+          </div>
+          <div class="progress-track"><div id="mergeProgressFill" class="progress-fill"></div></div>
+        </div>
+
+        <div id="mergeReorderHint" class="reorder-hint" style="margin-bottom:8px;">Dica: arraste qualquer PDF pela linha para mudar a ordem antes de juntar.</div>
+        <div id="mergeList" class="file-list">
+          <div class="empty-state">Adicione os arquivos PDF acima — eles aparecerão como arquivos individuais prontos para juntar.</div>
+        </div>
+      </div>
+
+      <!-- MODO 3: SEPARAR EM BLOCOS (PDF OU WORD/EXCEL, SEM ABRIR PAGINAS) -->
+      <div id="editorSplitView" style="display:none;">
+        <div class="dropzone" id="dzSplit">
+          <strong>Arraste e solte um PDF, Word (.docx) ou Excel (.xlsx) aqui ou clique para selecionar</strong>
+          <span>Gera vários arquivos PDF por blocos (ex.: 1–5, 6–10, 11–15, 16–20) travando ao atingir o limite de páginas</span>
+          <input type="file" id="inSplit" hidden accept=".pdf,.docx,.xlsx,.csv,.txt" />
+        </div>
+
+        <div id="splitFileBanner" class="split-file-banner">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+            <span class="pdf-pill-icon" id="splitBannerIcon">PDF</span>
+            <div class="file-info">
+              <span class="file-name" id="splitFileName"></span>
+              <span class="file-meta" id="splitFileMeta"></span>
+            </div>
+          </div>
+          <div class="toolbar-group">
+            <span id="splitLimitBadge" class="limit-badge">Limite de páginas atingido</span>
+            <button class="btn btn-sm" id="btnSplitChange">Trocar arquivo</button>
+            <button class="btn btn-sm btn-danger" id="btnSplitClear">Limpar</button>
+          </div>
+        </div>
+
+        <div id="splitWorkArea" style="display:none;">
+          <div class="split-quick-bar">
+            <span>Blocos:</span>
+            <button class="btn btn-sm" id="btnSplitAddBlock">+ Adicionar bloco</button>
+            <button class="btn btn-sm" id="btnSplitFillRest">Preencher restante</button>
+            <span style="margin-left:6px;">ou dividir a cada</span>
+            <input type="number" id="splitEveryN" min="1" value="5" style="width:60px;" />
+            <span>págs.</span>
+            <button class="btn btn-sm" id="btnSplitAutoChunk">Gerar blocos</button>
+          </div>
+
+          <div id="splitBlocksList" class="file-list"></div>
+
+          <div class="toolbar">
+            <div class="toolbar-group">
+              <label style="font-size:12.5px;color:var(--muted);">Ao baixar:</label>
+              <select id="splitOutputMode">
+                <option value="separate" selected>Baixar cada PDF separado</option>
+                <option value="zip">Baixar todos juntos em um .ZIP</option>
+              </select>
+            </div>
+            <div class="toolbar-group">
+              <button class="btn btn-primary" id="btnRunSplit" disabled>Gerar PDFs Separados</button>
+            </div>
+          </div>
+
+          <div id="splitProgress" class="progress-box">
+            <div class="progress-head">
+              <span id="splitProgressText">Separando...</span>
+              <span id="splitProgressPct">0%</span>
+            </div>
+            <div class="progress-track"><div id="splitProgressFill" class="progress-fill"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Seletor Visual de Paginas -->
+  <div id="pagePickerModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3 id="pickerModalTitle">Selecionar páginas</h3>
+          <p id="pickerModalSub">Clique nas páginas desejadas ou digite um intervalo.</p>
+        </div>
+        <button class="btn btn-sm" id="btnPickerClose">&times; Fechar</button>
+      </div>
+      <div class="modal-controls">
+        <div class="toolbar-group">
+          <input type="text" id="pickerRangeInput" placeholder="Ex.: 1-3, 5, 8-10" style="width:160px;" />
+          <button class="btn btn-sm" id="btnPickerApplyRange">Aplicar intervalo</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn btn-sm" id="btnPickerAll">Marcar todas</button>
+          <button class="btn btn-sm" id="btnPickerNone">Desmarcar todas</button>
+          <button class="btn btn-sm" id="btnPickerInvert">Inverter</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="pickerGrid" class="picker-grid"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="toolbar-group">
+          <label style="font-size:12.5px;color:var(--muted);">Salvar como:</label>
+          <input type="text" id="pickerOutName" value="documento_selecionado.pdf" style="width:210px;" />
+          <span id="pickerSelCount" style="font-size:12.5px;color:var(--muted);">0 selecionada(s)</span>
+        </div>
+        <div class="toolbar-group">
+          <button class="btn" id="btnPickerCancel">Cancelar</button>
+          <button class="btn btn-primary" id="btnPickerGenerate" disabled>Gerar PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Bibliotecas locais (carrega worker antes do pdf.js para funcionar 100% offline) -->
+  <script src="./libs/pdf-lib.min.js"></script>
+  <script src="./libs/pdf.worker.min.js"></script>
+  <script src="./libs/pdf.min.js"></script>
+  <script>
+    if (!window.PDFLib) {
+      const b = document.getElementById("libBanner");
+      b.style.display = "block";
+      b.textContent = "Aviso: mantenha a pasta libs/ no mesmo diretório deste arquivo para que todas as funções offline funcionem.";
+    }
+
+    // Modo Claro / Escuro
+    const btnTheme = document.getElementById("btnTheme");
+    if (localStorage.getItem("studioPdfTheme") === "dark") {
+      document.body.classList.add("dark");
+      btnTheme.innerHTML = "&#9728; Claro";
+    }
+    btnTheme.addEventListener("click", () => {
+      const isDark = document.body.classList.toggle("dark");
+      btnTheme.innerHTML = isDark ? "&#9728; Claro" : "&#9790; Escuro";
+      localStorage.setItem("studioPdfTheme", isDark ? "dark" : "light");
+    });
+
+    function showToast(msg, ms = 3600) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = "none"; }, ms);
+    }
+
+    function ensurePdfExt(name, fallback) {
+      let clean = (name || "").trim() || fallback;
+      if (!clean.toLowerCase().endsWith(".pdf")) clean += ".pdf";
+      return clean;
+    }
+
+    function triggerBrowserDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function setProgress(prefix, { show, text, pct, indeterminate, done }) {
+      const box = document.getElementById(prefix + "Progress");
+      if (!box) return;
+      const txt = document.getElementById(prefix + "ProgressText");
+      const pEl = document.getElementById(prefix + "ProgressPct");
+      const fill = document.getElementById(prefix + "ProgressFill");
+      box.classList.toggle("show", !!show);
+      if (text !== undefined) txt.textContent = text;
+      if (pct !== undefined) pEl.textContent = pct + "%";
+      fill.classList.toggle("indeterminate", !!indeterminate);
+      fill.classList.toggle("done", !!done);
+      if (!indeterminate && pct !== undefined) fill.style.width = pct + "%";
+    }
+
+    function nextFrame() { return new Promise(r => setTimeout(r, 30)); }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function wireDropzone(dzEl, inputEl, onFiles) {
+      dzEl.addEventListener("click", () => inputEl.click());
+      inputEl.addEventListener("change", () => {
+        if (inputEl.files.length) onFiles(Array.from(inputEl.files));
+        inputEl.value = "";
+      });
+      dzEl.addEventListener("dragover", e => {
+        if (!e.dataTransfer || !Array.from(e.dataTransfer.types || []).includes("Files")) return;
+        e.preventDefault();
+        dzEl.classList.add("dragover");
+      });
+      dzEl.addEventListener("dragleave", () => dzEl.classList.remove("dragover"));
+      dzEl.addEventListener("drop", e => {
+        if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+        e.preventDefault();
+        dzEl.classList.remove("dragover");
+        onFiles(Array.from(e.dataTransfer.files));
+      });
+    }
+
+    function parsePageRange(rangeStr, totalPages) {
+      const clean = (rangeStr || "").trim();
+      if (!clean) return Array.from({ length: totalPages }, (_, i) => i);
+      const indices = [];
+      const parts = clean.split(",").map(s => s.trim()).filter(Boolean);
+      for (const part of parts) {
+        const m = part.match(/^(\d+)\s*-\s*(\d+)$/);
+        if (m) {
+          const start = parseInt(m[1], 10), end = parseInt(m[2], 10);
+          if (start < 1 || end < 1 || start > totalPages || end > totalPages) {
+            throw new Error(`Intervalo "${part}" fora do limite (1 a ${totalPages}).`);
+          }
+          const step = start <= end ? 1 : -1;
+          for (let p = start; step > 0 ? p <= end : p >= end; p += step) indices.push(p - 1);
+        } else if (/^\d+$/.test(part)) {
+          const p = parseInt(part, 10);
+          if (p < 1 || p > totalPages) throw new Error(`Página "${part}" fora do limite (1 a ${totalPages}).`);
+          indices.push(p - 1);
+        } else {
+          throw new Error(`Intervalo inválido: "${part}". Use formatos como "1-3, 5".`);
+        }
+      }
+      if (!indices.length) throw new Error("Nenhuma página selecionada.");
+      return indices;
+    }
+
+    function indicesToRangeLabel(indices) {
+      if (!indices || !indices.length) return "";
+      const nums = Array.from(new Set(indices)).sort((a, b) => a - b).map(i => i + 1);
+      const ranges = [];
+      let start = nums[0], prev = nums[0];
+      for (let i = 1; i < nums.length; i++) {
+        if (nums[i] === prev + 1) prev = nums[i];
+        else { ranges.push(start === prev ? `${start}` : `${start}-${prev}`); start = prev = nums[i]; }
+      }
+      ranges.push(start === prev ? `${start}` : `${start}-${prev}`);
+      return ranges.join(", ");
+    }
+
+    async function filterPdfBytesByIndices(pdfBytes, indices) {
+      if (!window.PDFLib) throw new Error("Biblioteca pdf-lib não carregada.");
+      const srcDoc = await PDFLib.PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+      const outDoc = await PDFLib.PDFDocument.create();
+      const copied = await outDoc.copyPages(srcDoc, indices);
+      copied.forEach(p => outDoc.addPage(p));
+      return new Blob([await outDoc.save()], { type: "application/pdf" });
+    }
+
+    // =========================================================
+    // CONVERSOR OFFLINE WORD (.DOCX) / EXCEL (.XLSX/.CSV) / .TXT -> PDF
+    // =========================================================
+    async function inflateRawBytes(u8) {
+      if (typeof DecompressionStream === "undefined") {
+        throw new Error("Seu navegador não suporta descompressão nativa de arquivos .docx/.xlsx.");
+      }
+      const ds = new DecompressionStream("deflate-raw");
+      const writer = ds.writable.getWriter();
+      writer.write(u8);
+      writer.close();
+      return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+    }
+
+    async function readZipMap(arrayBuffer) {
+      const bytes = new Uint8Array(arrayBuffer);
+      const view = new DataView(arrayBuffer);
+      let eocdPos = -1;
+      for (let i = bytes.length - 22; i >= Math.max(0, bytes.length - 65557); i--) {
+        if (view.getUint32(i, true) === 0x06054b50) { eocdPos = i; break; }
+      }
+      if (eocdPos < 0) throw new Error("Arquivo inválido ou corrompido.");
+
+      const cdSize = view.getUint32(eocdPos + 12, true);
+      const cdOffset = view.getUint32(eocdPos + 16, true);
+      const dec = new TextDecoder("utf-8");
+      const map = new Map();
+      let pos = cdOffset;
+      const end = cdOffset + cdSize;
+
+      while (pos < end && pos + 46 <= bytes.length) {
+        if (view.getUint32(pos, true) !== 0x02014b50) break;
+        const method = view.getUint16(pos + 10, true);
+        const compSize = view.getUint32(pos + 20, true);
+        const nameLen = view.getUint16(pos + 28, true);
+        const extraLen = view.getUint16(pos + 30, true);
+        const commentLen = view.getUint16(pos + 32, true);
+        const localOffset = view.getUint32(pos + 42, true);
+        const name = dec.decode(bytes.subarray(pos + 46, pos + 46 + nameLen));
+
+        if (localOffset + 30 <= bytes.length && view.getUint32(localOffset, true) === 0x04034b50) {
+          const lNameLen = view.getUint16(localOffset + 26, true);
+          const lExtraLen = view.getUint16(localOffset + 28, true);
+          const dataStart = localOffset + 30 + lNameLen + lExtraLen;
+          const compSlice = bytes.subarray(dataStart, dataStart + compSize);
+          if (method === 0) map.set(name, compSlice);
+          else if (method === 8) map.set(name, await inflateRawBytes(compSlice));
+        }
+        pos += 46 + nameLen + extraLen + commentLen;
+      }
+      return map;
+    }
+
+    function toWinAnsiSafe(str) {
+      const map = {
+        "\u00A0": " ", "\u2013": "-", "\u2014": "-", "\u2018": "'", "\u2019": "'",
+        "\u201C": '"', "\u201D": '"', "\u2026": "...", "\u2192": "->", "\u2190": "<-",
+        "\u2022": "*", "\u25CF": "*", "\u25CB": "o", "\u25AA": "-", "\u2713": "v", "\u2714": "v"
+      };
+      let out = "";
+      for (const ch of String(str || "")) {
+        if (map[ch]) { out += map[ch]; continue; }
+        const code = ch.charCodeAt(0);
+        if ((code >= 32 && code <= 126) || (code >= 160 && code <= 255)) out += ch;
+        else if (code === 9) out += "    ";
+        else if (code >= 32) out += " ";
+      }
+      return out;
+    }
+
+    async function convertWordFileToPdfBytes(file) {
+      if (!window.PDFLib) throw new Error("Biblioteca pdf-lib não carregada.");
+      const lower = file.name.toLowerCase();
+      if (lower.endsWith(".doc") || lower.endsWith(".xls")) {
+        throw new Error('Formato antigo (.doc/.xls) não suportado offline — salve como ".docx" ou ".xlsx" e tente novamente.');
+      }
+
+      if (lower.endsWith(".xlsx") || lower.endsWith(".csv")) {
+        return await convertSpreadsheetToPdfBytes(file, lower.endsWith(".csv"));
+      }
+
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      const fontReg = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const fontItalic = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaOblique);
+
+      const PAGE_W = 595.28, PAGE_H = 841.89;
+      const MARGIN_X = 52, MARGIN_TOP = 54, MARGIN_BOTTOM = 52;
+      const MAX_W = PAGE_W - MARGIN_X * 2;
+
+      let page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+      let y = PAGE_H - MARGIN_TOP;
+
+      function newPage() {
+        page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+        y = PAGE_H - MARGIN_TOP;
+      }
+
+      function drawWrappedText(text, font, size, colorRgb = PDFLib.rgb(0.11, 0.11, 0.12), indent = 0, spaceAfter = 6) {
+        const clean = toWinAnsiSafe(text);
+        const lineH = size * 1.38;
+        const availW = Math.max(80, MAX_W - indent);
+        if (!clean.trim()) {
+          y -= lineH * 0.65;
+          if (y < MARGIN_BOTTOM) newPage();
+          return;
+        }
+        const words = clean.split(/\s+/);
+        let line = "";
+        for (const w of words) {
+          const test = line ? `${line} ${w}` : w;
+          if (font.widthOfTextAtSize(test, size) <= availW) {
+            line = test;
+          } else {
+            if (line) {
+              if (y - lineH < MARGIN_BOTTOM) newPage();
+              page.drawText(line, { x: MARGIN_X + indent, y: y - size, size, font, color: colorRgb });
+              y -= lineH;
+            }
+            if (font.widthOfTextAtSize(w, size) > availW) {
+              let chunk = "";
+              for (const c of w) {
+                if (font.widthOfTextAtSize(chunk + c, size) > availW && chunk) {
+                  if (y - lineH < MARGIN_BOTTOM) newPage();
+                  page.drawText(chunk, { x: MARGIN_X + indent, y: y - size, size, font, color: colorRgb });
+                  y -= lineH;
+                  chunk = c;
+                } else chunk += c;
+              }
+              line = chunk;
+            } else {
+              line = w;
+            }
+          }
+        }
+        if (line) {
+          if (y - lineH < MARGIN_BOTTOM) newPage();
+          page.drawText(line, { x: MARGIN_X + indent, y: y - size, size, font, color: colorRgb });
+          y -= lineH;
+        }
+        y -= spaceAfter;
+      }
+
+      if (lower.endsWith(".txt")) {
+        const text = await file.text();
+        const lines = text.replace(/\r\n/g, "\n").split("\n");
+        for (const ln of lines) drawWrappedText(ln, fontReg, 11, PDFLib.rgb(0.1, 0.1, 0.12), 0, 3);
+        return await pdfDoc.save();
+      }
+
+      const zip = await readZipMap(await file.arrayBuffer());
+      const docXmlBytes = zip.get("word/document.xml");
+      if (!docXmlBytes) throw new Error("Estrutura .docx inválida (word/document.xml não encontrado).");
+
+      const dec = new TextDecoder("utf-8");
+      const parser = new DOMParser();
+      const docXml = parser.parseFromString(dec.decode(docXmlBytes), "application/xml");
+
+      const relMap = new Map();
+      const relBytes = zip.get("word/_rels/document.xml.rels");
+      if (relBytes) {
+        const relXml = parser.parseFromString(dec.decode(relBytes), "application/xml");
+        for (const rn of relXml.getElementsByTagName("Relationship")) {
+          const id = rn.getAttribute("Id");
+          const target = rn.getAttribute("Target") || "";
+          if (id && target) {
+            const norm = target.startsWith("/") ? target.slice(1) : (target.startsWith("word/") ? target : "word/" + target.replace(/^\.\//, ""));
+            relMap.set(id, norm);
+          }
+        }
+      }
+
+      const embeddedCache = new Map();
+      async function drawDocxImage(rId) {
+        const path = relMap.get(rId);
+        if (!path || !zip.has(path)) return;
+        try {
+          let img = embeddedCache.get(path);
+          if (!img) {
+            const imgBytes = zip.get(path);
+            const ext = path.toLowerCase();
+            if (ext.endsWith(".png")) img = await pdfDoc.embedPng(imgBytes);
+            else if (ext.endsWith(".jpg") || ext.endsWith(".jpeg")) img = await pdfDoc.embedJpg(imgBytes);
+            else return;
+            embeddedCache.set(path, img);
+          }
+          const maxImgH = 340;
+          const scale = Math.min(MAX_W / img.width, maxImgH / img.height, 1);
+          const w = img.width * scale, h = img.height * scale;
+          if (y - h < MARGIN_BOTTOM) newPage();
+          page.drawImage(img, { x: MARGIN_X, y: y - h, width: w, height: h });
+          y -= (h + 10);
+        } catch {}
+      }
+
+      function getLocalName(node) { return node.localName || (node.nodeName || "").split(":").pop(); }
+
+      async function renderParagraph(pNode, indent = 0) {
+        let styleVal = "", isPageBreakBefore = false, isListItem = false;
+        let boldCount = 0, italicCount = 0, runCount = 0, maxFontPt = 0;
+        let textParts = [], blips = [], hasBreakAfter = false;
+
+        for (const child of Array.from(pNode.childNodes)) {
+          const ln = getLocalName(child);
+          if (ln === "pPr") {
+            for (const pChild of Array.from(child.childNodes)) {
+              const pln = getLocalName(pChild);
+              if (pln === "pStyle") styleVal = pChild.getAttribute("w:val") || pChild.getAttribute("val") || "";
+              if (pln === "pageBreakBefore") isPageBreakBefore = true;
+              if (pln === "numPr") isListItem = true;
+            }
+          } else if (ln === "r" || ln === "hyperlink") {
+            const runs = ln === "hyperlink" ? Array.from(child.childNodes).filter(n => getLocalName(n) === "r") : [child];
+            for (const r of runs) {
+              let rBold = false, rItalic = false;
+              for (const rc of Array.from(r.childNodes)) {
+                const rln = getLocalName(rc);
+                if (rln === "rPr") {
+                  for (const rp of Array.from(rc.childNodes)) {
+                    const rpln = getLocalName(rp);
+                    if (rpln === "b" && rp.getAttribute("w:val") !== "0" && rp.getAttribute("w:val") !== "false") rBold = true;
+                    if (rpln === "i" && rp.getAttribute("w:val") !== "0" && rp.getAttribute("w:val") !== "false") rItalic = true;
+                    if (rpln === "sz") {
+                      const hp = parseInt(rp.getAttribute("w:val") || rp.getAttribute("val") || "0", 10);
+                      if (hp > 0) maxFontPt = Math.max(maxFontPt, hp / 2);
+                    }
+                  }
+                } else if (rln === "t") textParts.push(rc.textContent || "");
+                else if (rln === "tab") textParts.push("    ");
+                else if (rln === "br") {
+                  const bType = rc.getAttribute("w:type") || rc.getAttribute("type") || "";
+                  if (bType === "page") hasBreakAfter = true;
+                  else textParts.push("\n");
+                } else if (rln === "drawing" || rln === "pict") {
+                  for (const d of rc.getElementsByTagName("*")) {
+                    if (getLocalName(d) === "blip") {
+                      const rid = d.getAttribute("r:embed") || d.getAttribute("embed");
+                      if (rid) blips.push(rid);
+                    }
+                  }
+                }
+              }
+              runCount++;
+              if (rBold) boldCount++;
+              if (rItalic) italicCount++;
+            }
+          }
+        }
+
+        if (isPageBreakBefore && y < PAGE_H - MARGIN_TOP - 5) newPage();
+        let size = maxFontPt >= 8 && maxFontPt <= 32 ? maxFontPt : 11;
+        let font = fontReg, spaceAfter = 5;
+        if (/heading1|t[ií]tulo1|title/i.test(styleVal)) { size = 18; font = fontBold; spaceAfter = 8; }
+        else if (/heading2|t[ií]tulo2|subtitle/i.test(styleVal)) { size = 14.5; font = fontBold; spaceAfter = 7; }
+        else if (/heading3|t[ií]tulo3/i.test(styleVal)) { size = 12.5; font = fontBold; spaceAfter = 6; }
+        else if (runCount > 0 && boldCount >= runCount / 2) font = fontBold;
+        else if (runCount > 0 && italicCount >= runCount / 2) font = fontItalic;
+
+        const rawText = textParts.join("");
+        const prefix = isListItem && rawText.trim() ? "* " : "";
+        for (const sl of (prefix + rawText).split("\n")) {
+          drawWrappedText(sl, font, size, PDFLib.rgb(0.1, 0.1, 0.12), indent + (isListItem ? 14 : 0), spaceAfter);
+        }
+        for (const rid of blips) await drawDocxImage(rid);
+        if (hasBreakAfter) newPage();
+      }
+
+      async function renderTable(tblNode) {
+        const rows = Array.from(tblNode.childNodes).filter(n => getLocalName(n) === "tr");
+        for (let rIdx = 0; rIdx < rows.length; rIdx++) {
+          const cells = Array.from(rows[rIdx].childNodes).filter(n => getLocalName(n) === "tc");
+          const cellTexts = cells.map(c => Array.from(c.childNodes).filter(n => getLocalName(n) === "p").map(p => p.textContent || "").join(" ").replace(/\s+/g, " ").trim());
+          drawWrappedText(cellTexts.join("   |   "), rIdx === 0 ? fontBold : fontReg, 9.8, PDFLib.rgb(0.15, 0.15, 0.18), 6, 4);
+        }
+        y -= 6;
+      }
+
+      const bodyNode = Array.from(docXml.documentElement.childNodes).find(n => getLocalName(n) === "body");
+      if (bodyNode) {
+        for (const node of Array.from(bodyNode.childNodes)) {
+          const ln = getLocalName(node);
+          if (ln === "p") await renderParagraph(node);
+          else if (ln === "tbl") await renderTable(node);
+        }
+      }
+      return await pdfDoc.save();
+    }
+
+    async function convertSpreadsheetToPdfBytes(file, isCsv) {
+      const pdfDoc = await PDFLib.PDFDocument.create();
+      const fontReg = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+      const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+      const PAGE_W = 841.89, PAGE_H = 595.28;
+      const MARGIN_X = 36, MARGIN_TOP = 42, MARGIN_BOTTOM = 38;
+      const MAX_W = PAGE_W - MARGIN_X * 2;
+
+      const sheets = [];
+      if (isCsv) {
+        const text = await file.text();
+        const sep = text.includes(";") && (!text.includes(",") || text.split(";").length > text.split(",").length) ? ";" : ",";
+        const rows = text.replace(/\r\n/g, "\n").split("\n").filter(l => l.trim().length > 0).map(l => l.split(sep).map(c => c.replace(/^"|"$/g, "").trim()));
+        sheets.push({ name: file.name.replace(/\.csv$/i, ""), rows });
+      } else {
+        const zip = await readZipMap(await file.arrayBuffer());
+        const dec = new TextDecoder("utf-8");
+        const parser = new DOMParser();
+
+        const sharedStrings = [];
+        if (zip.has("xl/sharedStrings.xml")) {
+          const ssXml = parser.parseFromString(dec.decode(zip.get("xl/sharedStrings.xml")), "application/xml");
+          for (const si of ssXml.getElementsByTagName("si")) sharedStrings.push(si.textContent || "");
+        }
+
+        const sheetNames = [];
+        if (zip.has("xl/workbook.xml")) {
+          const wbXml = parser.parseFromString(dec.decode(zip.get("xl/workbook.xml")), "application/xml");
+          for (const sh of wbXml.getElementsByTagName("sheet")) sheetNames.push(sh.getAttribute("name") || `Planilha ${sheetNames.length + 1}`);
+        }
+
+        const sheetPaths = Array.from(zip.keys())
+          .filter(k => /^xl\/worksheets\/sheet\d+\.xml$/i.test(k))
+          .sort((a, b) => parseInt(a.match(/(\d+)/)[1], 10) - parseInt(b.match(/(\d+)/)[1], 10));
+
+        if (!sheetPaths.length) throw new Error("Nenhuma planilha encontrada no arquivo .xlsx.");
+
+        function colLettersToIdx(ref) {
+          const m = String(ref || "").match(/^([A-Z]+)/i);
+          if (!m) return 0;
+          let idx = 0;
+          for (const ch of m[1].toUpperCase()) idx = idx * 26 + (ch.charCodeAt(0) - 64);
+          return idx - 1;
+        }
+
+        sheetPaths.forEach((sp, sIdx) => {
+          const sXml = parser.parseFromString(dec.decode(zip.get(sp)), "application/xml");
+          const rows = [];
+          for (const rNode of sXml.getElementsByTagName("row")) {
+            const rowArr = [];
+            for (const cNode of rNode.getElementsByTagName("c")) {
+              const ref = cNode.getAttribute("r") || "";
+              const cIdx = ref ? colLettersToIdx(ref) : rowArr.length;
+              const t = cNode.getAttribute("t") || "";
+              let val = "";
+              if (t === "s") {
+                const vNode = cNode.getElementsByTagName("v")[0];
+                const idx = vNode ? parseInt(vNode.textContent, 10) : -1;
+                val = (idx >= 0 && idx < sharedStrings.length) ? sharedStrings[idx] : "";
+              } else if (t === "inlineStr") {
+                val = cNode.textContent || "";
+              } else {
+                const vNode = cNode.getElementsByTagName("v")[0];
+                val = vNode ? (vNode.textContent || "") : "";
+              }
+              rowArr[cIdx] = val.trim();
+            }
+            if (rowArr.some(v => v && v.length)) rows.push(rowArr);
+          }
+          sheets.push({ name: sheetNames[sIdx] || `Planilha ${sIdx + 1}`, rows });
+        });
+      }
+
+      for (const sh of sheets) {
+        let page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+        let y = PAGE_H - MARGIN_TOP;
+        page.drawText(toWinAnsiSafe(sh.name), { x: MARGIN_X, y: y - 13, size: 13, font: fontBold, color: PDFLib.rgb(0.1, 0.1, 0.14) });
+        y -= 24;
+
+        const maxCols = Math.max(1, Math.min(12, sh.rows.reduce((m, r) => Math.max(m, r.length), 1)));
+        const colW = MAX_W / maxCols;
+        const fontSize = maxCols > 8 ? 7.8 : 9;
+        const rowH = fontSize + 7;
+
+        for (let rIdx = 0; rIdx < sh.rows.length; rIdx++) {
+          if (y - rowH < MARGIN_BOTTOM) {
+            page = pdfDoc.addPage([PAGE_W, PAGE_H]);
+            y = PAGE_H - MARGIN_TOP;
+          }
+          const r = sh.rows[rIdx];
+          const font = rIdx === 0 ? fontBold : fontReg;
+          if (rIdx === 0) {
+            page.drawRectangle({ x: MARGIN_X, y: y - rowH + 2, width: MAX_W, height: rowH, color: PDFLib.rgb(0.93, 0.94, 0.96) });
+          }
+          for (let c = 0; c < maxCols; c++) {
+            let txt = toWinAnsiSafe(r[c] || "");
+            const cellMaxW = colW - 6;
+            while (txt.length > 1 && font.widthOfTextAtSize(txt, fontSize) > cellMaxW) txt = txt.slice(0, -1);
+            page.drawText(txt, { x: MARGIN_X + c * colW + 3, y: y - fontSize - 2, size: fontSize, font, color: PDFLib.rgb(0.12, 0.12, 0.14) });
+          }
+          page.drawLine({ start: { x: MARGIN_X, y: y - rowH + 2 }, end: { x: MARGIN_X + MAX_W, y: y - rowH + 2 }, thickness: 0.4, color: PDFLib.rgb(0.85, 0.86, 0.88) });
+          y -= rowH;
+        }
+      }
+
+      if (pdfDoc.getPageCount() === 0) pdfDoc.addPage([PAGE_W, PAGE_H]);
+      return await pdfDoc.save();
+    }
+
+    // ZIP puro JS
+    function crc32Bytes(buf) {
+      let c = 0xffffffff;
+      for (let i = 0; i < buf.length; i++) {
+        c ^= buf[i];
+        for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xedb88320 & -(c & 1));
+      }
+      return (c ^ 0xffffffff) >>> 0;
+    }
+
+    function createZipBlob(entries, mime) {
+      const enc = new TextEncoder();
+      const localParts = [], centralParts = [];
+      let offset = 0;
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const dataBytes = typeof entry.data === "string" ? enc.encode(entry.data) : entry.data;
+        const crc = crc32Bytes(dataBytes);
+
+        const lh = new ArrayBuffer(30);
+        const lhv = new DataView(lh);
+        lhv.setUint32(0, 0x04034b50, true); lhv.setUint16(4, 20, true); lhv.setUint16(6, 0x0800, true);
+        lhv.setUint32(14, crc, true); lhv.setUint32(18, dataBytes.length, true);
+        lhv.setUint32(22, dataBytes.length, true); lhv.setUint16(26, nameBytes.length, true);
+        localParts.push(new Uint8Array(lh), nameBytes, dataBytes);
+
+        const ch = new ArrayBuffer(46);
+        const chv = new DataView(ch);
+        chv.setUint32(0, 0x02014b50, true); chv.setUint16(4, 20, true); chv.setUint16(6, 20, true);
+        chv.setUint16(8, 0x0800, true); chv.setUint32(16, crc, true);
+        chv.setUint32(20, dataBytes.length, true); chv.setUint32(24, dataBytes.length, true);
+        chv.setUint16(28, nameBytes.length, true); chv.setUint32(42, offset, true);
+        centralParts.push(new Uint8Array(ch), nameBytes);
+        offset += 30 + nameBytes.length + dataBytes.length;
+      }
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true); ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true); ev.setUint32(12, centralSize, true); ev.setUint32(16, offset, true);
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: mime });
+    }
+
+    function escapeXml(str) {
+      return String(str).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;").replace(/'/g, "&apos;");
+    }
+
+    async function imageToPngBytes(file) {
+      const url = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        await new Promise((resolve, reject) => { img.onload = resolve; img.onerror = reject; img.src = url; });
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+        canvas.getContext("2d").drawImage(img, 0, 0);
+        const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+        return { bytes: new Uint8Array(await blob.arrayBuffer()), width: img.naturalWidth, height: img.naturalHeight };
+      } finally { URL.revokeObjectURL(url); }
+    }
+
+    function createGridDragController(gridEl, getList, onReorder) {
+      let draggedIdx = null;
+      function clearIndicators() {
+        gridEl.querySelectorAll(".page-card").forEach(c => c.classList.remove("dragging", "drag-over-before", "drag-over-after"));
+      }
+      return function bindCard(card, idx) {
+        card.draggable = true;
+        card.addEventListener("dragstart", e => {
+          if (e.target && e.target.closest("button, input, select")) { e.preventDefault(); return; }
+          draggedIdx = idx; e.dataTransfer.effectAllowed = "move";
+          try { e.dataTransfer.setData("text/plain", String(idx)); } catch {}
+          requestAnimationFrame(() => card.classList.add("dragging"));
+        });
+        card.addEventListener("dragend", () => { draggedIdx = null; clearIndicators(); });
+        card.addEventListener("dragover", e => {
+          if (draggedIdx === null || draggedIdx === idx) return;
+          e.preventDefault(); e.dataTransfer.dropEffect = "move";
+          const rect = card.getBoundingClientRect();
+          const isAfter = (e.clientX - rect.left) > rect.width / 2;
+          gridEl.querySelectorAll(".page-card").forEach(c => { if (c !== card) c.classList.remove("drag-over-before", "drag-over-after"); });
+          card.classList.toggle("drag-over-before", !isAfter);
+          card.classList.toggle("drag-over-after", isAfter);
+        });
+        card.addEventListener("dragleave", e => { if (!card.contains(e.relatedTarget)) card.classList.remove("drag-over-before", "drag-over-after"); });
+        card.addEventListener("drop", e => {
+          if (draggedIdx === null || draggedIdx === idx) return;
+          e.preventDefault(); e.stopPropagation();
+          const rect = card.getBoundingClientRect();
+          const isAfter = (e.clientX - rect.left) > rect.width / 2;
+          const list = getList();
+          let insertAt = isAfter ? idx + 1 : idx;
+          const [moved] = list.splice(draggedIdx, 1);
+          if (draggedIdx < insertAt) insertAt--;
+          list.splice(insertAt, 0, moved);
+          draggedIdx = null; clearIndicators(); onReorder();
+        });
+      };
+    }
+
+    // Modal Seletor Visual de Paginas
+    const pagePickerController = (function setupPagePickerModal() {
+      const modal = document.getElementById("pagePickerModal");
+      const titleEl = document.getElementById("pickerModalTitle");
+      const subEl = document.getElementById("pickerModalSub");
+      const rangeInput = document.getElementById("pickerRangeInput");
+      const gridEl = document.getElementById("pickerGrid");
+      const outNameInput = document.getElementById("pickerOutName");
+      const selCountEl = document.getElementById("pickerSelCount");
+      const genBtn = document.getElementById("btnPickerGenerate");
+      let totalPages = 0, selected = new Set(), onConfirmCb = null, renderToken = 0;
+
+      function close() { renderToken++; modal.classList.remove("show"); gridEl.innerHTML = ""; onConfirmCb = null; }
+      function updateUI() {
+        const count = selected.size;
+        selCountEl.textContent = `${count} de ${totalPages} selecionada(s)`;
+        genBtn.disabled = count === 0;
+        genBtn.textContent = count > 0 ? `Gerar PDF (${count} pág.)` : "Gerar PDF";
+        gridEl.querySelectorAll(".picker-card").forEach(card => card.classList.toggle("selected", selected.has(Number(card.dataset.pidx))));
+      }
+
+      document.getElementById("btnPickerClose").addEventListener("click", close);
+      document.getElementById("btnPickerCancel").addEventListener("click", close);
+      modal.addEventListener("click", e => { if (e.target === modal) close(); });
+      window.addEventListener("keydown", e => { if (e.key === "Escape" && modal.classList.contains("show")) close(); });
+      document.getElementById("btnPickerAll").addEventListener("click", () => {
+        selected = new Set(Array.from({ length: totalPages }, (_, i) => i));
+        rangeInput.value = `1-${totalPages}`; updateUI();
+      });
+      document.getElementById("btnPickerNone").addEventListener("click", () => { selected.clear(); rangeInput.value = ""; updateUI(); });
+      document.getElementById("btnPickerInvert").addEventListener("click", () => {
+        const next = new Set();
+        for (let i = 0; i < totalPages; i++) if (!selected.has(i)) next.add(i);
+        selected = next; rangeInput.value = indicesToRangeLabel(Array.from(selected)); updateUI();
+      });
+      document.getElementById("btnPickerApplyRange").addEventListener("click", () => {
+        try { selected = new Set(parsePageRange(rangeInput.value, totalPages)); updateUI(); }
+        catch (err) { showToast(err.message, 4000); }
+      });
+      genBtn.addEventListener("click", async () => {
+        if (!onConfirmCb || selected.size === 0) return;
+        const sorted = Array.from(selected).sort((a, b) => a - b);
+        const cb = onConfirmCb, chosen = outNameInput.value;
+        genBtn.disabled = true; genBtn.textContent = "Gerando...";
+        try { await cb(sorted, chosen); close(); }
+        catch (err) { showToast("Erro ao gerar PDF: " + err.message, 4500); updateUI(); }
+      });
+
+      async function open({ fileName, fullPdfBytes, initialRangeStr, defaultOutName, onConfirm }) {
+        const pdfDoc = await PDFLib.PDFDocument.load(fullPdfBytes, { ignoreEncryption: true });
+        totalPages = pdfDoc.getPageCount(); onConfirmCb = onConfirm; selected = new Set();
+        if (initialRangeStr && initialRangeStr.trim()) {
+          try { parsePageRange(initialRangeStr, totalPages).forEach(i => selected.add(i)); }
+          catch { for (let i = 0; i < totalPages; i++) selected.add(i); }
+        } else { for (let i = 0; i < totalPages; i++) selected.add(i); }
+
+        titleEl.textContent = `Selecionar páginas — ${fileName}`;
+        subEl.textContent = `${totalPages} página(s). Clique nas páginas desejadas ou use o campo de intervalo.`;
+        rangeInput.value = initialRangeStr && initialRangeStr.trim() ? initialRangeStr.trim() : (totalPages > 1 ? `1-${totalPages}` : "1");
+        outNameInput.value = defaultOutName || "documento_selecionado.pdf";
+
+        gridEl.innerHTML = "";
+        const thumbEls = [];
+        for (let i = 0; i < totalPages; i++) {
+          const card = document.createElement("div");
+          card.className = "picker-card"; card.dataset.pidx = String(i);
+          card.innerHTML = `<div class="picker-thumb">Página ${i + 1}</div><div class="picker-foot"><span>Pág. ${i + 1}</span><span class="picker-check">&#10003;</span></div>`;
+          card.addEventListener("click", () => {
+            if (selected.has(i)) selected.delete(i); else selected.add(i);
+            rangeInput.value = indicesToRangeLabel(Array.from(selected)); updateUI();
+          });
+          gridEl.appendChild(card); thumbEls.push(card.querySelector(".picker-thumb"));
+        }
+        updateUI(); modal.classList.add("show");
+
+        const myToken = ++renderToken;
+        if (window.pdfjsLib) {
+          try {
+            const pdfjsDoc = await pdfjsLib.getDocument({ data: fullPdfBytes.slice() }).promise;
+            for (let i = 0; i < totalPages; i++) {
+              if (myToken !== renderToken) return;
+              try {
+                const page = await pdfjsDoc.getPage(i + 1);
+                const viewport = page.getViewport({ scale: 0.35 });
+                const canvas = document.createElement("canvas");
+                canvas.width = viewport.width; canvas.height = viewport.height;
+                await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                if (myToken !== renderToken) return;
+                thumbEls[i].innerHTML = `<img src="${canvas.toDataURL("image/jpeg", 0.78)}" draggable="false" />`;
+              } catch {}
+            }
+          } catch {}
+        }
+      }
+      return { open };
+    })();
+
+    // =========================================================
+    // ABA 1: WORD / EXCEL -> PDF (SELECAO DE PAGINAS + DIVIDIR EM BLOCOS)
+    // =========================================================
+    (function setupWordToPdf() {
+      const items = [];
+      const listEl = document.getElementById("wordList");
+      const countEl = document.getElementById("wordCount");
+      const runBtn = document.getElementById("btnRunWord");
+
+      async function ensureConverted(it) {
+        if (it.fullPdfBytes) return it.fullPdfBytes;
+        const bytes = await convertWordFileToPdfBytes(it.file);
+        const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        it.fullPdfBytes = bytes;
+        it.totalPages = doc.getPageCount();
+        return bytes;
+      }
+
+      function render() {
+        countEl.textContent = `${items.length} arquivo(s)`;
+        runBtn.disabled = items.length === 0;
+        if (items.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Nenhum arquivo Word ou Excel adicionado ainda.</div>';
+          return;
+        }
+        listEl.innerHTML = "";
+        items.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "file-row";
+          const badgeCls = it.status === "ok" ? "badge-ok" : it.status === "err" ? "badge-err" : it.status === "work" ? "badge-work" : "badge-wait";
+          const pagesSuffix = it.totalPages ? ` · ${it.totalPages} pág.` : "";
+          const metaText = it.detail || `${(it.file.size / 1024).toFixed(1)} KB${pagesSuffix}`;
+          const lowerName = it.file.name.toLowerCase();
+          const isExcel = lowerName.endsWith(".xlsx") || lowerName.endsWith(".csv");
+          const pillCls = isExcel ? "excel-pill-icon" : "word-pill-icon";
+          const pillLbl = lowerName.endsWith(".csv") ? "CSV" : (isExcel ? "XLSX" : (lowerName.endsWith(".txt") ? "TXT" : "DOCX"));
+          row.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <span class="${pillCls}">${pillLbl}</span>
+              <div class="file-info">
+                <span class="file-name" title="${escapeHtml(it.file.name)}">${escapeHtml(it.file.name)}</span>
+                <span class="file-meta">${escapeHtml(metaText)}</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <input type="text" class="office-range-input" data-wrange="${idx}" value="${escapeHtml(it.rangeStr)}" placeholder="Págs: todas (ex: 1-5)" title="Deixe vazio para todas ou digite ex.: 1-5, 8" />
+              <button class="btn btn-sm" data-wpick="${idx}" ${it.status === "work" ? "disabled" : ""} title="Escolher visualmente páginas para gerar 1 PDF">Selecionar págs.</button>
+              <button class="btn btn-sm" data-wsplit="${idx}" ${it.status === "work" ? "disabled" : ""} title="Dividir este arquivo em vários PDFs por blocos">Dividir em blocos</button>
+              <span class="badge ${badgeCls}">${escapeHtml(it.statusText)}</span>
+              ${it.blob ? `<button class="btn btn-sm" data-wdl="${idx}">Baixar</button>` : ""}
+              <button class="btn btn-sm btn-danger" data-wrm="${idx}">&times;</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+
+        listEl.querySelectorAll("[data-wrange]").forEach(inp => {
+          inp.addEventListener("input", () => { items[Number(inp.dataset.wrange)].rangeStr = inp.value; });
+        });
+
+        listEl.querySelectorAll("[data-wpick]").forEach(b => {
+          b.addEventListener("click", async () => {
+            const it = items[Number(b.dataset.wpick)];
+            if (!it || it.status === "work") return;
+            try {
+              if (!it.fullPdfBytes) {
+                it.status = "work"; it.statusText = "Lendo arquivo..."; render();
+                await nextFrame();
+                await ensureConverted(it);
+                it.status = "wait"; it.statusText = `${it.totalPages} pág.`; render();
+              }
+              const basePdfName = it.file.name.replace(/\.[^.]+$/, "") + ".pdf";
+              await pagePickerController.open({
+                fileName: it.file.name,
+                fullPdfBytes: it.fullPdfBytes,
+                initialRangeStr: it.rangeStr,
+                defaultOutName: basePdfName,
+                onConfirm: async (selectedIndices, chosenOutName) => {
+                  const rangeLabel = indicesToRangeLabel(selectedIndices);
+                  it.rangeStr = rangeLabel;
+                  const outName = ensurePdfExt(chosenOutName, basePdfName);
+                  const filteredBlob = await filterPdfBytesByIndices(it.fullPdfBytes, selectedIndices);
+                  triggerBrowserDownload(filteredBlob, outName);
+                  it.blob = filteredBlob; it.outName = outName;
+                  it.status = "ok"; it.statusText = "Concluído ✓";
+                  it.detail = `${selectedIndices.length} de ${it.totalPages} pág. (${rangeLabel})`;
+                  showToast("PDF pronto: " + outName);
+                  render();
+                }
+              });
+            } catch (err) {
+              it.status = "err"; it.statusText = "Erro"; it.detail = err.message; render();
+              showToast(err.message, 5000);
+            }
+          });
+        });
+
+        listEl.querySelectorAll("[data-wsplit]").forEach(b => {
+          b.addEventListener("click", async () => {
+            const it = items[Number(b.dataset.wsplit)];
+            if (!it || it.status === "work") return;
+            try {
+              if (!it.fullPdfBytes) {
+                it.status = "work"; it.statusText = "Preparando blocos..."; render();
+                await nextFrame();
+                await ensureConverted(it);
+                it.status = "wait"; it.statusText = `${it.totalPages} pág.`; render();
+              }
+              if (window.openSplitWithPdfBytes) {
+                await window.openSplitWithPdfBytes({
+                  fileName: it.file.name,
+                  fileSize: it.fullPdfBytes.byteLength,
+                  bytes: it.fullPdfBytes,
+                  isWord: true
+                });
+              }
+            } catch (err) {
+              it.status = "err"; it.statusText = "Erro"; it.detail = err.message; render();
+              showToast(err.message, 5000);
+            }
+          });
+        });
+
+        listEl.querySelectorAll("[data-wrm]").forEach(b => b.addEventListener("click", () => { items.splice(Number(b.dataset.wrm), 1); render(); }));
+        listEl.querySelectorAll("[data-wdl]").forEach(b => b.addEventListener("click", () => {
+          const it = items[Number(b.dataset.wdl)]; if (it.blob) triggerBrowserDownload(it.blob, it.outName);
+        }));
+      }
+
+      wireDropzone(document.getElementById("dzWord"), document.getElementById("inWord"), files => {
+        files.forEach(f => items.push({
+          file: f, status: "wait", statusText: "Pronto", detail: "",
+          blob: null, outName: "", rangeStr: "", fullPdfBytes: null, totalPages: 0
+        }));
+        setProgress("word", { show: false }); render();
+      });
+
+      document.getElementById("btnClearWord").addEventListener("click", () => {
+        items.length = 0; setProgress("word", { show: false }); render();
+      });
+
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true;
+        let okCount = 0;
+        const total = items.length;
+        for (let i = 0; i < total; i++) {
+          const it = items[i];
+          const hasRange = !!(it.rangeStr && it.rangeStr.trim());
+          it.status = "work"; it.statusText = "Convertendo..."; it.detail = ""; render();
+          setProgress("word", { show: true, text: `Convertendo ${i + 1} de ${total}: ${it.file.name}`, pct: Math.round((i / total) * 100), indeterminate: true, done: false });
+          await nextFrame();
+          try {
+            const fullBytes = await ensureConverted(it);
+            const outName = it.file.name.replace(/\.[^.]+$/, "") + ".pdf";
+            let finalBlob;
+            if (hasRange) {
+              const indices = parsePageRange(it.rangeStr, it.totalPages);
+              finalBlob = await filterPdfBytesByIndices(fullBytes, indices);
+              it.detail = `${indices.length} de ${it.totalPages} pág. (${it.rangeStr.trim()})`;
+            } else {
+              finalBlob = new Blob([fullBytes], { type: "application/pdf" });
+              it.detail = `${it.totalPages} página(s) convertidas`;
+            }
+            it.blob = finalBlob; it.outName = outName;
+            it.status = "ok"; it.statusText = "Concluído ✓";
+            triggerBrowserDownload(finalBlob, outName);
+            okCount++;
+          } catch (err) {
+            it.status = "err"; it.statusText = "Erro"; it.detail = err.message;
+          }
+          render();
+        }
+        setProgress("word", { show: true, text: `Finalizado: ${okCount} de ${total} arquivo(s) convertido(s)`, pct: 100, indeterminate: false, done: okCount === total });
+        runBtn.disabled = false;
+        showToast(`Conversão finalizada: ${okCount} de ${total} arquivo(s).`);
+      });
+    })();
+
+    // =========================================================
+    // ABA 2: PDF -> WORD (.docx)
+    // =========================================================
+    async function convertPdfToDocxFast(file) {
+      if (!window.pdfjsLib) throw new Error("Biblioteca pdf.js não carregada.");
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const bodyParts = [];
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const textContent = await page.getTextContent();
+        const linesMap = [];
+        for (const item of textContent.items) {
+          if (!item.str) continue;
+          const y = Math.round(item.transform[5] / 3) * 3;
+          const x = item.transform[4];
+          let line = linesMap.find(l => Math.abs(l.y - y) <= 3);
+          if (!line) { line = { y, items: [] }; linesMap.push(line); }
+          line.items.push({ x, str: item.str });
+        }
+        linesMap.sort((a, b) => b.y - a.y);
+        if (!linesMap.length) bodyParts.push(`<w:p><w:r><w:t xml:space="preserve">[Página ${p} sem texto selecionável]</w:t></w:r></w:p>`);
+        else {
+          for (const line of linesMap) {
+            line.items.sort((a, b) => a.x - b.x);
+            const text = line.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
+            if (text) bodyParts.push(`<w:p><w:r><w:t xml:space="preserve">${escapeXml(text)}</w:t></w:r></w:p>`);
+          }
+        }
+        if (p < pdf.numPages) bodyParts.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+      }
+      const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${bodyParts.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440"/></w:sectPr></w:body></w:document>`;
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+      return createZipBlob([
+        { name: "[Content_Types].xml", data: contentTypesXml },
+        { name: "_rels/.rels", data: relsXml },
+        { name: "word/document.xml", data: docXml }
+      ], "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    }
+
+    async function convertPdfToDocxVisual(file) {
+      if (!window.pdfjsLib) throw new Error("Biblioteca pdf.js não carregada.");
+      const bytes = new Uint8Array(await file.arrayBuffer());
+      const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+      const entries = [], rels = [], bodyParts = [];
+      const maxCx = 6858000, maxCy = 9601200;
+      for (let p = 1; p <= pdf.numPages; p++) {
+        const page = await pdf.getPage(p);
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.round(viewport.width); canvas.height = Math.round(viewport.height);
+        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        const jpgBlob = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
+        const jpgBytes = new Uint8Array(await jpgBlob.arrayBuffer());
+        const rid = `rId${p}`, mediaName = `media/page${p}.jpg`;
+        entries.push({ name: `word/${mediaName}`, data: jpgBytes });
+        rels.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="${mediaName}"/>`);
+        const ratio = Math.min(maxCx / canvas.width, maxCy / canvas.height);
+        const cx = Math.round(canvas.width * ratio), cy = Math.round(canvas.height * ratio);
+        bodyParts.push(`<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${p}" name="Pagina ${p}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${p}" name="page${p}.jpg"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`);
+        if (p < pdf.numPages) bodyParts.push(`<w:p><w:r><w:br w:type="page"/></w:r></w:p>`);
+      }
+      const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>${bodyParts.join("")}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="450" w:right="450" w:bottom="450" w:left="450"/></w:sectPr></w:body></w:document>`;
+      const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels.join("")}</Relationships>`;
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+      const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+      return createZipBlob([
+        { name: "[Content_Types].xml", data: contentTypesXml },
+        { name: "_rels/.rels", data: relsXml },
+        { name: "word/_rels/document.xml.rels", data: docRelsXml },
+        { name: "word/document.xml", data: docXml },
+        ...entries
+      ], "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+    }
+
+    (function setupPdfToWord() {
+      const items = [];
+      const listEl = document.getElementById("pdfWordList");
+      const countEl = document.getElementById("pdfWordCount");
+      const runBtn = document.getElementById("btnRunPdfWord");
+      const modeSel = document.getElementById("pdfWordMode");
+
+      function render() {
+        countEl.textContent = `${items.length} arquivo(s)`;
+        runBtn.disabled = items.length === 0;
+        if (!items.length) { listEl.innerHTML = '<div class="empty-state">Nenhum PDF adicionado ainda.</div>'; return; }
+        listEl.innerHTML = "";
+        items.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "file-row";
+          const badgeCls = it.status === "ok" ? "badge-ok" : it.status === "err" ? "badge-err" : it.status === "work" ? "badge-work" : "badge-wait";
+          row.innerHTML = `
+            <div class="file-info">
+              <span class="file-name">${escapeHtml(it.file.name)}</span>
+              <span class="file-meta">${escapeHtml(it.detail || (it.file.size / 1024).toFixed(1) + " KB")}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge ${badgeCls}">${escapeHtml(it.statusText)}</span>
+              ${it.blob ? `<button class="btn btn-sm" data-dl="${idx}">Baixar</button>` : ""}
+              <button class="btn btn-sm btn-danger" data-rm="${idx}">&times;</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+        listEl.querySelectorAll("[data-rm]").forEach(b => b.addEventListener("click", () => { items.splice(Number(b.dataset.rm), 1); render(); }));
+        listEl.querySelectorAll("[data-dl]").forEach(b => b.addEventListener("click", () => { const it = items[Number(b.dataset.dl)]; if (it.blob) triggerBrowserDownload(it.blob, it.outName); }));
+      }
+
+      wireDropzone(document.getElementById("dzPdfWord"), document.getElementById("inPdfWord"), files => {
+        files.forEach(f => items.push({ file: f, status: "wait", statusText: "Pronto", detail: "", blob: null, outName: "" }));
+        setProgress("pdfWord", { show: false }); render();
+      });
+      document.getElementById("btnClearPdfWord").addEventListener("click", () => { items.length = 0; setProgress("pdfWord", { show: false }); render(); });
+
+      runBtn.addEventListener("click", async () => {
+        runBtn.disabled = true; let okCount = 0;
+        const selectedMode = modeSel.value, total = items.length;
+        for (let i = 0; i < total; i++) {
+          const it = items[i];
+          it.status = "work"; it.statusText = "Convertendo..."; it.detail = ""; render();
+          setProgress("pdfWord", { show: true, text: `Convertendo ${i + 1} de ${total}: ${it.file.name}`, pct: Math.round((i / total) * 100), indeterminate: true, done: false });
+          await nextFrame();
+          try {
+            const outName = it.file.name.replace(/\.pdf$/i, "") + ".docx";
+            const blob = selectedMode === "visual" ? await convertPdfToDocxVisual(it.file) : await convertPdfToDocxFast(it.file);
+            it.blob = blob; it.outName = outName; it.status = "ok"; it.statusText = "Concluído ✓";
+            it.detail = selectedMode === "visual" ? "Convertido (Modo Visual Offline)" : "Convertido (Modo Texto Rápido)";
+            triggerBrowserDownload(blob, outName); okCount++;
+          } catch (err) { it.status = "err"; it.statusText = "Erro"; it.detail = err.message; }
+          render();
+        }
+        setProgress("pdfWord", { show: true, text: `Finalizado: ${okCount} de ${total} arquivo(s) convertido(s)`, pct: 100, indeterminate: false, done: okCount === total });
+        runBtn.disabled = false; showToast(`Conversão finalizada: ${okCount} de ${total} arquivo(s).`);
+      });
+    })();
+
+    // =========================================================
+    // ABA 3: IMAGEM -> PDF
+    // =========================================================
+    (function setupImgToPdf() {
+      const imgItems = [];
+      const imgGrid = document.getElementById("imgGrid");
+      const imgEmpty = document.getElementById("imgEmpty");
+      const imgReorderHint = document.getElementById("imgReorderHint");
+      const btnRunImg = document.getElementById("btnRunImg");
+      const bindCardDrag = createGridDragController(imgGrid, () => imgItems, renderImgGrid);
+
+      function renderImgGrid() {
+        imgGrid.innerHTML = "";
+        imgEmpty.style.display = imgItems.length ? "none" : "block";
+        imgReorderHint.classList.toggle("show", imgItems.length > 1);
+        btnRunImg.disabled = imgItems.length === 0;
+        imgItems.forEach((it, idx) => {
+          const card = document.createElement("div");
+          card.className = "page-card";
+          card.innerHTML = `
+            <div class="page-thumb-wrap"><img src="${it.previewUrl}" draggable="false" style="transform: rotate(${it.rotation}deg);" /></div>
+            <div class="page-label"><span class="page-label-left"><span class="drag-handle">&#8942;&#8942;</span> Imagem ${idx + 1}</span><span>${it.rotation}°</span></div>
+            <div class="page-source" title="${escapeHtml(it.file.name)}">${escapeHtml(it.file.name)}</div>
+            <div class="page-actions">
+              <button class="icon-btn" data-act="left">&larr;</button>
+              <button class="icon-btn" data-act="rotL">&#8634;</button>
+              <button class="icon-btn" data-act="rotR">&#8635;</button>
+              <button class="icon-btn" data-act="right">&rarr;</button>
+              <button class="icon-btn del" data-act="del">&times;</button>
+            </div>
+          `;
+          bindCardDrag(card, idx);
+          card.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => {
+            const act = b.dataset.act;
+            if (act === "rotR") it.rotation = (it.rotation + 90) % 360;
+            if (act === "rotL") it.rotation = (it.rotation + 270) % 360;
+            if (act === "left" && idx > 0) [imgItems[idx - 1], imgItems[idx]] = [imgItems[idx], imgItems[idx - 1]];
+            if (act === "right" && idx < imgItems.length - 1) [imgItems[idx + 1], imgItems[idx]] = [imgItems[idx], imgItems[idx + 1]];
+            if (act === "del") { URL.revokeObjectURL(it.previewUrl); imgItems.splice(idx, 1); }
+            renderImgGrid();
+          }));
+          imgGrid.appendChild(card);
+        });
+      }
+
+      wireDropzone(document.getElementById("dzImg"), document.getElementById("inImg"), files => {
+        files.filter(f => f.type.startsWith("image/")).forEach(f => imgItems.push({ file: f, previewUrl: URL.createObjectURL(f), rotation: 0 }));
+        renderImgGrid();
+      });
+      document.getElementById("btnImgRotateAll").addEventListener("click", () => { imgItems.forEach(it => it.rotation = (it.rotation + 90) % 360); renderImgGrid(); });
+      document.getElementById("btnClearImg").addEventListener("click", () => { imgItems.forEach(it => URL.revokeObjectURL(it.previewUrl)); imgItems.length = 0; renderImgGrid(); });
+
+      btnRunImg.addEventListener("click", async () => {
+        if (!window.PDFLib || !imgItems.length) return;
+        btnRunImg.disabled = true;
+        try {
+          const pdfDoc = await PDFLib.PDFDocument.create();
+          const mode = document.getElementById("imgPageSize").value;
+          for (const it of imgItems) {
+            let embedded = it.file.type === "image/jpeg"
+              ? await pdfDoc.embedJpg(await it.file.arrayBuffer())
+              : await pdfDoc.embedPng((await imageToPngBytes(it.file)).bytes);
+            let page;
+            if (mode === "a4") {
+              const A4W = 595.28, A4H = 841.89, margin = 24;
+              page = pdfDoc.addPage([A4W, A4H]);
+              const scale = Math.min((A4W - margin * 2) / embedded.width, (A4H - margin * 2) / embedded.height, 1);
+              const w = embedded.width * scale, h = embedded.height * scale;
+              page.drawImage(embedded, { x: (A4W - w) / 2, y: (A4H - h) / 2, width: w, height: h });
+            } else {
+              page = pdfDoc.addPage([embedded.width, embedded.height]);
+              page.drawImage(embedded, { x: 0, y: 0, width: embedded.width, height: embedded.height });
+            }
+            if (it.rotation !== 0) page.setRotation(PDFLib.degrees(it.rotation));
+          }
+          const outName = ensurePdfExt(document.getElementById("imgOutName").value, "imagens_convertidas.pdf");
+          triggerBrowserDownload(new Blob([await pdfDoc.save()], { type: "application/pdf" }), outName);
+          showToast("Arquivo pronto: " + outName);
+        } catch (err) { showToast("Erro ao gerar PDF: " + err.message, 5000); }
+        finally { btnRunImg.disabled = false; }
+      });
+    })();
+
+    // =========================================================
+    // ABA 4: EDITOR DE PDF (SUB-MODOS: PAGINAS / JUNTAR / SEPARAR EM BLOCOS)
+    // =========================================================
+    (function setupEditorSubModes() {
+      const btns = document.querySelectorAll("[data-edmode]");
+      const pagesView = document.getElementById("editorPagesView");
+      const mergeView = document.getElementById("editorMergeView");
+      const splitView = document.getElementById("editorSplitView");
+      const titleEl = document.getElementById("editorMainTitle");
+      const subEl = document.getElementById("editorMainSub");
+
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const mode = btn.dataset.edmode;
+          btns.forEach(b => b.classList.toggle("active", b === btn));
+          pagesView.style.display = mode === "pages" ? "block" : "none";
+          mergeView.style.display = mode === "merge" ? "block" : "none";
+          splitView.style.display = mode === "split" ? "block" : "none";
+          if (mode === "merge") {
+            titleEl.textContent = "Juntar PDFs";
+            subEl.textContent = "Cada PDF aparece como um bloco único (sem abrir as páginas). Arraste para definir a ordem e junte em um só arquivo.";
+          } else if (mode === "split") {
+            titleEl.textContent = "Separar PDF / Word em Blocos";
+            subEl.textContent = "Defina os blocos de páginas (ex.: 1–5, 6–10, 11–15, 16–20) para gerar vários PDFs de um único arquivo, travando ao chegar no limite de páginas.";
+          } else {
+            titleEl.textContent = "Editor de Páginas de PDF";
+            subEl.textContent = "Visualize cada página, arraste para reordenar, gire, acrescente páginas em branco ou de outros arquivos, duplique, remova e salve.";
+          }
+        });
+      });
+    })();
+
+    // MODO 1: EDITOR DE PAGINAS
+    (function setupPageEditor() {
+      const editorSources = [], editorPages = [];
+      const editorGrid = document.getElementById("editorGrid");
+      const editorEmpty = document.getElementById("editorEmpty");
+      const editorCount = document.getElementById("editorCount");
+      const editorReorderHint = document.getElementById("editorReorderHint");
+      const btnSaveEditor = document.getElementById("btnSaveEditor");
+      let sourceSeq = 1, pendingInsertAfterIdx = null;
+      const bindCardDrag = createGridDragController(editorGrid, () => editorPages, renderEditorGrid);
+
+      function createBlankPageEntry() {
+        return { sourceId: null, pageIndex: 0, sourceName: "Página em branco (A4)", rotation: 0, thumbDataUrl: "", isBlank: true };
+      }
+
+      function renderEditorGrid() {
+        editorGrid.innerHTML = "";
+        editorEmpty.style.display = editorPages.length ? "none" : "block";
+        editorReorderHint.classList.toggle("show", editorPages.length > 0);
+        editorCount.textContent = `${editorPages.length} página(s)`;
+        btnSaveEditor.disabled = editorPages.length === 0;
+        editorPages.forEach((pg, idx) => {
+          const card = document.createElement("div");
+          card.className = "page-card";
+          const thumbHtml = pg.isBlank
+            ? `<div class="blank-thumb" style="transform: rotate(${pg.rotation}deg);"><span>Página em branco</span><small>A4</small></div>`
+            : (pg.thumbDataUrl ? `<img src="${pg.thumbDataUrl}" draggable="false" style="transform: rotate(${pg.rotation}deg);" />` : `<span style="color:#64748b;font-size:12px;">Página ${pg.pageIndex + 1}</span>`);
+          card.innerHTML = `
+            <div class="page-thumb-wrap">${thumbHtml}</div>
+            <div class="page-label"><span class="page-label-left"><span class="drag-handle">&#8942;&#8942;</span> Página ${idx + 1}</span><span>${pg.rotation}°</span></div>
+            <div class="page-source" title="${escapeHtml(pg.sourceName)}">${escapeHtml(pg.sourceName)}</div>
+            <div class="page-actions">
+              <button class="icon-btn" data-act="left">&larr;</button>
+              <button class="icon-btn" data-act="rotL">&#8634;</button>
+              <button class="icon-btn" data-act="rotR">&#8635;</button>
+              <button class="icon-btn" data-act="right">&rarr;</button>
+              <button class="icon-btn del" data-act="del">&times;</button>
+            </div>
+            <div class="page-actions-sub">
+              <button class="icon-btn sub" data-act="insertAfter">+ Inserir após</button>
+              <button class="icon-btn sub" data-act="blankAfter">+ Branca</button>
+              <button class="icon-btn sub" data-act="dup">Duplicar</button>
+            </div>
+          `;
+          bindCardDrag(card, idx);
+          card.querySelectorAll("[data-act]").forEach(b => b.addEventListener("click", () => {
+            const act = b.dataset.act;
+            if (act === "rotR") pg.rotation = (pg.rotation + 90) % 360;
+            if (act === "rotL") pg.rotation = (pg.rotation + 270) % 360;
+            if (act === "left" && idx > 0) [editorPages[idx - 1], editorPages[idx]] = [editorPages[idx], editorPages[idx - 1]];
+            if (act === "right" && idx < editorPages.length - 1) [editorPages[idx + 1], editorPages[idx]] = [editorPages[idx], editorPages[idx + 1]];
+            if (act === "del") editorPages.splice(idx, 1);
+            if (act === "blankAfter") { editorPages.splice(idx + 1, 0, createBlankPageEntry()); showToast(`Página em branco inserida após a página ${idx + 1}.`); }
+            if (act === "dup") { editorPages.splice(idx + 1, 0, { ...pg }); showToast(`Página ${idx + 1} duplicada.`); }
+            if (act === "insertAfter") { pendingInsertAfterIdx = idx; document.getElementById("inEditorPdf").click(); return; }
+            renderEditorGrid();
+          }));
+          editorGrid.appendChild(card);
+        });
+      }
+
+      async function addFilesToEditor(files, insertAfterIdx = null) {
+        if (!window.PDFLib) { showToast("Biblioteca pdf-lib não carregada."); return; }
+        const newPages = [];
+        for (const file of files) {
+          const sid = sourceSeq++;
+          if (file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf")) {
+            try {
+              const bytes = new Uint8Array(await file.arrayBuffer());
+              const bytesForPdfLib = bytes.slice();
+              const pdfDoc = await PDFLib.PDFDocument.load(bytesForPdfLib, { ignoreEncryption: true });
+              const numPages = pdfDoc.getPageCount();
+              editorSources.push({ id: sid, type: "pdf", name: file.name, bytes: bytesForPdfLib });
+              if (!editorPages.length && !newPages.length) document.getElementById("editorOutName").value = file.name.replace(/\.pdf$/i, "") + "_editado.pdf";
+              let pdfjsDoc = null;
+              if (window.pdfjsLib) { try { pdfjsDoc = await pdfjsLib.getDocument({ data: bytes.slice() }).promise; } catch {} }
+              for (let i = 0; i < numPages; i++) {
+                let thumb = "";
+                if (pdfjsDoc) {
+                  try {
+                    const page = await pdfjsDoc.getPage(i + 1);
+                    const viewport = page.getViewport({ scale: 0.45 });
+                    const canvas = document.createElement("canvas");
+                    canvas.width = viewport.width; canvas.height = viewport.height;
+                    await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+                    thumb = canvas.toDataURL("image/jpeg", 0.8);
+                  } catch {}
+                }
+                newPages.push({ sourceId: sid, pageIndex: i, sourceName: `${file.name} (pág. ${i + 1})`, rotation: 0, thumbDataUrl: thumb, isBlank: false });
+              }
+            } catch (err) { showToast(`Erro ao abrir "${file.name}": ${err.message}`, 4500); }
+          } else if (file.type.startsWith("image/")) {
+            const url = URL.createObjectURL(file);
+            editorSources.push({ id: sid, type: "img", name: file.name, file, objectUrl: url });
+            newPages.push({ sourceId: sid, pageIndex: 0, sourceName: file.name, rotation: 0, thumbDataUrl: url, isBlank: false });
+          }
+        }
+        if (newPages.length) {
+          if (insertAfterIdx !== null && insertAfterIdx >= 0 && insertAfterIdx < editorPages.length) {
+            editorPages.splice(insertAfterIdx + 1, 0, ...newPages);
+            showToast(`${newPages.length} página(s) inserida(s) após a página ${insertAfterIdx + 1}.`);
+          } else editorPages.push(...newPages);
+        }
+        renderEditorGrid();
+      }
+
+      const dzEditorEl = document.getElementById("dzEditor");
+      dzEditorEl.addEventListener("click", () => { pendingInsertAfterIdx = null; }, true);
+      dzEditorEl.addEventListener("drop", () => { pendingInsertAfterIdx = null; }, true);
+      wireDropzone(dzEditorEl, document.getElementById("inEditorPdf"), files => { const t = pendingInsertAfterIdx; pendingInsertAfterIdx = null; addFilesToEditor(files, t); });
+      document.getElementById("btnEditorAdd").addEventListener("click", () => { pendingInsertAfterIdx = null; document.getElementById("inEditorPdf").click(); });
+      document.getElementById("btnEditorAddBlank").addEventListener("click", () => { editorPages.push(createBlankPageEntry()); renderEditorGrid(); showToast("Página em branco adicionada."); });
+      document.getElementById("btnEditorRotAllR").addEventListener("click", () => { editorPages.forEach(p => p.rotation = (p.rotation + 90) % 360); renderEditorGrid(); });
+      document.getElementById("btnEditorRotAllL").addEventListener("click", () => { editorPages.forEach(p => p.rotation = (p.rotation + 270) % 360); renderEditorGrid(); });
+      document.getElementById("btnClearEditor").addEventListener("click", () => {
+        editorSources.forEach(s => { if (s.objectUrl) URL.revokeObjectURL(s.objectUrl); });
+        editorSources.length = 0; editorPages.length = 0; pendingInsertAfterIdx = null; renderEditorGrid();
+      });
+
+      btnSaveEditor.addEventListener("click", async () => {
+        if (!window.PDFLib || !editorPages.length) return;
+        btnSaveEditor.disabled = true;
+        try {
+          const outDoc = await PDFLib.PDFDocument.create();
+          const loadedPdfs = new Map();
+          for (const pg of editorPages) {
+            if (pg.isBlank) {
+              const page = outDoc.addPage([595.28, 841.89]);
+              if (pg.rotation) page.setRotation(PDFLib.degrees(pg.rotation));
+              continue;
+            }
+            const src = editorSources.find(s => s.id === pg.sourceId);
+            if (!src) continue;
+            if (src.type === "pdf") {
+              if (!loadedPdfs.has(src.id)) loadedPdfs.set(src.id, await PDFLib.PDFDocument.load(src.bytes, { ignoreEncryption: true }));
+              const [copied] = await outDoc.copyPages(loadedPdfs.get(src.id), [pg.pageIndex]);
+              if (pg.rotation) copied.setRotation(PDFLib.degrees(((copied.getRotation().angle || 0) + pg.rotation) % 360));
+              outDoc.addPage(copied);
+            } else if (src.type === "img") {
+              const embedded = src.file.type === "image/jpeg"
+                ? await outDoc.embedJpg(await src.file.arrayBuffer())
+                : await outDoc.embedPng((await imageToPngBytes(src.file)).bytes);
+              const A4W = 595.28, A4H = 841.89, margin = 24;
+              const page = outDoc.addPage([A4W, A4H]);
+              const scale = Math.min((A4W - margin * 2) / embedded.width, (A4H - margin * 2) / embedded.height, 1);
+              const w = embedded.width * scale, h = embedded.height * scale;
+              page.drawImage(embedded, { x: (A4W - w) / 2, y: (A4H - h) / 2, width: w, height: h });
+              if (pg.rotation) page.setRotation(PDFLib.degrees(pg.rotation));
+            }
+          }
+          const outName = ensurePdfExt(document.getElementById("editorOutName").value, "documento_editado.pdf");
+          triggerBrowserDownload(new Blob([await outDoc.save()], { type: "application/pdf" }), outName);
+          showToast("Arquivo pronto: " + outName);
+        } catch (err) { showToast("Erro ao salvar PDF: " + err.message, 5000); }
+        finally { btnSaveEditor.disabled = false; }
+      });
+    })();
+
+    // MODO 2: JUNTAR PDFS
+    (function setupMergePdfs() {
+      const mergeItems = [];
+      const listEl = document.getElementById("mergeList");
+      const countEl = document.getElementById("mergeCount");
+      const hintEl = document.getElementById("mergeReorderHint");
+      const outNameEl = document.getElementById("mergeOutName");
+      const runBtn = document.getElementById("btnRunMerge");
+      let draggedIdx = null;
+
+      function clearRowIndicators() { listEl.querySelectorAll(".file-row").forEach(r => r.classList.remove("dragging", "drag-over-top", "drag-over-bottom")); }
+
+      function renderMergeList() {
+        const totalPages = mergeItems.reduce((sum, it) => sum + it.pageCount, 0);
+        countEl.textContent = mergeItems.length ? `${mergeItems.length} PDF(s) · ${totalPages} página(s)` : "0 arquivo(s)";
+        runBtn.disabled = mergeItems.length < 2;
+        hintEl.classList.toggle("show", mergeItems.length > 1);
+        if (!mergeItems.length) {
+          listEl.innerHTML = '<div class="empty-state">Adicione os arquivos PDF acima — eles aparecerão como arquivos individuais prontos para juntar.</div>';
+          return;
+        }
+        listEl.innerHTML = "";
+        mergeItems.forEach((it, idx) => {
+          const row = document.createElement("div");
+          row.className = "file-row draggable-row"; row.draggable = true;
+          row.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+              <span class="drag-handle">&#8942;&#8942;</span>
+              <span class="merge-order-badge">${idx + 1}</span>
+              <span class="pdf-pill-icon">PDF</span>
+              <div class="file-info">
+                <span class="file-name" title="${escapeHtml(it.file.name)}">${escapeHtml(it.file.name)}</span>
+                <span class="file-meta">${it.pageCount} página(s) · ${(it.file.size / 1024).toFixed(1)} KB</span>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button class="btn btn-sm" data-mact="up" ${idx === 0 ? "disabled" : ""}>&uarr;</button>
+              <button class="btn btn-sm" data-mact="down" ${idx === mergeItems.length - 1 ? "disabled" : ""}>&darr;</button>
+              <button class="btn btn-sm btn-danger" data-mact="rm">&times;</button>
+            </div>
+          `;
+          row.addEventListener("dragstart", e => {
+            if (e.target && e.target.closest("input, button")) { e.preventDefault(); return; }
+            draggedIdx = idx; e.dataTransfer.effectAllowed = "move";
+            try { e.dataTransfer.setData("text/plain", String(idx)); } catch {}
+            requestAnimationFrame(() => row.classList.add("dragging"));
+          });
+          row.addEventListener("dragend", () => { draggedIdx = null; clearRowIndicators(); });
+          row.addEventListener("dragover", e => {
+            if (draggedIdx === null || draggedIdx === idx) return;
+            e.preventDefault(); e.dataTransfer.dropEffect = "move";
+            const rect = row.getBoundingClientRect();
+            const isAfter = (e.clientY - rect.top) > rect.height / 2;
+            listEl.querySelectorAll(".file-row").forEach(r => { if (r !== row) r.classList.remove("drag-over-top", "drag-over-bottom"); });
+            row.classList.toggle("drag-over-top", !isAfter); row.classList.toggle("drag-over-bottom", isAfter);
+          });
+          row.addEventListener("dragleave", e => { if (!row.contains(e.relatedTarget)) row.classList.remove("drag-over-top", "drag-over-bottom"); });
+          row.addEventListener("drop", e => {
+            if (draggedIdx === null || draggedIdx === idx) return;
+            e.preventDefault(); e.stopPropagation();
+            const rect = row.getBoundingClientRect();
+            let insertAt = ((e.clientY - rect.top) > rect.height / 2) ? idx + 1 : idx;
+            const [moved] = mergeItems.splice(draggedIdx, 1);
+            if (draggedIdx < insertAt) insertAt--;
+            mergeItems.splice(insertAt, 0, moved);
+            draggedIdx = null; clearRowIndicators(); renderMergeList();
+          });
+          row.querySelectorAll("[data-mact]").forEach(b => b.addEventListener("click", () => {
+            const act = b.dataset.mact;
+            if (act === "up" && idx > 0) [mergeItems[idx - 1], mergeItems[idx]] = [mergeItems[idx], mergeItems[idx - 1]];
+            if (act === "down" && idx < mergeItems.length - 1) [mergeItems[idx + 1], mergeItems[idx]] = [mergeItems[idx], mergeItems[idx + 1]];
+            if (act === "rm") mergeItems.splice(idx, 1);
+            renderMergeList();
+          }));
+          listEl.appendChild(row);
+        });
+      }
+
+      async function addMergeFiles(files) {
+        if (!window.PDFLib) { showToast("Biblioteca pdf-lib não carregada."); return; }
+        let added = 0;
+        for (const file of files) {
+          if (!(file.type === "application/pdf" || file.name.toLowerCase().endsWith(".pdf"))) continue;
+          try {
+            const bytes = new Uint8Array(await file.arrayBuffer());
+            const pageCount = (await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true })).getPageCount();
+            if (!mergeItems.length && outNameEl.value.trim() === "pdfs_juntos.pdf") outNameEl.value = file.name.replace(/\.pdf$/i, "") + "_junto.pdf";
+            mergeItems.push({ file, bytes, pageCount }); added++;
+          } catch (err) { showToast(`Erro ao abrir "${file.name}": ${err.message}`, 4500); }
+        }
+        if (added) { setProgress("merge", { show: false }); renderMergeList(); }
+      }
+
+      wireDropzone(document.getElementById("dzMerge"), document.getElementById("inMerge"), addMergeFiles);
+      document.getElementById("btnMergeAdd").addEventListener("click", () => document.getElementById("inMerge").click());
+      document.getElementById("btnClearMerge").addEventListener("click", () => {
+        mergeItems.length = 0; outNameEl.value = "pdfs_juntos.pdf"; setProgress("merge", { show: false }); renderMergeList();
+      });
+
+      runBtn.addEventListener("click", async () => {
+        if (!window.PDFLib || mergeItems.length < 2) return;
+        runBtn.disabled = true;
+        try {
+          const outDoc = await PDFLib.PDFDocument.create();
+          const total = mergeItems.length; let totalCopied = 0;
+          for (let i = 0; i < total; i++) {
+            const item = mergeItems[i];
+            setProgress("merge", { show: true, text: `Juntando ${i + 1} de ${total}: ${item.file.name}`, pct: Math.round((i / total) * 90), indeterminate: false, done: false });
+            await nextFrame();
+            const srcDoc = await PDFLib.PDFDocument.load(item.bytes, { ignoreEncryption: true });
+            const copied = await outDoc.copyPages(srcDoc, srcDoc.getPageIndices());
+            copied.forEach(p => outDoc.addPage(p)); totalCopied += copied.length;
+          }
+          const outName = ensurePdfExt(outNameEl.value, "pdfs_juntos.pdf");
+          triggerBrowserDownload(new Blob([await outDoc.save()], { type: "application/pdf" }), outName);
+          showToast(`PDF unido pronto: ${outName} (${totalCopied} págs.)`);
+          setProgress("merge", { show: true, text: `Concluído: ${total} PDF(s) unidos (${totalCopied} páginas)`, pct: 100, indeterminate: false, done: true });
+        } catch (err) { setProgress("merge", { show: false }); showToast("Erro ao juntar PDFs: " + err.message, 5000); }
+        finally { runBtn.disabled = mergeItems.length < 2; }
+      });
+    })();
+
+    // MODO 3: SEPARAR EM BLOCOS (PDF OU WORD/EXCEL, TRAVA NO LIMITE DE PAGINAS)
+    (function setupSplitPdf() {
+      let splitDocInfo = null, splitBlocks = [];
+      const dzSplit = document.getElementById("dzSplit");
+      const inSplit = document.getElementById("inSplit");
+      const bannerEl = document.getElementById("splitFileBanner");
+      const bannerIconEl = document.getElementById("splitBannerIcon");
+      const fileNameEl = document.getElementById("splitFileName");
+      const fileMetaEl = document.getElementById("splitFileMeta");
+      const limitBadgeEl = document.getElementById("splitLimitBadge");
+      const workAreaEl = document.getElementById("splitWorkArea");
+      const blocksListEl = document.getElementById("splitBlocksList");
+      const everyNEl = document.getElementById("splitEveryN");
+      const outModeEl = document.getElementById("splitOutputMode");
+      const addBlockBtn = document.getElementById("btnSplitAddBlock");
+      const fillRestBtn = document.getElementById("btnSplitFillRest");
+      const runBtn = document.getElementById("btnRunSplit");
+
+      function defaultBlockName(baseName, from, to) { return `${baseName}_p${from}-${to}.pdf`; }
+
+      function hasReachedPageLimit() {
+        if (!splitDocInfo || !splitBlocks.length) return false;
+        const max = splitDocInfo.pageCount;
+        const lastTo = parseInt(splitBlocks[splitBlocks.length - 1].to, 10);
+        const highestTo = splitBlocks.reduce((m, b) => Math.max(m, parseInt(b.to, 10) || 0), 0);
+        return (Number.isInteger(lastTo) && lastTo >= max) || highestTo >= max;
+      }
+
+      function syncAddButtonsState() {
+        const limitReached = hasReachedPageLimit();
+        addBlockBtn.disabled = !splitDocInfo || limitReached;
+        fillRestBtn.disabled = !splitDocInfo || limitReached;
+        limitBadgeEl.classList.toggle("show", !!splitDocInfo && limitReached);
+        const tip = limitReached ? `Limite atingido: total de ${splitDocInfo.pageCount} página(s).` : "";
+        addBlockBtn.title = tip; fillRestBtn.title = tip;
+      }
+
+      function renderSplitBlocks() {
+        if (!splitDocInfo) {
+          dzSplit.style.display = "block"; bannerEl.classList.remove("show");
+          workAreaEl.style.display = "none"; syncAddButtonsState(); return;
+        }
+        dzSplit.style.display = "none"; bannerEl.classList.add("show"); workAreaEl.style.display = "block";
+        const lower = splitDocInfo.file.name.toLowerCase();
+        if (lower.endsWith(".xlsx") || lower.endsWith(".csv")) {
+          bannerIconEl.textContent = lower.endsWith(".csv") ? "CSV" : "XLSX";
+          bannerIconEl.className = "excel-pill-icon";
+        } else if (splitDocInfo.isWord) {
+          bannerIconEl.textContent = "DOCX";
+          bannerIconEl.className = "word-pill-icon";
+        } else {
+          bannerIconEl.textContent = "PDF";
+          bannerIconEl.className = "pdf-pill-icon";
+        }
+        fileNameEl.textContent = splitDocInfo.file.name; fileNameEl.title = splitDocInfo.file.name;
+        fileMetaEl.textContent = `${splitDocInfo.pageCount} página(s) no total · ${(splitDocInfo.file.size / 1024).toFixed(1)} KB`;
+
+        runBtn.disabled = !splitBlocks.length;
+        runBtn.textContent = splitBlocks.length ? `Gerar ${splitBlocks.length} PDF${splitBlocks.length > 1 ? "s" : ""}` : "Gerar PDFs Separados";
+        syncAddButtonsState();
+
+        if (!splitBlocks.length) {
+          blocksListEl.innerHTML = '<div class="empty-state">Clique em "+ Adicionar bloco" para definir os intervalos de páginas.</div>';
+          return;
+        }
+
+        blocksListEl.innerHTML = "";
+        splitBlocks.forEach((blk, idx) => {
+          const row = document.createElement("div");
+          row.className = "split-row";
+          const suggestedName = blk.customName || defaultBlockName(splitDocInfo.baseName, blk.from, blk.to);
+          const count = (Number.isInteger(blk.from) && Number.isInteger(blk.to) && blk.to >= blk.from) ? (blk.to - blk.from + 1) : 0;
+          row.innerHTML = `
+            <div class="split-range-group">
+              <span class="merge-order-badge">Arquivo ${idx + 1}</span>
+              <span style="color:var(--muted);">Da pág.</span>
+              <input type="number" min="1" max="${splitDocInfo.pageCount}" value="${blk.from}" data-sfield="from" />
+              <span style="color:var(--muted);">até</span>
+              <input type="number" min="1" max="${splitDocInfo.pageCount}" value="${blk.to}" data-sfield="to" />
+              <span style="font-size:11.5px;color:var(--muted);" data-scount>(${count} pág.)</span>
+            </div>
+            <div class="split-range-group">
+              <input type="text" class="split-name-input" value="${escapeHtml(suggestedName)}" data-sfield="name" />
+              <button class="btn btn-sm btn-danger" title="Remover bloco" data-srm="${idx}">&times;</button>
+            </div>
+          `;
+          const fromIn = row.querySelector('[data-sfield="from"]');
+          const toIn = row.querySelector('[data-sfield="to"]');
+          const nameIn = row.querySelector('[data-sfield="name"]');
+          const countSpan = row.querySelector("[data-scount]");
+
+          function syncAutoName() {
+            const max = splitDocInfo.pageCount;
+            if (Number.isInteger(blk.to) && blk.to > max) { blk.to = max; toIn.value = String(max); }
+            if (Number.isInteger(blk.from) && blk.from > max) { blk.from = max; fromIn.value = String(max); }
+            const valid = Number.isInteger(blk.from) && Number.isInteger(blk.to) && blk.from >= 1 && blk.to <= max && blk.to >= blk.from;
+            const c = valid ? (blk.to - blk.from + 1) : 0;
+            countSpan.textContent = valid ? `(${c} pág.)` : "(inválido)";
+            if (!blk.userEditedName && valid) {
+              blk.customName = defaultBlockName(splitDocInfo.baseName, blk.from, blk.to);
+              nameIn.value = blk.customName;
+            }
+            syncAddButtonsState();
+          }
+
+          fromIn.addEventListener("input", () => { blk.from = parseInt(fromIn.value, 10); syncAutoName(); });
+          toIn.addEventListener("input", () => { blk.to = parseInt(toIn.value, 10); syncAutoName(); });
+          nameIn.addEventListener("input", () => { blk.customName = nameIn.value; blk.userEditedName = true; });
+          row.querySelector("[data-srm]").addEventListener("click", () => { splitBlocks.splice(idx, 1); renderSplitBlocks(); });
+          blocksListEl.appendChild(row);
+        });
+      }
+
+      function addNextBlock(fillToEnd = false) {
+        if (!splitDocInfo) return;
+        const max = splitDocInfo.pageCount;
+        if (hasReachedPageLimit()) {
+          showToast(`Limite atingido: o documento tem ${max} página(s). Não é possível adicionar mais blocos.`);
+          syncAddButtonsState(); return;
+        }
+        let nextFrom = 1, span = Math.min(5, max);
+        if (splitBlocks.length) {
+          const last = splitBlocks[splitBlocks.length - 1];
+          const lastFrom = parseInt(last.from, 10) || 1;
+          const lastTo = parseInt(last.to, 10) || 1;
+          nextFrom = Math.min(max, lastTo + 1);
+          if (lastTo >= lastFrom) span = Math.max(1, lastTo - lastFrom + 1);
+        }
+        const nextTo = fillToEnd ? max : Math.min(max, nextFrom + span - 1);
+        splitBlocks.push({ from: nextFrom, to: nextTo, customName: defaultBlockName(splitDocInfo.baseName, nextFrom, nextTo), userEditedName: false });
+        renderSplitBlocks();
+      }
+
+      async function loadSplitBytes(fileName, fileSize, bytes, isWord = false) {
+        const pdfDoc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+        const pageCount = pdfDoc.getPageCount();
+        const baseName = fileName.replace(/\.[^.]+$/, "");
+        splitDocInfo = { file: { name: fileName, size: fileSize }, bytes, pageCount, baseName, isWord };
+        splitBlocks = []; setProgress("split", { show: false });
+        const firstEnd = pageCount > 1 ? Math.min(50, Math.max(1, Math.floor(pageCount / 2))) : 1;
+        splitBlocks.push({ from: 1, to: firstEnd, customName: defaultBlockName(baseName, 1, firstEnd), userEditedName: false });
+        renderSplitBlocks();
+      }
+
+      window.openSplitWithPdfBytes = async function ({ fileName, fileSize, bytes, isWord }) {
+        const edTabBtn = document.querySelector('.tab-btn[data-tab="editor"]');
+        if (edTabBtn) edTabBtn.click();
+        const splitModeBtn = document.querySelector('[data-edmode="split"]');
+        if (splitModeBtn) splitModeBtn.click();
+        await loadSplitBytes(fileName, fileSize, bytes, !!isWord);
+        showToast(`"${fileName}" carregado com ${splitDocInfo.pageCount} página(s). Defina os blocos abaixo.`, 4200);
+      };
+
+      async function loadSplitFile(files) {
+        if (!window.PDFLib) { showToast("Biblioteca pdf-lib não carregada."); return; }
+        const file = files[0]; if (!file) return;
+        const lower = file.name.toLowerCase();
+        try {
+          if (file.type === "application/pdf" || lower.endsWith(".pdf")) {
+            await loadSplitBytes(file.name, file.size, new Uint8Array(await file.arrayBuffer()), false);
+          } else {
+            workAreaEl.style.display = "block";
+            blocksListEl.innerHTML = '<div class="empty-state">Lendo arquivo e preparando páginas...</div>';
+            setProgress("split", { show: true, text: `Processando ${file.name}...`, pct: 40, indeterminate: true, done: false });
+            await nextFrame();
+            const pdfBytes = await convertWordFileToPdfBytes(file);
+            await loadSplitBytes(file.name, pdfBytes.byteLength, pdfBytes, true);
+          }
+        } catch (err) {
+          setProgress("split", { show: false });
+          if (!splitDocInfo) workAreaEl.style.display = "none";
+          showToast(err.message, 5000);
+        }
+      }
+
+      wireDropzone(dzSplit, inSplit, loadSplitFile);
+      document.getElementById("btnSplitChange").addEventListener("click", () => inSplit.click());
+      document.getElementById("btnSplitClear").addEventListener("click", () => {
+        splitDocInfo = null; splitBlocks = []; setProgress("split", { show: false }); renderSplitBlocks();
+      });
+      addBlockBtn.addEventListener("click", () => addNextBlock(false));
+      fillRestBtn.addEventListener("click", () => addNextBlock(true));
+      document.getElementById("btnSplitAutoChunk").addEventListener("click", () => {
+        if (!splitDocInfo) return;
+        const step = parseInt(everyNEl.value, 10);
+        if (!step || step < 1) { showToast("Informe um número válido de páginas por bloco."); return; }
+        splitBlocks = [];
+        for (let start = 1; start <= splitDocInfo.pageCount; start += step) {
+          const end = Math.min(splitDocInfo.pageCount, start + step - 1);
+          splitBlocks.push({ from: start, to: end, customName: defaultBlockName(splitDocInfo.baseName, start, end), userEditedName: false });
+        }
+        setProgress("split", { show: false }); renderSplitBlocks();
+        showToast(`${splitBlocks.length} bloco(s) gerado(s) até a página ${splitDocInfo.pageCount}.`);
+      });
+
+      runBtn.addEventListener("click", async () => {
+        if (!window.PDFLib || !splitDocInfo || !splitBlocks.length) return;
+        const max = splitDocInfo.pageCount;
+        for (let i = 0; i < splitBlocks.length; i++) {
+          const b = splitBlocks[i];
+          if (!Number.isInteger(b.from) || !Number.isInteger(b.to) || b.from < 1 || b.to > max || b.from > b.to) {
+            showToast(`Intervalo inválido no Arquivo ${i + 1}: use páginas entre 1 e ${max} (início ≤ fim).`, 5000);
+            return;
+          }
+        }
+        runBtn.disabled = true;
+        try {
+          const srcDoc = await PDFLib.PDFDocument.load(splitDocInfo.bytes, { ignoreEncryption: true });
+          const total = splitBlocks.length, useZip = outModeEl.value === "zip";
+          const zipEntries = [], usedNames = new Set();
+
+          for (let i = 0; i < total; i++) {
+            const b = splitBlocks[i];
+            let outName = ensurePdfExt(b.customName, defaultBlockName(splitDocInfo.baseName, b.from, b.to));
+            if (usedNames.has(outName.toLowerCase())) {
+              const stem = outName.replace(/\.pdf$/i, "");
+              let n = 2; while (usedNames.has(`${stem}_${n}.pdf`.toLowerCase())) n++;
+              outName = `${stem}_${n}.pdf`;
+            }
+            usedNames.add(outName.toLowerCase());
+            setProgress("split", { show: true, text: `Gerando arquivo ${i + 1} de ${total}: ${outName}`, pct: Math.round((i / total) * 95), indeterminate: false, done: false });
+            await nextFrame();
+            const outDoc = await PDFLib.PDFDocument.create();
+            const indices = []; for (let p = b.from - 1; p <= b.to - 1; p++) indices.push(p);
+            const copied = await outDoc.copyPages(srcDoc, indices);
+            copied.forEach(pg => outDoc.addPage(pg));
+            const pdfBytes = await outDoc.save();
+            if (useZip) zipEntries.push({ name: outName, data: pdfBytes });
+            else {
+              triggerBrowserDownload(new Blob([pdfBytes], { type: "application/pdf" }), outName);
+              if (i < total - 1) await new Promise(r => setTimeout(r, 240));
+            }
+          }
+          if (useZip) {
+            const zipName = `${splitDocInfo.baseName}_separado.zip`;
+            triggerBrowserDownload(createZipBlob(zipEntries, "application/zip"), zipName);
+            showToast(`ZIP gerado com ${total} PDF(s): ${zipName}`);
+          } else showToast(`Concluído: ${total} arquivo(s) PDF gerado(s).`);
+          setProgress("split", { show: true, text: `Concluído: ${total} arquivo(s) PDF gerado(s)`, pct: 100, indeterminate: false, done: true });
+        } catch (err) { setProgress("split", { show: false }); showToast("Erro ao separar: " + err.message, 5000); }
+        finally { runBtn.disabled = !splitBlocks.length; }
+      });
+    })();
+  </script>
+
+  <script>
+    // SPA: roteamento por hash, sem recarga e sem perda dos arquivos em memoria.
+    // Mantem todos os controladores e algoritmos originais.
+    (() => {
+      const routes = new Set(['word2pdf','pdf2word','img2pdf','editor']);
+      const modes = new Set(['pages','merge','split']);
+      const tabs = [...document.querySelectorAll('.tab-btn[data-tab]')];
+      const modesBtns = [...document.querySelectorAll('.sub-mode-btn[data-edmode]')];
+      let applying = false;
+      const current = () => {
+        const [tab, mode] = location.hash.slice(1).split('/');
+        return {tab: routes.has(tab) ? tab : 'word2pdf', mode: modes.has(mode) ? mode : 'pages'};
+      };
+      function applyRoute() {
+        const {tab,mode} = current();
+        applying = true;
+        try {
+          const tabBtn = tabs.find(b => b.dataset.tab === tab);
+          if (tabBtn && !tabBtn.classList.contains('active')) tabBtn.click();
+          if (tab === 'editor') {
+            const modeBtn = modesBtns.find(b => b.dataset.edmode === mode);
+            if (modeBtn && !modeBtn.classList.contains('active')) modeBtn.click();
+          }
+          tabs.forEach(b => { b.setAttribute('aria-current', b.dataset.tab === tab ? 'page' : 'false'); });
+          modesBtns.forEach(b => b.setAttribute('aria-selected', String(b.dataset.edmode === mode && tab === 'editor')));
+          document.title = (tab === 'editor' ? {pages:'Editar páginas',merge:'Juntar PDFs',split:'Separar em blocos'}[mode] : {
+            word2pdf:'Word / Excel para PDF',pdf2word:'PDF para Word',img2pdf:'Imagem para PDF'
+          }[tab]) + ' | Studio PDF';
+        } finally { applying = false; }
+      }
+      tabs.forEach(b => b.addEventListener('click', () => {
+        if (applying) return;
+        const tab = b.dataset.tab;
+        const mode = modesBtns.find(m => m.classList.contains('active'))?.dataset.edmode || 'pages';
+        const route = '#' + tab + (tab === 'editor' ? '/' + mode : '');
+        if (location.hash !== route) location.hash = route;
+        else applyRoute();
+      }));
+      modesBtns.forEach(b => b.addEventListener('click', () => {
+        if (applying) return;
+        const route = '#editor/' + b.dataset.edmode;
+        if (location.hash !== route) location.hash = route;
+        else applyRoute();
+      }));
+      window.addEventListener('hashchange', applyRoute);
+      applyRoute();
+    })();
+  </script>
+</body>
+</html>

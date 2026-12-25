@@ -10,6 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@tcgdex/sdk@2/dist/tcgdex.browser.global.min.js"></script><script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 tailwind.config={theme:{extend:{colors:{action:'#147d3f',ink:'#1d1d1f',canvas:'#ffffff',parchment:'#f5f5f7',muted:'#6e6e73',line:'#e0e0e0',ok:'#147d3f',danger:'#b42318',warning:'#9a6700',poke:'#147d3f'},fontFamily:{sans:['Inter','system-ui','-apple-system','BlinkMacSystemFont','Segoe UI','sans-serif']},boxShadow:{soft:'0 14px 40px rgba(0,0,0,.08)'}}}}
 </script>
@@ -161,8 +162,8 @@ nav button{min-height:64px}
     #expansionsView #resultsSection .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-4>div:nth-child(4) *{color:#fff!important}
     #expansionsView #statTotalDex, #expansionsView #statCapturedDex, #expansionsView #statMissingNoSet{color:var(--ink)!important;font-weight:600!important}#expansionsView .text-emerald-400, #expansionsView .text-emerald-300\/80{color:var(--action)!important}
     #expansionsView #resultsSection>div.bg-slate-900{padding:24px!important}#expansionsView #resultsSection>div.bg-slate-900>div:first-child{border-color:var(--line)!important}
-    #expansionsView #btnCopyMissing, #expansionsView #btnExportCSV, #expansionsView #btnPrevPage, #expansionsView #btnNextPage, #expansionsView #btnSelectAllGenerations, #expansionsView #btnClearGenerations{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;min-height:40px}
-    #expansionsView #btnCopyMissing i, #expansionsView #btnExportCSV i{color:var(--action)!important}
+    #expansionsView #btnCopyMissing, #expansionsView #btnExportCSV, #expansionsView #btnGenerateReport, #expansionsView #btnPrevPage, #expansionsView #btnNextPage, #expansionsView #btnSelectAllGenerations, #expansionsView #btnClearGenerations{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:999px!important;min-height:40px}
+    #expansionsView #btnCopyMissing i, #expansionsView #btnExportCSV i, #expansionsView #btnGenerateReport i{color:var(--action)!important}
     #expansionsView #filterPillsContainer{background:var(--parchment)!important;border-color:var(--line)!important;border-radius:999px!important;padding:4px!important}
     #expansionsView .tab-btn{color:var(--muted)!important;border-radius:999px!important}#expansionsView .tab-btn.bg-amber-500\/20{background:var(--action)!important;color:#fff!important;border-color:var(--action)!important;box-shadow:none!important}
     #expansionsView #generationFilterArea{background:var(--parchment)!important;border-color:var(--line)!important;border-radius:18px!important}
@@ -183,7 +184,7 @@ nav button{min-height:64px}
     #expansionsView #setlistFooter{background:var(--parchment)!important;border-color:var(--line)!important;color:var(--muted)!important}
     #expansionsView #newExpansionModal{background:rgba(29,29,31,.48)!important}#expansionsView #newExpansionModal>div>div{border-color:var(--line)!important}#expansionsView #btnCloseNewExpansion, #expansionsView #btnCancelNewExpansion{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important;border-radius:999px!important}#expansionsView #btnIncludeNewExpansion{background:var(--action)!important;border-color:var(--action)!important;border-radius:999px!important}
     #expansionsView #toastContainer>div{background:var(--ink)!important;color:#fff!important;border-color:var(--ink)!important;border-radius:999px!important}
-    @media(max-width:700px){#expansionsView .setlist-shell{font-size:16px;overflow-x:hidden}#expansionsView #setlistToolbar>div{height:60px!important;padding-left:12px!important;padding-right:12px!important}#expansionsView #setlistToolbar p{display:none}#expansionsView #setlistToolbar h1{font-size:16px!important}#expansionsView #setlistToolbar .w-10.h-10{width:34px!important;height:34px!important}#expansionsView #setlistToolbar button{width:44px;min-width:44px;padding-left:0!important;padding-right:0!important;justify-content:center;font-size:0!important}#expansionsView #setlistToolbar button i{width:18px!important;height:18px!important}#expansionsView #setlistModuleMain{padding:24px 14px 36px!important}#expansionsView #setlistModuleMain>section.grid>div{padding:18px!important;border-radius:22px!important}#expansionsView #setlistModuleMain textarea{font-size:16px!important;min-height:230px}#expansionsView #setlistModuleMain input, #expansionsView #setlistModuleMain select{font-size:16px!important}#expansionsView #btnAnalyze{width:100%;justify-content:center;padding-left:18px!important;padding-right:18px!important}#expansionsView #resultsSection>div.bg-slate-900{padding:16px!important;border-radius:22px!important}#expansionsView #resultsSection>div.bg-slate-900>div:first-child{align-items:stretch}#expansionsView #resultsSection>div.bg-slate-900>div:first-child>div:last-child{display:grid;grid-template-columns:1fr 1fr;width:100%}#expansionsView #btnCopyMissing, #expansionsView #btnExportCSV{justify-content:center;padding-left:10px!important;padding-right:10px!important}#expansionsView .overflow-x-auto table{min-width:920px}#expansionsView #filterPillsContainer{border-radius:18px!important;width:100%;display:grid;grid-template-columns:1fr 1fr}#expansionsView .tab-btn{justify-content:center}#expansionsView .pulse-opportunity{animation:none!important}#expansionsView #newExpansionModal{padding:12px!important}#expansionsView #newExpansionModal>div{border-radius:22px!important}}
+    @media(max-width:700px){#expansionsView .setlist-shell{font-size:16px;overflow-x:hidden}#expansionsView #setlistToolbar>div{height:60px!important;padding-left:12px!important;padding-right:12px!important}#expansionsView #setlistToolbar p{display:none}#expansionsView #setlistToolbar h1{font-size:16px!important}#expansionsView #setlistToolbar .w-10.h-10{width:34px!important;height:34px!important}#expansionsView #setlistToolbar button{width:44px;min-width:44px;padding-left:0!important;padding-right:0!important;justify-content:center;font-size:0!important}#expansionsView #setlistToolbar button i{width:18px!important;height:18px!important}#expansionsView #setlistModuleMain{padding:24px 14px 36px!important}#expansionsView #setlistModuleMain>section.grid>div{padding:18px!important;border-radius:22px!important}#expansionsView #setlistModuleMain textarea{font-size:16px!important;min-height:230px}#expansionsView #setlistModuleMain input, #expansionsView #setlistModuleMain select{font-size:16px!important}#expansionsView #btnAnalyze{width:100%;justify-content:center;padding-left:18px!important;padding-right:18px!important}#expansionsView #resultsSection>div.bg-slate-900{padding:16px!important;border-radius:22px!important}#expansionsView #resultsSection>div.bg-slate-900>div:first-child{align-items:stretch}#expansionsView #resultsSection>div.bg-slate-900>div:first-child>div:last-child{display:grid;grid-template-columns:1fr 1fr;width:100%}#expansionsView #btnCopyMissing, #expansionsView #btnExportCSV, #expansionsView #btnGenerateReport{justify-content:center;padding-left:10px!important;padding-right:10px!important}#expansionsView #btnGenerateReport{grid-column:1 / -1}#expansionsView .overflow-x-auto table{min-width:920px}#expansionsView #filterPillsContainer{border-radius:18px!important;width:100%;display:grid;grid-template-columns:1fr 1fr}#expansionsView .tab-btn{justify-content:center}#expansionsView .pulse-opportunity{animation:none!important}#expansionsView #newExpansionModal{padding:12px!important}#expansionsView #newExpansionModal>div{border-radius:22px!important}}
     @media(max-width:420px){#expansionsView #resultsSection>div.bg-slate-900>div:first-child>div:last-child{grid-template-columns:1fr}#expansionsView #filterPillsContainer{grid-template-columns:1fr}#expansionsView .text-lg{font-size:1rem!important}}
     @media(prefers-reduced-motion:reduce){#expansionsView *, #expansionsView *::before, #expansionsView *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
   
@@ -423,7 +424,7 @@ window.supabaseDb = db;
 <p class="text-xs text-slate-400">Veja exatamente os Pokémons da sua Pokédex que possuem carta no Setlist</p>
 </div>
 <!-- Actions -->
-<div class="flex items-center gap-2">
+<div class="flex items-center gap-2 flex-wrap">
 <button class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" id="btnCopyMissing">
 <i class="w-3.5 h-3.5 text-amber-400" data-lucide="copy"></i>
               Copiar Oportunidades
@@ -431,6 +432,10 @@ window.supabaseDb = db;
 <button class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition" id="btnExportCSV">
 <i class="w-3.5 h-3.5 text-emerald-400" data-lucide="download"></i>
               Exportar CSV
+            </button>
+<button class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition disabled:opacity-60 disabled:cursor-wait" id="btnGenerateReport" type="button">
+<i class="w-3.5 h-3.5 text-amber-400" data-lucide="file-text"></i>
+              Gerar Relatório
             </button>
 </div>
 </div>
@@ -548,6 +553,7 @@ function save(){
   window.PokedexCloudSync?.schedule('estado-principal');
 }
 window.getMissingPokemonForExpansions=()=>state.pokemon.filter(p=>!p.captured).map(p=>({name:p.name,number:p.number,generation:p.generation,region:p.region,captured:false}));
+window.getCapturedPokemonForExpansions=()=>state.pokemon.filter(p=>p.captured).map(p=>({name:p.name,number:p.number,generation:p.generation,region:p.region,captured:true}));
 window.getCapturedPokemonCount=()=>state.pokemon.filter(p=>p.captured).length;
 window.getTotalPokemonCount=()=>state.pokemon.length;
 function escapeHtml(s=''){return String(s).replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
@@ -794,6 +800,15 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
       return name;
     }
 
+    /** Escapa caracteres especiais para uso seguro em regex e checa palavra inteira. */
+    function escapeRegex(value) {
+      return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+    function containsWholeWord(haystack, needle) {
+      if (!haystack || !needle) return false;
+      return new RegExp(`(?:^|\\s)${escapeRegex(needle)}(?:$|\\s)`).test(haystack);
+    }
+
     /** TSV/CSV parser with support for quoted CSV fields. */
     function parseDelimitedLine(line, delimiter) {
       const cells = []; let cell = ''; let quoted = false;
@@ -955,6 +970,12 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
       const setStartIndex = hasSetlistHeader(setlistRows) ? 1 : 0;
       appState.setlistCards = [];
 
+      const capturedExactNames = new Set(
+        (typeof window.getCapturedPokemonForExpansions === 'function' ? window.getCapturedPokemonForExpansions() : [])
+          .map(p => normalizeName(p.name))
+          .filter(Boolean)
+      );
+
       for (let i = setStartIndex; i < setlistRows.length; i++) {
         const row = setlistRows[i];
         if (!row || row.length === 0) continue;
@@ -972,14 +993,20 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
 
         // Find match in Pokédex Map
         let matchedDex = null;
-        if (appState.pokedexMap.has(normCard)) {
-          matchedDex = appState.pokedexMap.get(normCard);
-        } else {
-          // Fallback token matching
-          for (let [dexKey, dexVal] of appState.pokedexMap.entries()) {
-            if (normCard.includes(dexKey) || dexKey.includes(normCard)) {
-              matchedDex = dexVal;
-              break;
+        if (normCard) {
+          if (appState.pokedexMap.has(normCard)) {
+            matchedDex = appState.pokedexMap.get(normCard);
+          } else if (!capturedExactNames.has(normCard)) {
+            // Fallback por palavra inteira (evita falsos positivos como Mewtwo -> Mew, Hop -> Hoppip, N -> Venusaur e Omastar/"oma" -> Aroma Lady)
+            for (let [dexKey, dexVal] of appState.pokedexMap.entries()) {
+              if (dexKey.length >= 2 && containsWholeWord(normCard, dexKey)) {
+                matchedDex = dexVal;
+                break;
+              }
+              if (normCard.length >= 3 && containsWholeWord(dexKey, normCard)) {
+                matchedDex = dexVal;
+                break;
+              }
             }
           }
         }
@@ -1214,6 +1241,484 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
     function cardsToText(cards, includeRarity = false) {
       return cards.map(c => `${c.cardNo} ${c.cardName}${includeRarity ? ` (${c.cardRarity || 'Sem raridade'})` : ''}`).join(' | ');
     }
+
+    // Utilitários para geração do relatório em PDF segmentado por expansão e set.
+    function pdfSafeText(value) {
+      return String(value ?? '')
+        .replace(/♀/g, '(F)')
+        .replace(/♂/g, '(M)')
+        .replace(/[’‘]/g, "'")
+        .replace(/[“”]/g, '"')
+        .replace(/[\u2013\u2014]/g, '-')
+        .replace(/\u2022/g, '·')
+        .replace(/…/g, '...')
+        .replace(/[^\x09\x0A\x0D\x20-\xFF]/g, '');
+    }
+    function extractSetIdForReport(cardId) {
+      const value = String(cardId || '').trim();
+      if (!value) return '';
+      const lastDash = value.lastIndexOf('-');
+      return lastDash > 0 ? value.slice(0, lastDash) : value;
+    }
+    function parseReleaseTimestamp(dateStr) {
+      const match = String(dateStr || '').trim().match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+      if (!match) return 0;
+      return Date.UTC(Number(match[1]), Number(match[2] || 1) - 1, Number(match[3] || 1));
+    }
+    function formatReleaseDateBR(dateStr) {
+      const match = String(dateStr || '').trim().match(/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/);
+      if (!match) return '';
+      if (match[3]) return `${match[3]}/${match[2]}/${match[1]}`;
+      if (match[2]) return `${match[2]}/${match[1]}`;
+      return match[1];
+    }
+    function matchesPokemonSearch(dexItem, query) {
+      if (!query) return true;
+      return (
+        dexItem.dexName.toLowerCase().includes(query) ||
+        dexItem.dexNo.toLowerCase().includes(query) ||
+        (dexItem.generation || '').toLowerCase().includes(query)
+      );
+    }
+    function matchesCardSearch(card, query) {
+      if (!query) return true;
+      return (
+        (card.cardName || '').toLowerCase().includes(query) ||
+        (card.cardNo || '').toLowerCase().includes(query) ||
+        (card.cardId || '').toLowerCase().includes(query) ||
+        (card.cardExpansion || '').toLowerCase().includes(query)
+      );
+    }
+    async function generateOpportunitiesReportPDF() {
+      const JsPDF = window.jspdf?.jsPDF;
+      if (!JsPDF) {
+        showToast('Biblioteca de PDF indisponível. Verifique sua conexão e tente novamente.', 'error');
+        return;
+      }
+
+      const setlistRaw = document.getElementById('inputSetlist')?.value || '';
+      if (!setlistRaw.trim()) {
+        showToast('Nenhuma expansão selecionada. Compare a Pokédex com as expansões primeiro.', 'warning');
+        return;
+      }
+      const currentSetlistRows = parseDelimitedText(setlistRaw);
+      const currentSetlistCardIds = new Set();
+      if (currentSetlistRows.length) {
+        const idCol = findSetlistIdColumn(currentSetlistRows);
+        const startIdx = hasSetlistHeader(currentSetlistRows) ? 1 : 0;
+        for (let i = startIdx; i < currentSetlistRows.length; i++) {
+          const id = currentSetlistRows[i]?.[idCol];
+          if (id) currentSetlistCardIds.add(id);
+        }
+      }
+
+      // Valida contra o estado atual da Pokédex para nunca listar Pokémon já capturado.
+      const currentMissing = typeof window.getMissingPokemonForExpansions === 'function'
+        ? window.getMissingPokemonForExpansions()
+        : null;
+      const missingDexNumbers = currentMissing
+        ? new Set(currentMissing.map(p => Number(p.number)).filter(n => n > 0))
+        : null;
+      const missingDexNames = currentMissing
+        ? new Set(currentMissing.map(p => normalizeName(p.name)).filter(Boolean))
+        : null;
+
+      const opps = getCurrentlyFilteredResults({ applyStatus: false, applySearch: true })
+        .filter(d => {
+          if (d.statusTag !== 'OPPORTUNITY' || d.isCaptured || !(d.matchedCards || []).length) return false;
+          if (!missingDexNumbers) return true;
+          const dexNum = Number(String(d.dexNo || '').replace(/\D/g, ''));
+          if (dexNum > 0) return missingDexNumbers.has(dexNum);
+          return missingDexNames.has(d.normName);
+        });
+      if (opps.length === 0) {
+        showToast('Nenhuma oportunidade encontrada no recorte atual.', 'warning');
+        return;
+      }
+
+      const reportBtn = document.getElementById('btnGenerateReport');
+      const originalBtnHtml = reportBtn ? reportBtn.innerHTML : '';
+      if (reportBtn) {
+        reportBtn.disabled = true;
+        reportBtn.innerHTML = '<i class="w-3.5 h-3.5 animate-spin" data-lucide="loader-circle"></i> Gerando PDF...';
+        lucide.createIcons();
+      }
+
+      try {
+        // Coleta apenas cartas de oportunidade ainda presentes nos sets selecionados e compatíveis com a busca.
+        const searchLower = (appState.searchQuery || '').toLowerCase();
+        const rawCards = opps.flatMap(o => {
+          const matchedByPokemon = matchesPokemonSearch(o, searchLower);
+          const cards = (o.matchedCards || []).filter(c => {
+            if (c.cardId && !String(c.cardId).startsWith('#') && currentSetlistCardIds.size > 0 && !currentSetlistCardIds.has(c.cardId)) {
+              return false;
+            }
+            return matchedByPokemon || matchesCardSearch(c, searchLower);
+          });
+          return cards.map(c => ({ ...c, dexNo: o.dexNo, dexName: o.dexName }));
+        });
+        if (rawCards.length === 0) {
+          showToast('Nenhum card de oportunidade disponível para gerar o relatório.', 'warning');
+          return;
+        }
+
+        const candidateSetIds = [...new Set(rawCards.map(c => extractSetIdForReport(c.cardId)).filter(Boolean))];
+        const candidateCardIds = [...new Set(rawCards.map(c => c.cardId).filter(Boolean))];
+        const { metaMap, cardSetMap } = typeof window.getExpansionsReportMetadata === 'function'
+          ? await window.getExpansionsReportMetadata(candidateSetIds, candidateCardIds)
+          : { metaMap: {}, cardSetMap: {} };
+
+        // Segmenta por expansão (série) e, dentro dela, por set, deduplicando cartas por ID.
+        const expansionsMap = new Map();
+        const uniqueCardKeys = new Set();
+
+        rawCards.forEach(card => {
+          const setId = cardSetMap[card.cardId] || extractSetIdForReport(card.cardId) || card.expansionCode || '';
+          const meta = metaMap[setId] || {};
+          const seriesId = meta.seriesId || '';
+          const seriesName = meta.seriesName || 'Expansão não identificada';
+          const setName = meta.name || card.cardExpansion || setId || 'Set não informado';
+          const releaseDate = meta.releaseDate || '';
+          const releaseTimestamp = parseReleaseTimestamp(releaseDate);
+
+          const seriesKey = (seriesId || seriesName).toLowerCase();
+          if (!expansionsMap.has(seriesKey)) {
+            expansionsMap.set(seriesKey, {
+              seriesId,
+              seriesName,
+              sets: new Map(),
+              maxReleaseTimestamp: 0,
+              totalCards: 0
+            });
+          }
+          const expGroup = expansionsMap.get(seriesKey);
+
+          const setKey = (setId || setName).toLowerCase();
+          if (!expGroup.sets.has(setKey)) {
+            expGroup.sets.set(setKey, {
+              setId,
+              setName,
+              releaseDate,
+              releaseTimestamp,
+              cards: new Map()
+            });
+          }
+          const setGroup = expGroup.sets.get(setKey);
+          if (releaseTimestamp > expGroup.maxReleaseTimestamp) {
+            expGroup.maxReleaseTimestamp = releaseTimestamp;
+          }
+
+          const cardUniqueKey = card.cardId || `${setKey}|${card.cardNo}|${card.cardName}|${card.cardRarity}`;
+          if (!setGroup.cards.has(cardUniqueKey)) {
+            setGroup.cards.set(cardUniqueKey, {
+              cardId: card.cardId || '',
+              cardNo: card.cardNo || '-',
+              cardName: card.cardName || card.dexName || 'Desconhecido',
+              cardRarity: card.cardRarity || 'Sem raridade',
+              dexNo: card.dexNo || '',
+              dexName: card.dexName || ''
+            });
+            expGroup.totalCards++;
+            uniqueCardKeys.add(`${setKey}|${cardUniqueKey}`);
+          }
+        });
+
+        // Ordena sets do mais recente para o mais antigo dentro de cada expansão.
+        const sortedExpansions = [...expansionsMap.values()]
+          .map(exp => ({
+            ...exp,
+            sets: [...exp.sets.values()]
+              .map(set => ({
+                ...set,
+                cards: [...set.cards.values()].sort((a, b) => {
+                  const numDiff = extractNumericCardOrder(a.cardNo) - extractNumericCardOrder(b.cardNo);
+                  if (numDiff !== 0) return numDiff;
+                  const idDiff = String(a.cardNo || '').localeCompare(String(b.cardNo || ''), 'pt-BR', {
+                    numeric: true,
+                    sensitivity: 'base'
+                  });
+                  if (idDiff !== 0) return idDiff;
+                  return String(a.cardName || '').localeCompare(String(b.cardName || ''), 'pt-BR', { sensitivity: 'base' });
+                })
+              }))
+              .sort((a, b) => {
+                if (b.releaseTimestamp !== a.releaseTimestamp) return b.releaseTimestamp - a.releaseTimestamp;
+                const setIdDiff = String(b.setId || '').localeCompare(String(a.setId || ''), 'pt-BR', {
+                  numeric: true,
+                  sensitivity: 'base'
+                });
+                if (setIdDiff !== 0) return setIdDiff;
+                return String(a.setName || '').localeCompare(String(b.setName || ''), 'pt-BR', { sensitivity: 'base' });
+              })
+          }))
+          .sort((a, b) => {
+            if (b.maxReleaseTimestamp !== a.maxReleaseTimestamp) return b.maxReleaseTimestamp - a.maxReleaseTimestamp;
+            return String(a.seriesName || '').localeCompare(String(b.seriesName || ''), 'pt-BR', { sensitivity: 'base' });
+          });
+
+        const totalSets = sortedExpansions.reduce((sum, exp) => sum + exp.sets.length, 0);
+        const totalCards = uniqueCardKeys.size;
+        const totalPokemon = new Set(rawCards.map(c => `${c.dexNo}|${c.dexName}`)).size;
+        // Configuração visual do PDF (A4 retrato, identidade Pokédex Nacional).
+        const doc = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const pageWidth = doc.internal.pageSize.getWidth();
+        const pageHeight = doc.internal.pageSize.getHeight();
+        const marginX = 14;
+        const marginTop = 14;
+        const marginBottom = 16;
+        const contentWidth = pageWidth - marginX * 2;
+        const maxY = pageHeight - marginBottom;
+
+        const INK = [29, 29, 31];
+        const ACTION = [20, 125, 63];
+        const ACTION_SOFT = [240, 247, 243];
+        const MUTED = [110, 110, 115];
+        const LINE = [224, 224, 224];
+        const ROW_ALT = [248, 248, 250];
+        const ROW_DOUBLE = [228, 244, 220];
+        const ROW_OTHER = [255, 232, 219];
+
+        // Colunas da tabela: Pokémon | Numeração | Raridade (soma = 182 mm).
+        const colNameX = marginX;
+        const colNameW = 94;
+        const colNumX = colNameX + colNameW;
+        const colNumW = 28;
+        const colRarityX = colNumX + colNumW;
+        const colRarityW = contentWidth - colNameW - colNumW;
+        const cellPadX = 3;
+
+        let y = marginTop;
+
+        const ensureSpace = (needed, onNewPage) => {
+          if (y + needed > maxY) {
+            doc.addPage();
+            y = marginTop;
+            if (typeof onNewPage === 'function') onNewPage();
+          }
+        };
+
+        const drawTableHeader = () => {
+          doc.setFillColor(242, 242, 245);
+          doc.rect(marginX, y, contentWidth, 6.8, 'F');
+          doc.setDrawColor(...LINE);
+          doc.setLineWidth(0.25);
+          doc.line(marginX, y + 6.8, marginX + contentWidth, y + 6.8);
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7.5);
+          doc.setTextColor(...MUTED);
+          doc.text('POKÉMON', colNameX + cellPadX, y + 4.5);
+          doc.text('NUMERAÇÃO', colNumX + cellPadX, y + 4.5);
+          doc.text('RARIDADE', colRarityX + cellPadX, y + 4.5);
+          y += 6.8;
+        };
+
+        const drawSetHeader = (setGroup, expName = '', isContinuation = false) => {
+          const formattedDate = formatReleaseDateBR(setGroup.releaseDate);
+          const countLabel = `${setGroup.cards.length} carta${setGroup.cards.length === 1 ? '' : 's'}`;
+          const rightText = pdfSafeText(formattedDate ? `Lanç.: ${formattedDate} · ${countLabel}` : countLabel);
+
+          const baseTitle = setGroup.setId && setGroup.setId !== setGroup.setName
+            ? `${setGroup.setName} (${setGroup.setId})`
+            : setGroup.setName;
+          const prefix = isContinuation && expName ? `${expName} · ` : '';
+          const suffix = isContinuation ? ' (continuação)' : '';
+
+          doc.setFillColor(...ACTION_SOFT);
+          doc.rect(marginX, y, contentWidth, 7.6, 'F');
+          doc.setFillColor(...ACTION);
+          doc.rect(marginX, y, 1.4, 7.6, 'F');
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.8);
+          doc.setTextColor(...MUTED);
+          const rightWidth = doc.getTextWidth(rightText);
+          doc.text(rightText, marginX + contentWidth - 3, y + 5, { align: 'right' });
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9.2);
+          doc.setTextColor(...INK);
+          const maxLeftWidth = contentWidth - rightWidth - 10;
+          const leftLines = doc.splitTextToSize(pdfSafeText(`${prefix}${baseTitle}${suffix}`), Math.max(40, maxLeftWidth));
+          doc.text(leftLines[0] || '', marginX + 4, y + 5);
+          y += 7.6;
+        };
+
+        const drawExpansionHeader = expGroup => {
+          const setCountLabel = `${expGroup.sets.length} set${expGroup.sets.length === 1 ? '' : 's'}`;
+          const cardCountLabel = `${expGroup.totalCards} carta${expGroup.totalCards === 1 ? '' : 's'}`;
+          const rightText = pdfSafeText(`${setCountLabel} · ${cardCountLabel}`);
+
+          doc.setFillColor(...INK);
+          doc.roundedRect(marginX, y, contentWidth, 9.2, 1.6, 1.6, 'F');
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8);
+          doc.setTextColor(215, 220, 225);
+          const rightWidth = doc.getTextWidth(rightText);
+          doc.text(rightText, marginX + contentWidth - 3.5, y + 6, { align: 'right' });
+
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10.5);
+          doc.setTextColor(255, 255, 255);
+          const maxLeftWidth = contentWidth - rightWidth - 12;
+          const titleLines = doc.splitTextToSize(pdfSafeText(expGroup.seriesName), Math.max(40, maxLeftWidth));
+          doc.text(titleLines[0] || '', marginX + 4, y + 6);
+          y += 10.6;
+        };
+
+        // Cabeçalho principal da primeira página.
+        const now = new Date();
+        const generatedAt = new Intl.DateTimeFormat('pt-BR', {
+          dateStyle: 'short',
+          timeStyle: 'short'
+        }).format(now);
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7.5);
+        doc.setTextColor(...ACTION);
+        doc.text(pdfSafeText('POKÉDEX NACIONAL · GESTÃO DE EXPANSÕES'), marginX, y + 3);
+        y += 9;
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(18);
+        doc.setTextColor(...INK);
+        doc.text(pdfSafeText('Relatório de Oportunidades'), marginX, y);
+        y += 5.8;
+
+        const summaryLine = `Gerado em ${generatedAt} · ${totalPokemon} Pokémon(s) · ${totalCards} carta(s) · ${sortedExpansions.length} expansão(ões) · ${totalSets} set(s)`;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        doc.setTextColor(...MUTED);
+        const summaryLines = doc.splitTextToSize(pdfSafeText(summaryLine), contentWidth);
+        doc.text(summaryLines, marginX, y);
+        y += summaryLines.length * 4;
+
+        // Indica filtros ativos, caso o relatório tenha sido gerado sobre um recorte.
+        const activeFilterParts = [];
+        if (appState.selectedGenerations.size > 0) {
+          activeFilterParts.push(`Gerações: ${[...appState.selectedGenerations].join(', ')}`);
+        }
+        if (appState.searchQuery) {
+          activeFilterParts.push(`Busca: "${appState.searchQuery}"`);
+        }
+        if (activeFilterParts.length > 0) {
+          doc.setFont('helvetica', 'italic');
+          doc.setFontSize(7.8);
+          doc.setTextColor(...MUTED);
+          const filterLines = doc.splitTextToSize(pdfSafeText(`Filtros aplicados: ${activeFilterParts.join(' | ')}`), contentWidth);
+          doc.text(filterLines, marginX, y + 0.5);
+          y += filterLines.length * 3.8 + 0.5;
+        }
+
+        doc.setDrawColor(...ACTION);
+        doc.setLineWidth(0.7);
+        doc.line(marginX, y + 1.5, marginX + contentWidth, y + 1.5);
+        y += 7;
+
+        // Renderiza cada expansão, seus sets (mais recente -> mais antigo) e as cartas.
+        sortedExpansions.forEach((expGroup, expIndex) => {
+          ensureSpace(36);
+          drawExpansionHeader(expGroup);
+
+          expGroup.sets.forEach(setGroup => {
+            ensureSpace(24);
+            drawSetHeader(setGroup, expGroup.seriesName, false);
+            drawTableHeader();
+
+            setGroup.cards.forEach((card, cardIndex) => {
+              const normCardName = normalizeName(card.cardName);
+              const normDexName = normalizeName(card.dexName);
+              const displayName = card.dexName && normCardName !== normDexName
+                ? `${card.cardName} (Dex: ${card.dexName})`
+                : card.cardName;
+
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(8.4);
+              const nameLines = doc.splitTextToSize(pdfSafeText(displayName), colNameW - cellPadX * 2);
+              const numLines = doc.splitTextToSize(pdfSafeText(card.cardNo), colNumW - cellPadX * 2);
+              const rarityLines = doc.splitTextToSize(pdfSafeText(card.cardRarity), colRarityW - cellPadX * 2);
+              const maxLines = Math.max(nameLines.length, numLines.length, rarityLines.length, 1);
+              const rowHeight = Math.max(6.8, maxLines * 3.9 + 2.8);
+
+              ensureSpace(rowHeight, () => {
+                drawSetHeader(setGroup, expGroup.seriesName, true);
+                drawTableHeader();
+              });
+
+              const bucket = getRarityBucket(card.cardRarity);
+              if (bucket === 'doubleRare') {
+                doc.setFillColor(...ROW_DOUBLE);
+                doc.rect(marginX, y, contentWidth, rowHeight, 'F');
+              } else if (bucket === 'other') {
+                doc.setFillColor(...ROW_OTHER);
+                doc.rect(marginX, y, contentWidth, rowHeight, 'F');
+              } else if (cardIndex % 2 === 1) {
+                doc.setFillColor(...ROW_ALT);
+                doc.rect(marginX, y, contentWidth, rowHeight, 'F');
+              }
+
+              doc.setDrawColor(232, 232, 236);
+              doc.setLineWidth(0.18);
+              doc.line(marginX, y + rowHeight, marginX + contentWidth, y + rowHeight);
+
+              const textY = y + 4.4;
+              doc.setFont('helvetica', 'bold');
+              doc.setFontSize(8.4);
+              doc.setTextColor(...INK);
+              doc.text(nameLines, colNameX + cellPadX, textY);
+
+              doc.setFont('courier', 'bold');
+              doc.setFontSize(8.2);
+              doc.setTextColor(...ACTION);
+              doc.text(numLines, colNumX + cellPadX, textY);
+
+              doc.setFont('helvetica', 'normal');
+              doc.setFontSize(8.2);
+              doc.setTextColor(...INK);
+              doc.text(rarityLines, colRarityX + cellPadX, textY);
+
+              y += rowHeight;
+            });
+
+            y += 4.2;
+          });
+
+          if (expIndex < sortedExpansions.length - 1) {
+            y += 2.5;
+          }
+        });
+
+        // Adiciona rodapé numerado em todas as páginas geradas.
+        const pageCount = doc.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+          doc.setPage(i);
+          doc.setDrawColor(...LINE);
+          doc.setLineWidth(0.25);
+          doc.line(marginX, pageHeight - 11.5, pageWidth - marginX, pageHeight - 11.5);
+
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(...MUTED);
+          doc.text(pdfSafeText('Pokédex Nacional · Relatório de Oportunidades'), marginX, pageHeight - 7);
+          doc.text(pdfSafeText(`Página ${i} de ${pageCount}`), pageWidth - marginX, pageHeight - 7, { align: 'right' });
+        }
+
+        const dateSlug = now.toISOString().slice(0, 10);
+        doc.save(`relatorio-oportunidades-${dateSlug}.pdf`);
+        showToast(`Relatório PDF gerado com ${totalCards} carta(s) em ${totalSets} set(s)!`, 'success');
+      } catch (error) {
+        console.error('Falha ao gerar relatório PDF:', error);
+        showToast('Não foi possível gerar o relatório em PDF.', 'error');
+      } finally {
+        if (reportBtn) {
+          reportBtn.disabled = false;
+          reportBtn.innerHTML = originalBtnHtml;
+          lucide.createIcons();
+        }
+      }
+    }
+
     /**
      * Filters Pokédex results and renders the table grouped by rarity.
      */
@@ -1438,6 +1943,8 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
         URL.revokeObjectURL(url);
         showToast(`${exportData.length} registros do recorte atual exportados!`, 'success');
       });
+      // Generate segmented PDF report with opportunities grouped by expansion and set.
+      document.getElementById('btnGenerateReport').addEventListener('click', generateOpportunitiesReportPDF);
     });
 
     /**
@@ -1469,7 +1976,7 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
 (() => {
   'use strict';
   const API='https://api.tcgdex.net/v2';
-  const state={series:[],details:new Map(),selected:new Map(),rarityCache:new Map(),busy:false,lang:'en'};
+  const state={series:[],details:new Map(),selected:new Map(),rarityCache:new Map(),setMetaCache:new Map(),busy:false,lang:'en'};
   const $=id=>document.getElementById(id);
   const els={search:$('tcgSetSearch'),results:$('tcgSeriesResults'),selected:$('tcgSelectedSets'),summary:$('tcgSelectionSummary'),count:$('tcgCardsCount'),clear:$('tcgClearSelection'),textarea:$('inputSetlist'),overlay:$('tcgLoadingOverlay'),message:$('tcgLoadingMessage'),progress:$('tcgLoadingProgress'),counter:$('tcgLoadingCounter'),view:$('expansionsView')};
   if(!Object.values(els).every(Boolean)) return;
@@ -1496,7 +2003,11 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
   async function loadSetData(setId,seriesId,onProgress){
     const set=await getJson(`sets/${encodeURIComponent(setId)}`);const cards=set.cards||[];const enriched=new Array(cards.length);let done=0;const queue=cards.map((card,index)=>({card,index}));
     const workers=Array.from({length:Math.min(6,queue.length||1)},async()=>{while(queue.length){const {card,index}=queue.shift();const rarity=await getRarity(card);enriched[index]={id:card.id,localId:card.localId||'',name:card.name||'',setName:set.name||setId,rarity,image:card.image||''};done++;onProgress?.(done,cards.length,set.name||setId)}});
-    await Promise.all(workers);return {id:setId,name:set.name||setId,seriesId,symbol:set.symbol||'',logo:set.logo||'',cards:enriched};
+    await Promise.all(workers);
+    const resolvedSeriesId=set.serie?.id||seriesId||'';
+    const resolvedSeriesName=set.serie?.name||state.series.find(s=>s.id===resolvedSeriesId)?.name||'';
+    const releaseDate=set.releaseDate||'';
+    return {id:setId,name:set.name||setId,seriesId:resolvedSeriesId,seriesName:resolvedSeriesName,releaseDate,symbol:set.symbol||'',logo:set.logo||'',cards:enriched};
   }
   async function addSet(setId,seriesId){
     if(state.busy||state.selected.has(setId))return;
@@ -1530,12 +2041,72 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
   els.search.addEventListener('input',renderSeries);
   els.clear.addEventListener('click',()=>{if(state.busy)return;state.selected.clear();syncDatabase();renderSeries();renderSelection()});
   window.TCGdexService={getSeries:()=>getJson('series'),getSeriesDetails:id=>getJson(`series/${encodeURIComponent(id)}`),getSet:(id,seriesId='')=>loadSetData(id,seriesId)};
-  window.getSelectedExpansionsBackup=()=>[...state.selected.values()].map(item=>({id:item.id,name:item.name,seriesId:item.seriesId,cards:item.cards.map(card=>({...card}))}));
+  window.getSelectedExpansionsBackup=()=>[...state.selected.values()].map(item=>({id:item.id,name:item.name,seriesId:item.seriesId,seriesName:item.seriesName||'',releaseDate:item.releaseDate||'',cards:item.cards.map(card=>({...card}))}));
   window.restoreSelectedExpansionsBackup=async(items,database='')=>{
     state.selected.clear();
-    if(Array.isArray(items)&&items.length){items.forEach(item=>{if(item&&item.id&&Array.isArray(item.cards))state.selected.set(item.id,{id:item.id,name:item.name||item.id,seriesId:item.seriesId||'',cards:item.cards.map(card=>({id:card.id||'',localId:card.localId||'',name:card.name||'',setName:card.setName||item.name||item.id,rarity:card.rarity||'Não informada'}))})});syncDatabase()}
+    if(Array.isArray(items)&&items.length){items.forEach(item=>{if(item&&item.id&&Array.isArray(item.cards))state.selected.set(item.id,{id:item.id,name:item.name||item.id,seriesId:item.seriesId||'',seriesName:item.seriesName||'',releaseDate:item.releaseDate||'',cards:item.cards.map(card=>({id:card.id||'',localId:card.localId||'',name:card.name||'',setName:card.setName||item.name||item.id,rarity:card.rarity||'Não informada'}))})});syncDatabase()}
     else{els.textarea.value=database||'';els.textarea.dispatchEvent(new Event('input',{bubbles:true}));const rows=(database||'').trim()?database.trim().split(/\r?\n/).length-1:0;els.count.textContent=`${Math.max(0,rows).toLocaleString('pt-BR')} carta${rows===1?'':'s'}`}
     renderSeries();renderSelection();
+  };
+  // Resolve série (expansão) e data de lançamento dos sets para ordenação e segmentação do relatório PDF.
+  window.getExpansionsReportMetadata=async(setIds=[],cardIds=[])=>{
+    const metaMap={};
+    const cardSetMap={};
+    for(const [id,item] of state.selected.entries()){
+      metaMap[id]={
+        id,
+        name:item.name||id,
+        seriesId:item.seriesId||'',
+        seriesName:item.seriesName||state.series.find(s=>s.id===item.seriesId)?.name||'',
+        releaseDate:item.releaseDate||''
+      };
+      (item.cards||[]).forEach(card=>{if(card.id)cardSetMap[card.id]=id});
+    }
+    const allSetIds=new Set((setIds||[]).filter(Boolean));
+    (cardIds||[]).forEach(cardId=>{if(cardSetMap[cardId])allSetIds.add(cardSetMap[cardId])});
+    const pending=[...allSetIds].filter(id=>{
+      const cached=state.setMetaCache.get(id);
+      if(cached&&!metaMap[id])metaMap[id]={...cached};
+      else if(cached&&metaMap[id]){
+        if(!metaMap[id].seriesId)metaMap[id].seriesId=cached.seriesId||'';
+        if(!metaMap[id].seriesName)metaMap[id].seriesName=cached.seriesName||'';
+        if(!metaMap[id].releaseDate)metaMap[id].releaseDate=cached.releaseDate||'';
+      }
+      return !(metaMap[id]?.seriesName&&metaMap[id]?.releaseDate);
+    });
+    if(pending.length){
+      const queue=[...pending];
+      const workers=Array.from({length:Math.min(6,queue.length)},async()=>{
+        while(queue.length){
+          const setId=queue.shift();
+          try{
+            const set=await getJson(`sets/${encodeURIComponent(setId)}`);
+            const seriesId=set.serie?.id||metaMap[setId]?.seriesId||'';
+            const seriesName=set.serie?.name||state.series.find(s=>s.id===seriesId)?.name||metaMap[setId]?.seriesName||'';
+            const resolved={
+              id:setId,
+              name:set.name||metaMap[setId]?.name||setId,
+              seriesId,
+              seriesName,
+              releaseDate:set.releaseDate||metaMap[setId]?.releaseDate||''
+            };
+            metaMap[setId]=resolved;
+            state.setMetaCache.set(setId,resolved);
+            const selectedItem=state.selected.get(setId);
+            if(selectedItem){
+              if(seriesId)selectedItem.seriesId=seriesId;
+              if(seriesName)selectedItem.seriesName=seriesName;
+              if(resolved.releaseDate)selectedItem.releaseDate=resolved.releaseDate;
+            }
+          }catch(error){
+            console.warn('Metadados do set indisponíveis para o relatório:',setId,error);
+            if(!metaMap[setId])metaMap[setId]={id:setId,name:setId,seriesId:'',seriesName:'',releaseDate:''};
+          }
+        }
+      });
+      await Promise.all(workers);
+    }
+    return {metaMap,cardSetMap};
   };
   loadSeries();renderSelection();
 })();

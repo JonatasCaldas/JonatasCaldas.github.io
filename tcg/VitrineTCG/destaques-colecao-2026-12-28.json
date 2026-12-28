@@ -1,0 +1,410 @@
+{
+  "metadata": {
+    "app": "Destaques da coleção — Pokédex Nacional",
+    "version": 2,
+    "storageKey": "pokedex_nacional_highlights_v2",
+    "exportedAt": "2026-12-28T12:54:00.918Z"
+  },
+  "highlights": [
+    {
+      "uid": "hl_1793035980836",
+      "cardId": "sv03.5-024",
+      "name": "Arbok ex",
+      "number": "024",
+      "localId": "024",
+      "setName": "151",
+      "rarity": "Double rare",
+      "image": "https://assets.tcgdex.net/en/sv/sv03.5/024/high.webp",
+      "categories": [
+        "special",
+        "out_of_stock"
+      ],
+      "isMain": false,
+      "reason": "A carta que levou o garimpo do fichário para além dos limites da capital. Em uma passagem pela cidade de Salto, no interior de São Paulo, esta Arbok ex (024/165, de 151) marcou a estreia das compras feitas fora da região metropolitana — funcionando como um verdadeiro souvenir de viagem para a coleção. Como 151 não teve reposição contínua de boosters avulsos, diversas Double Rares da coleção desapareceram rápido das grandes vitrines, tornando o achado em uma loja do interior ainda mais oportuno. Ilustrada por Eske Yoshinob com o visual tridimensional característico dos Pokémon ex e o disruptivo ataque Menacing Fangs, a peça preencheu uma lacuna importante do set e provou que as melhores surpresas muitas vezes esperam fora do eixo principal da capital.",
+      "highlightDate": "2025-09-18",
+      "customCategory": "Fora de SP",
+      "notes": "",
+      "createdAt": "2026-10-26T17:33:00.836Z"
+    },
+    {
+      "uid": "hl_1793036046869",
+      "cardId": "sv03.5-005",
+      "name": "Charmeleon",
+      "number": "005",
+      "localId": "005",
+      "setName": "151",
+      "rarity": "Uncommon",
+      "image": "https://assets.tcgdex.net/en/sv/sv03.5/005/high.webp",
+      "categories": [
+        "special",
+        "out_of_stock"
+      ],
+      "isMain": false,
+      "reason": "Em 151, até uma simples Incomum consegue desaparecer do mapa e colocar o fichário em risco. Por ser uma coleção especial muito retida por quem busca fechar o Master Set, o estoque das cartas da linha evolutiva do Charizard secou rápido na LigaPokémon — fazendo este Charmeleon (005/165) sumir das vitrines quando parecia uma compra trivial.\nIlustrada por GIDORA com uma pose cheia de atitude, a carta ocupa o posto estratégico de ponte entre o Charmander e o Charizard logo na primeira página do fichário, onde qualquer espaço vazio saltaria aos olhos. Resgatada no limite antes do apagão total de ofertas, ela serve como lembrete clássico do hobby: nunca subestime a dificuldade de achar uma incomum popular depois que a onda inicial de abertura de pacotes passa.",
+      "highlightDate": "2025-10-01",
+      "customCategory": "Fora de Estoque",
+      "notes": "",
+      "createdAt": "2026-10-26T17:34:06.869Z"
+    },
+    {
+      "uid": "hl_1793036088454",
+      "cardId": "sv03.5-151",
+      "name": "Mew ex",
+      "number": "151",
+      "localId": "151",
+      "setName": "151",
+      "rarity": "Double rare",
+      "image": "https://assets.tcgdex.net/en/sv/sv03.5/151/high.webp",
+      "categories": [
+        "special",
+        "piece_key"
+      ],
+      "isMain": false,
+      "reason": "Poucas vezes uma Double Rare regular consegue desbancar cartas secretas e assumir o topo de valor de uma coleção. Ocupando o simbólico espaço nº 151/165 — o encerramento exato da Pokédex de Kanto dentro do set 151 —, este Mew ex (ilustrado por Aky CG Works) exigiu R$ 60 e conquistou o posto de peça mais cara do acervo neste set. O motivo para fugir da faixa comum das cartas ex está no impacto que ele teve nas mesas competitivas: combinando recuo zero, compra constante com a habilidade Restart e o imprevisível ataque Genome Hacking (capaz de copiar o golpe principal do oponente), tornou-se presença obrigatória nos principais decks do formato. Um caso clássico em que relevância competitiva e simbolismo numérico pesaram tanto quanto a raridade, coroando a página final da primeira geração no fichário",
+      "highlightDate": "2025-10-05",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:34:48.454Z"
+    },
+    {
+      "uid": "hl_1793036120639",
+      "cardId": "me01-134",
+      "name": "Ivysaur",
+      "number": "134",
+      "localId": "134",
+      "setName": "Mega Evolution",
+      "rarity": "Illustration rare",
+      "image": "https://assets.tcgdex.net/en/me/me01/134/high.webp",
+      "categories": [
+        "unique",
+        "amazing_art"
+      ],
+      "isMain": false,
+      "reason": "A porta de entrada para o colecionismo japonês no fichário. Todo colecionador guarda a lembrança da primeira carta no idioma original da franquia — e esta Ivysaur (065/063 AR na coleção japonesa Mega Brave, equivalente à 134/132 IR de Mega Evolution) inaugurou tanto a presença do Japão na coleção quanto a estreia das Art Rares nipônicas na pasta. Assinada por Mashu, a ilustração mergulha o clássico inicial de Kanto em um cenário colorido em arte continuada com sua pré evolução e evolução, realçado pelo acabamento holográfico limpo e pelo corte preciso característicos da impressão japonesa. Um marco inaugural que abriu o caminho para outras peças internacionais na galeria, unindo nostalgia de primeira geração ao padrão estético original de onde o Pokémon TCG nasceu.",
+      "highlightDate": "2026-01-10",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:35:20.639Z"
+    },
+    {
+      "uid": "hl_1793036363349",
+      "cardId": "swsh5-92",
+      "name": "Galarian Slowbro",
+      "number": "92",
+      "localId": "92",
+      "setName": "Battle Styles",
+      "rarity": "Rare",
+      "image": "https://assets.tcgdex.net/en/swsh/swsh5/92/high.webp",
+      "categories": [
+        "out_of_stock",
+        "bargain"
+      ],
+      "isMain": false,
+      "reason": "Quando nem a maior capital do TCG no país tem a carta em vitrine, a solução é recorrer à comunidade. Completamente esgotada em todas as lojas de São Paulo listadas na LigaPokémon, esta Galarian Slowbro (092/163, de Battle Styles) sofreu o clássico apagão das cartas raras de coleções passadas — antigas demais para as mesas atuais, mas pouco atrativas para o estoque comercial. O resgate só foi possível migrando das lojas tradicionais para o mercado direto entre colecionadores via MYP Cards, fechando a compra com um vendedor pessoa física (CPF) na Liberdade — palco histórico de trocas e encontros do hobby paulistano. Além de vencer o bloqueio de estoque, a peça traz um bônus artístico de peso: uma ilustração cheia de personalidade assinada pelo veterano Mitsuhiro Arita, provando que grandes obras também se escondem fora das raridades secretas",
+      "highlightDate": "2026-04-15",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:39:23.349Z"
+    },
+    {
+      "uid": "hl_1793036384333",
+      "cardId": "me02-109",
+      "name": "Mega Charizard X ex",
+      "number": "109",
+      "localId": "109",
+      "setName": "Phantasmal Flames",
+      "rarity": "Ultra Rare",
+      "image": "https://assets.tcgdex.net/en/me/me02/109/high.webp",
+      "categories": [
+        "achievement",
+        "bargain"
+      ],
+      "isMain": false,
+      "reason": "Onde há Charizard na capa, há também o topo do pódio da coleção. Protagonista absoluto da expansão Phantasmal Flames, este Mega Charizard X ex (109/094, ilustrado por takuyoa) entrega toda a imponência do mascote do set em acabamento Full Art texturizado e 360 de PS. Fora da pasta, a carta faz jus ao visual intimidador com o ataque Inferno X, capaz de multiplicar 90 de dano por cada Energia de Fogo descartada em campo — um potencial de nocaute sem limites que o tornou presença marcante nas mesas. Com um investimento de R$ 74, assumiu o posto de maior valor do fichário nesta coleção, funcionando como o ponto de equilíbrio ideal para exibir a estrela principal da expansão sem precisar encarar os preços estratosféricos das versões Special Illustration Rare. O valor atual dessa carta está o preço da box em que ela é vendida pelo sugerido (R$ 178)",
+      "highlightDate": "2026-05-29",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:39:44.333Z"
+    },
+    {
+      "uid": "hl_1793036439350",
+      "cardId": "me02.5-218",
+      "name": "Erika's Tangela",
+      "number": "218",
+      "localId": "218",
+      "setName": "Ascended Heroes",
+      "rarity": "Illustration rare",
+      "image": "https://assets.tcgdex.net/en/me/me02.5/218/high.webp",
+      "categories": [
+        "special",
+        "wanted"
+      ],
+      "isMain": false,
+      "reason": "A única carta da coleção que decidiu sozinha que viria para o fichário. A ideia inicial era apenas simular as condições de parcelamento no carrinho, mas um clique a mais no checkout acabou processando o pedido na hora — transformando uma simples consulta na aquisição mais cara da coleção até aquele momento (R$ 83,99). O \"susto\" rápido deu lugar à satisfação assim que a peça chegou: esta Illustration Rare (218/217) de Ascended Heroes, assinada por Buchi, resgata a nostalgia clássica dos Pokémon de Treinador ao esconder o Tangela em um jardim colorido ao lado da líder de ginásio Erika. Além de funcionar como motor de busca para os decks temáticos da personagem com a habilidade Gathering of Blossoms, ficou registrada como o acidente mais feliz e bem-vindo de toda a galeria",
+      "highlightDate": "2026-07-07",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:40:39.350Z"
+    },
+    {
+      "uid": "hl_1793036486871",
+      "cardId": "me05-087",
+      "name": "Goldeen",
+      "number": "087",
+      "localId": "087",
+      "setName": "Pitch Black",
+      "rarity": "Illustration rare",
+      "image": "https://assets.tcgdex.net/en/me/me05/087/high.webp",
+      "categories": [
+        "bargain",
+        "amazing_art"
+      ],
+      "isMain": false,
+      "reason": "A estreia das importações diretas da fonte — trazendo o Japão direto para o fichário. Depois de explorar lojas locais e compras nacionais, esta Goldeen (084/081 AR na edição japonesa Abyss Eye, equivalente à 087/084 IR de Pitch Black) marca a primeira aquisição enviada diretamente do mercado japonês para a coleção, via Shopee. Cortar os intermediários locais permitiu arrematar a peça por apenas R$ 32, unindo o preço de pechincha à reconhecida qualidade de impressão do Japão — que valoriza ainda mais os tons aquáticos e o jogo de luz da ilustração de Gemi.\nComo o Goldeen carrega toda a estética tradicional das carpas ornamentais japonesas, ter essa Art Rare exatamente em seu idioma e país de origem cria uma sintonia visual única na página",
+      "highlightDate": "2026-08-11",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:41:26.871Z"
+    },
+    {
+      "uid": "hl_1793036525521",
+      "cardId": "sv03-003",
+      "name": "Bellossom",
+      "number": "003",
+      "localId": "003",
+      "setName": "Obsidian Flames",
+      "rarity": "Uncommon",
+      "image": "https://assets.tcgdex.net/en/sv/sv03/003/high.webp",
+      "categories": [
+        "out_of_stock",
+        "bargain"
+      ],
+      "isMain": false,
+      "reason": "A maior pechincha percentual do fichário: uma economia de 95% resolvida no Pix. Esgotada em todas as lojas favoritas da LigaPokémon, esta Bellossom (003/197, ilustrada por Sui) sofria da clássica distorção de cartas incomuns de coleções mais antigas — com os poucos anúncios restantes pedindo absurdos R$ 40 por falta de concorrência. Recusando pagar preço de Ultra Rare em uma incomum de Obsidian Flames, a saída foi buscar fora do radar das grandes plataformas: o contato direto com a loja StopGeek, em Guararema, garantiu a carta por justos R$ 2 via Pix.\nUma prova prática de que, no colecionismo, conhecer as lojas locais e ir direto à fonte vale muito mais do que aceitar o menor preço disponível na tela",
+      "highlightDate": "2026-09-09",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:42:05.521Z"
+    },
+    {
+      "uid": "hl_1793036611850",
+      "cardId": "me05-111",
+      "name": "Misty's Vitality",
+      "number": "111",
+      "localId": "111",
+      "setName": "Pitch Black",
+      "rarity": "Ultra Rare",
+      "image": "https://assets.tcgdex.net/en/me/me05/111/high.webp",
+      "categories": [
+        "achievement",
+        "special"
+      ],
+      "isMain": false,
+      "reason": "O topo do pódio financeiro da coleção até o momento — e não por acaso. Reunir uma líder de ginásio clássica de Kanto em versão Full Art (111/084) com a assinatura visual da ilustradora En Morikura é a receita certa para valorizar qualquer carta. Além do apelo nostálgico da Misty, esta Ultra Rare da coleção Pitch Black também chama atenção pela utilidade em decks de Água, permitindo acelerar até quatro energias básicas de uma só vez no campo. Esse equilíbrio entre carisma da personagem, textura Full Art e relevância de jogo levou o investimento a R$ 105,00 — consolidando a peça como o maior destaque financeiro da coleção nesta etapa do projeto",
+      "highlightDate": "2026-10-01",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:43:31.850Z"
+    },
+    {
+      "uid": "hl_1793036641203",
+      "cardId": "xy3-18",
+      "name": "Politoed",
+      "number": "18",
+      "localId": "18",
+      "setName": "Furious Fists",
+      "rarity": "Rare",
+      "image": "https://assets.tcgdex.net/en/xy/xy3/18/high.webp",
+      "categories": [
+        "piece_key",
+        "out_of_stock"
+      ],
+      "isMain": false,
+      "reason": "A prova de que, no desafio da Pokédex, escassez pesa mais que o preço. Dentro da meta de reunir os Pokémon da 1ª à 9ª geração, este foi o primeiro exemplar que exigiu uma verdadeira busca por disponibilidade: mesmo custando R$ 36, a carta simplesmente havia sumido do mercado geral, aparecendo em estoque em apenas uma das minhas lojas favoritas. Diferente das cartas chase de alta raridade que sempre têm cópias circulando a preços elevados, certos Pokémon clássicos ou antigos sofrem com a baixa oferta de reimpressões, tornando cada unidade disponível uma pequena vitória de curadoria. Garantir essa peça evitou uma lacuna na Dex da geração 2 e trouxe para o fichário a arte de Atsuko Nishida, preenchendo um dos espaços mais difíceis de fechar no projeto",
+      "highlightDate": "2026-10-07",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:44:01.203Z"
+    },
+    {
+      "uid": "hl_1793037428037",
+      "cardId": "me02-106",
+      "name": "Meowth",
+      "number": "106",
+      "localId": "106",
+      "setName": "Phantasmal Flames",
+      "rarity": "Illustration rare",
+      "image": "https://assets.tcgdex.net/en/me/me02/106/high.webp",
+      "categories": [
+        "favorite",
+        "special"
+      ],
+      "isMain": false,
+      "reason": "Quando a carta mais cara da coleção também é a grande favorita da pasta. Nem sempre o maior investimento de um set coincide com o apego visual, mas esta Illustration Rare do Meowth (106/094, de Phantasmal Flames) ocupou os dois postos sem deixar dúvidas. Assinada por Uninori, a arte transforma um clássico de Kanto em uma cena cheia de carisma, texturas e detalhes que saltam aos olhos — provando que o verdadeiro peso de uma Illustration Rare está na narrativa visual, muito além de seus 70 de PS ou do tradicional ataque Fury Swipes. O investimento de R$ 67 colocou a peça no topo financeiro desta coleção e garantiu o destaque absoluto na página: daquelas cartas que justificam cada centavo toda vez que o fichário é aberto",
+      "highlightDate": "2026-03-15",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:57:08.037Z"
+    },
+    {
+      "uid": "hl_1793037472645",
+      "cardId": "me05-039",
+      "name": "Dhelmise",
+      "number": "039",
+      "localId": "039",
+      "setName": "Pitch Black",
+      "rarity": "Uncommon",
+      "image": "https://assets.pkmn.gg/fit-in/600x836/filters:format(webp)/images/cards/MEP/MEP-084v936.png?signature=30e95d3e61801b24aa6fd4cd44b3aa3aac2bfe1a8da1edd05c1fb51036b258ff",
+      "categories": [
+        "wanted",
+        "piece_key"
+      ],
+      "isMain": false,
+      "reason": "Quando o cenário competitivo vence a paciência do colecionador. Diferente da versão regular (039/084), esta edição especial carrega o carimbo exclusivo de Pré-Release (MEP #084, ilustrada por Dsuke), distribuída apenas nos kits Build & Battle do lançamento de Pitch Black. A estratégia inicial foi aguardar quase três meses pela queda natural pós-evento, mas o desempenho da carta nos torneios mudou o jogo: por causar 170 de dano com apenas uma energia nos decks focados na habilidade Hide 'n' Sneak, o Dhelmise virou peça-chave do meta e atraiu jogadores querendo versões promocionais para seus baralhos. Diante da demanda sustentada pelas mesas competitivas, não houve margem para esperar mais — garantindo a peça por R$ 38, o maior valor já pago por uma promo de pré-release na coleção",
+      "highlightDate": "2026-09-29",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:57:52.645Z"
+    },
+    {
+      "uid": "hl_1793037502263",
+      "cardId": "me03-107",
+      "name": "Meowth ex",
+      "number": "107",
+      "localId": "107",
+      "setName": "Perfect Order",
+      "rarity": "Ultra Rare",
+      "image": "https://assets.tcgdex.net/en/me/me03/107/high.webp",
+      "categories": [
+        "piece_key",
+        "bargain"
+      ],
+      "isMain": false,
+      "reason": "A carta que quebrou a regra de só comprar cópias (NM). Durante meses, o Meowth ex Full Art (107/088, arte de 5ban Graphics) sustentou um piso de preço entre R$ 100 e R$ 140 no mercado — impulsionado pela habilidade Last-Ditch Catch, que busca qualquer Apoiador no baralho e o transformou em peça disputada nos decks competitivos. Sem perspectiva de queda nas unidades impecáveis, o surgimento desta cópia classificada como (D) por R$ 70 abriu um precedente inédito na coleção: aceitar uma marca de uso no topo para economizar até metade do valor de tabela.\nUma estreia marcante para a condição \"D\" no fichário, unindo o peso de um dos maiores investimentos da coleção ao alívio de um desconto difícil de ignorar",
+      "highlightDate": "2026-09-29",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:58:22.263Z"
+    },
+    {
+      "uid": "hl_1793037521295",
+      "cardId": "me02.5-226",
+      "name": "Psyduck",
+      "number": "226",
+      "localId": "226",
+      "setName": "Ascended Heroes",
+      "rarity": "Illustration rare",
+      "image": "https://assets.tcgdex.net/en/me/me02.5/226/high.webp",
+      "categories": [
+        "wanted",
+        "piece_key"
+      ],
+      "isMain": false,
+      "reason": "Quase dez meses de monitoramento até o preço finalmente cruzar a barreira psicológica dos R$ 100. Poucas cartas da coleção exigiram tanta disciplina quanto esta, que passou meses no radar enquanto o mercado nacional vivia uma forte bolha especulativa. No auge da alta, em abril de 2026, a versão brasileira chegou a bater R$ 371 na LigaPokémon e estabilizou em um patamar elevado (R$ 214). A solução para não pagar o sobrepreço local foi migrar para a edição japonesa: além de garantir a qualidade de impressão e o relevo texturizado superiores do Japão, a espera recompensou com o fechamento em R$ 91,14. Mais do que uma economia de mais de 55% sobre o menor preço nacional, esta peça simboliza a vitória da persistência — mantendo intacta no fichário a arte de REND sem ceder ao pico de especulação.",
+      "highlightDate": "2026-10-12",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-10-26T17:58:41.295Z"
+    },
+    {
+      "uid": "hl_1795867922532",
+      "cardId": "manual_1795867922532",
+      "name": "Pikachu",
+      "number": "042",
+      "localId": "042",
+      "setName": "30th Celebration",
+      "rarity": "Pikachu Rare",
+      "image": "https://assets.pkmn.gg/fit-in/600x836/filters:format(webp)/images/cards/cel30/cel30-042v41.png?signature=033a3908e2e9a47eec48c2201b7630b44cbf435a6001a15ea2e950793bf747f9",
+      "categories": [
+        "piece_key",
+        "amazing_art"
+      ],
+      "isMain": false,
+      "reason": "A peça final que completou o subset temático do Pikachu dentro da coleção de 30 anos. Nem toda carta marcante de uma coleção precisa custar uma fortuna — às vezes, o destaque vem justamente de saber esperar o momento certo.\nNo lançamento da coleção, o hype fez essa carta estrear a R$ 10,42, mas a paciência de aguardar o mercado estabilizar permitiu garantir uma cópia (NM) por apenas R$ 4,50 — uma queda de mais de 55% no valor inicial. Mais do que uma compra econômica, ela representa a satisfação de eliminar o último espaço vazio do subset e ver todas as 30 cartas do Pikachu reunidas lado a lado, celebrando a trajetória ilustrada por Akira Komayama",
+      "highlightDate": "2026-11-28",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-11-28T12:12:02.532Z"
+    },
+    {
+      "uid": "hl_1797516576158",
+      "cardId": "manual_1797516576158",
+      "name": "Mew EX",
+      "number": "158",
+      "localId": "158",
+      "setName": "30th Celebration",
+      "rarity": "Futurista",
+      "image": "https://assets.pkmn.gg/fit-in/600x836/filters:format(webp)/images/cards/cel30/cel30-158v77.png?signature=cf68755fcbd118c7f9bcad3c65c1ae6a14c35f2d1b464d215bc2b99beeabe4f6",
+      "categories": [
+        "rarest",
+        "expensive"
+      ],
+      "isMain": false,
+      "reason": "A joia da coroa da coleção de 30 anos e a carta de maior raridade do set. Com uma taxa de aparição de apenas 1 a cada 125 boosters na edição brasileira, tentar tirá-la na sorte era quase impossível — por isso, garanti a minha avulsa na Kedge por R$ 172,49 em 12x. Ilustrada por YOSHIROTTEN, a carta se destaca pelo acabamento diferenciado exclusivo da raridade FUTURISTA e presta homenagem à era Mega Evolução ao trazer as ilustrações que exploram feixes de luz intensos, reflexos prismáticos e paletas vibrantes baseadas no conceito visual \"Future Nature\". O peso histórico para o colecionismo fica evidente por ser uma raridade exclusiva do set de aniversário. Nota técnica do set brasileiro: além das comuns, incomuns e raras padrão, a coleção divide seus hits em Rara Dupla (1:4), Ilustração Rara (1:5), Classic (1:9), Ilustração Rara Especial (1:16), Futurista (1:125) e RGB (1:997)",
+      "highlightDate": "2026-12-17",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-12-17T14:09:36.158Z"
+    },
+    {
+      "uid": "hl_1797517022578",
+      "cardId": "manual_1797517022578",
+      "name": "Mew EX",
+      "number": "152",
+      "localId": "152",
+      "setName": "30th Celebration",
+      "rarity": "Ilustração Rara Especial",
+      "image": "https://sparkl.gg/img/pokemon/pokemon-c0093878/zh-Hans/detail",
+      "categories": [
+        "bargain",
+        "amazing_art"
+      ],
+      "isMain": true,
+      "reason": "Um verdadeiro garimpo e a estreia do idioma chinês e de uma carta SAR na coleção. Encontrar uma carta listada como (D) costuma afastar compradores, mas ao avaliar o estado na Tesko revelou um detalhe importante: o único defeito era um leve amassado na quina, praticamente imperceptível dentro do fichário. O combo entre o idioma alternativo e a classificação de estado derrubou o valor para R$ 139 — uma oportunidade impossível de deixar passar diante dos menores preços para cópias NM na LigaPokémon na época: R$ 339,90 em português, R$ 379 em inglês e impressionantes R$ 645 em japonês. Além de representar uma economia de quase 60% em relação à versão nacional, a edição chinesa mantém o padrão de impressão japonês, preservando todo o brilho e a textura da arte de Kuroimori por uma fração do custo de mercado",
+      "highlightDate": "2026-12-17",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-12-17T14:17:02.578Z"
+    },
+    {
+      "uid": "hl_1797517203437",
+      "cardId": "manual_1797517203437",
+      "name": "Mew-VMAX",
+      "number": "114",
+      "localId": "114",
+      "setName": "30th Celebration: Classic Collection",
+      "rarity": "Rare Holo VMAX",
+      "image": "https://assets.pkmn.gg/fit-in/600x836/filters:format(webp)/images/cards/cel30c/cel30c-114v92.png?signature=a413740bd40dea1d99aa90b59d35255ccddcdc9f6bf1fb58d06242b8c8932228",
+      "categories": [
+        "unique",
+        "bargain"
+      ],
+      "isMain": false,
+      "reason": "A carta que quebrou a barreira geográfica da coleção. Até esta aquisição, cada peça do fichário havia sido garimpada presencialmente em lojas próximas de casa ou do trabalho. Esta foi a estreia nas compras online via LigaPokémon (pela loja Misui) e o primeiro envio pelos Correios. O investimento de R$ 81 (mais frete) em 6x garantiu não apenas uma entrega impecável, mas também a primeira e única representante da Coleção Clássica do set de 30 anos no acervo. Com o selo comemorativo e o acabamento holográfico especial característico dessa subcoleção, a carta resgata a estética original da era Sword and Shield, set Fusion Strike de 2021 ilustrada por 5ban Graphics funcionando como uma cápsula do tempo isolada no meio do fichário",
+      "highlightDate": "2026-12-17",
+      "customCategory": "",
+      "notes": "",
+      "createdAt": "2026-12-17T14:20:03.437Z"
+    },
+    {
+      "uid": "hl_1798127649523",
+      "cardId": "manual_1798127649524",
+      "name": "Confiança da Zinnia",
+      "number": "103",
+      "localId": "103",
+      "setName": "Delta Reign",
+      "rarity": "Rare",
+      "image": "https://assets.pkmn.gg/fit-in/600x836/filters:format(webp)/images/cards/me06/me06-103v32.png?signature=452a37ff87ab9be87fd750f783ec74f71eb5c78784e922e8e6429db52a4d1e62",
+      "categories": [
+        "unique",
+        "out_of_stock"
+      ],
+      "isMain": false,
+      "reason": "A estreia oficial das cartas de Treinador na galeria de destaques. Em meio aos Pokémon disputando atenção na coleção, a carta Confiança da Zinnia garantiu seu espaço ao sair diretamente de uma box Premium do Rayquaza, inaugurando a presença dessa categoria nos destaques. \n\nEla compartilha a mesma numeração e a arte encontradas na coleção regular, porém com um diferencial do holo cosmos exclusivo da caixa. Essa box vinha com uma promo full art do rayquaza e um pacote separado com essa carta e outras 3 de itens por se tratar de uma box voltada ao competitivo. \n\nEsse foil exclusivo conversa perfeitamente com o tema do Rayquaza e prova que nem toda peça rara da coleção precisa mudar de desenho para se destacar na página.",
+      "highlightDate": "2026-12-24",
+      "customCategory": "",
+      "notes": ".",
+      "createdAt": "2026-12-24T15:54:09.524Z"
+    }
+  ]
+}

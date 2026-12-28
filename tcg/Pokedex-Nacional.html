@@ -1459,6 +1459,23 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
         const totalSets = sortedExpansions.reduce((sum, exp) => sum + exp.sets.length, 0);
         const totalCards = uniqueCardKeys.size;
         const totalPokemon = new Set(rawCards.map(c => `${c.dexNo}|${c.dexName}`)).size;
+        // Identifica espécies com oportunidades em mais de um set do próprio relatório.
+        // O número da Pokédex evita confundir nomes de cartas e suas variantes.
+        const pokemonAlternatives = new Map();
+        sortedExpansions.forEach(exp => exp.sets.forEach(set => set.cards.forEach(card => {
+          const pokemonKey = `${card.dexNo}|${normalizeName(card.dexName)}`;
+          if (!pokemonAlternatives.has(pokemonKey)) {
+            pokemonAlternatives.set(pokemonKey, { name: card.dexName, sets: new Map() });
+          }
+          const entry = pokemonAlternatives.get(pokemonKey);
+          const setKey = set.setId || `${exp.seriesName}|${set.setName}`;
+          if (!entry.sets.has(setKey)) entry.sets.set(setKey, { name: set.setName, rarities: new Set() });
+          entry.sets.get(setKey).rarities.add(card.cardRarity);
+        })));
+        const multiSetPokemon = [...pokemonAlternatives.entries()]
+          .filter(([, entry]) => entry.sets.size > 1)
+          .sort((a, b) => a[1].name.localeCompare(b[1].name, 'pt-BR', { sensitivity: 'base' }));
+        const multiSetKeys = new Set(multiSetPokemon.map(([key]) => key));
         // Configuração visual do PDF (A4 retrato, identidade Pokédex Nacional).
         const doc = new JsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
         const pageWidth = doc.internal.pageSize.getWidth();
@@ -1616,6 +1633,42 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
         doc.line(marginX, y + 1.5, marginX + contentWidth, y + 1.5);
         y += 7;
 
+        // Aviso consolidado antes das listas, para evitar compras repetidas entre sets.
+        if (multiSetPokemon.length) {
+          ensureSpace(19);
+          doc.setFillColor(255, 247, 230);
+          doc.rect(marginX, y, contentWidth, 12, 'F');
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.setTextColor(125, 77, 10);
+          doc.text(pdfSafeText(`ATENÇÃO: ${multiSetPokemon.length} Pokémon(s) aparecem em múltiplos sets`), marginX + 3, y + 4.5);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.text(pdfSafeText('Itens [MULTI-SET] são alternativas de compra. Confira antes de comprar novamente.'), marginX + 3, y + 9);
+          y += 16;
+          multiSetPokemon.forEach(([, entry]) => {
+            const alternatives = [...entry.sets.values()].map(set =>
+              `${set.name} (${[...set.rarities].join(', ')})`).join('  |  ');
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            const nameLines = doc.splitTextToSize(pdfSafeText(entry.name), contentWidth - 6);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.7);
+            const detailLines = doc.splitTextToSize(pdfSafeText(alternatives), contentWidth - 9);
+            const blockHeight = nameLines.length * 4 + detailLines.length * 3.6 + 3;
+            ensureSpace(blockHeight);
+            doc.setFont('helvetica', 'bold');
+            doc.setFontSize(8.5);
+            doc.setTextColor(...INK);
+            doc.text(nameLines, marginX + 2, y + 3);
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7.7);
+            doc.setTextColor(...MUTED);
+            doc.text(detailLines, marginX + 4, y + 3 + nameLines.length * 4);
+            y += blockHeight;
+          });
+          y += 5;
+        }
         // Renderiza cada expansão, seus sets (mais recente -> mais antigo) e as cartas.
         sortedExpansions.forEach((expGroup, expIndex) => {
           ensureSpace(36);
@@ -1629,9 +1682,11 @@ me02.5-014\t014\tSnorlax\tAscended Heroes\tRare`;
             setGroup.cards.forEach((card, cardIndex) => {
               const normCardName = normalizeName(card.cardName);
               const normDexName = normalizeName(card.dexName);
-              const displayName = card.dexName && normCardName !== normDexName
+              const displayNameBase = card.dexName && normCardName !== normDexName
                 ? `${card.cardName} (Dex: ${card.dexName})`
                 : card.cardName;
+              const displayName = multiSetKeys.has(`${card.dexNo}|${normDexName}`)
+                ? `${displayNameBase} [MULTI-SET]` : displayNameBase;
 
               doc.setFont('helvetica', 'normal');
               doc.setFontSize(8.4);
